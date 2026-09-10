@@ -7,18 +7,80 @@ public class TileContainerScript : MonoBehaviour
     [SerializeField] Vector2Int gridSize;
     [SerializeField] int unitGridSize;
     public int UnitGridSize {get { return unitGridSize;}}
-    Dictionary<Vector3Int, Tile> grid = new Dictionary<Vector3Int, Tile>();
-    Dictionary<Vector3Int, Tile> Grid { get { return grid;}}
+    Dictionary<Vector2Int, Tile> allTiles = new Dictionary<Vector2Int, Tile>();
+    Dictionary<Vector2Int, Tile> AllTiles { get { return allTiles;}}
 
 
+    public Dictionary<Vector2Int, Tile> GetTiles()
+    {
+        return allTiles;
+    }
 
     void Awake()
     {
+        createGrid();
+    }
+
+    private void createGrid()
+    {
         for(int x = 0; x < gridSize.x; x++)
         {
-            
+            for(int y = 0; x < gridSize.y; y++)
+            {
+                Vector2Int pos = new Vector2Int(x,y);
+                allTiles.Add(pos, new Tile(pos, true));
+            }
         }
     }
+
+    public Tile GetTile(Vector2Int pos)
+    {
+        if(allTiles.ContainsKey(pos))
+        {
+            return allTiles[pos];
+        }
+        return null;
+    }
+
+    public void BlockNode(Vector2Int pos)
+    {
+        if(allTiles.ContainsKey(pos))
+        {
+            allTiles[pos].walkable = false;
+        }
+    }
+
+    public void ResetNodes()
+    {
+        foreach(KeyValuePair<Vector2Int,Tile> entry in allTiles)
+        {
+            entry.Value.priorTile = null;
+            entry.Value.explored = false;
+            entry.Value.path = false;
+        }
+    }
+
+    public Vector2Int GetPosFromWorldPosition(Vector3 position)
+    {
+        Vector2Int pos = new Vector2Int();
+
+        pos.x = Mathf.RoundToInt(position.x / unitGridSize);
+        pos.y = Mathf.RoundToInt(position.z / unitGridSize);
+
+        return pos;
+    }
+
+    public Vector3 GetWorldPositionFromPos(Vector2Int pos)
+    {
+        Vector3 position = new Vector3();
+
+        position.x = (pos.x * unitGridSize);
+        position.y = (pos.y * unitGridSize);
+
+        return position;
+    }
+
+
 
     public Camera mainCamera;
     public Transform target; //last or currently hovered tile depending on context
