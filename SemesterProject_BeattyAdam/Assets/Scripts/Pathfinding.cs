@@ -11,14 +11,14 @@ public class Pathfinding : MonoBehaviour
     [SerializeField] Vector2Int targetPos;
     public Vector2Int TargetPos { get { return targetPos;}}
 
-    Tile startTile;
-    Tile endTile;
-    Tile currentTile;
+    TileObj startTile;
+    TileObj endTile;
+    TileObj currentTile;
 
-    Queue<Tile> frontier = new Queue<Tile>();
-    Dictionary<Vector2Int, Tile> reached = new Dictionary<Vector2Int, Tile>();
+    Queue<TileObj> frontier = new Queue<TileObj>();
+    Dictionary<Vector2Int, TileObj> reached = new Dictionary<Vector2Int, TileObj>();
     TileContainerScript mapManager;
-    Dictionary<Vector2Int, Tile> allTiles = new Dictionary<Vector2Int, Tile>();
+    Dictionary<Vector2Int, TileObj> allTiles = new Dictionary<Vector2Int, TileObj>();
     Vector2Int[] order = {Vector2Int.up,Vector2Int.down,Vector2Int.left,Vector2Int.right};
 
     void Awake()
@@ -30,7 +30,12 @@ public class Pathfinding : MonoBehaviour
         }
     }
 
-    public List<Tile> GetNewPath(Vector2Int pos)
+    public List<TileObj> GetNewPath()
+    {
+        return GetNewPath(startPos);
+    }
+
+    public List<TileObj> GetNewPath(Vector2Int pos)
     {
         mapManager.ResetNodes();
 
@@ -65,7 +70,7 @@ public class Pathfinding : MonoBehaviour
 
     void ExploreNeighbors()
     {
-        List<Tile> neighbors = new List<Tile>();
+        List<TileObj> neighbors = new List<TileObj>();
 
         foreach(Vector2Int directrion in order)
         {
@@ -77,7 +82,7 @@ public class Pathfinding : MonoBehaviour
             }
         }
 
-        foreach(Tile neighbor in neighbors)
+        foreach(TileObj neighbor in neighbors)
         {
             if(!reached.ContainsKey(neighbor.pos) && neighbor.walkable)
             {
@@ -88,10 +93,10 @@ public class Pathfinding : MonoBehaviour
         }
     }
 
-    List<Tile> BuildPath()
+    List<TileObj> BuildPath()
     {
-        List<Tile> path = new List<Tile>();
-        Tile currentTile = endTile;
+        List<TileObj> path = new List<TileObj>();
+        currentTile = endTile;
 
         path.Add(currentTile);
         currentTile.path = true;
@@ -105,5 +110,19 @@ public class Pathfinding : MonoBehaviour
 
         path.Reverse();
         return path;
+    }
+
+    public void NotifyReceievers()
+    {
+        BroadcastMessage("RecalculatePath", false, SendMessageOptions.DontRequireReceiver);
+    }
+
+    public void SetNewDestination(Vector2Int startPosition, Vector2Int targetPosition)
+    {
+        startPos = startPosition;
+        targetPos = targetPosition;
+        startTile = allTiles[this.startPos];
+        endTile = allTiles[this.targetPos];
+        GetNewPath();
     }
 }

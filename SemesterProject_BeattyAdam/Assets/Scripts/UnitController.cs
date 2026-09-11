@@ -1,19 +1,27 @@
+using System.Collections.Generic;
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class UnitController : MonoBehaviour
 {
-    [SerializeField] float movementSpeed = 1f;
+    [SerializeField] float movementSpeed = 10f;
 
     Transform selectedUnit;
-    bool unitSelected = false;
+    bool UnitSelected = false;
+    bool CanMove = true;
+
+    List<TileObj> path = new List<TileObj>();
 
     TileContainerScript mapManager;
+    Pathfinding pathfinder;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         mapManager = FindAnyObjectByType<TileContainerScript>();
+        pathfinder = FindAnyObjectByType<Pathfinding>();
     }
 
     // Update is called once per frame
@@ -26,29 +34,68 @@ public class UnitController : MonoBehaviour
 
             bool hasHit = Physics.Raycast(ray, out hit);
 
-            Transform obj = hit.transform.parent;
+            
 
             if(hasHit)
             {
-                //Debug.Log(hit.transform.tag);
-                if(obj.tag == "Tile")
+                Transform obj = hit.transform.parent;
+                if(obj.tag == "Tile" && UnitSelected && CanMove)
                 {
-                    Debug.Log(obj.GetComponent<NameManager>().pos);
-                    if(unitSelected)
-                    {
-                        Vector2Int targetPos = obj.GetComponent<NameManager>().pos;
-                        //Vector2Int startPos = new Vector2Int((int) selectedUnit.position.x,(int) selectedUnit.position.y);
-
-                        selectedUnit.transform.position = new Vector3(targetPos.x, selectedUnit.position.y, targetPos.y);
-                    }
+                    CanMove = false;
+                    Vector2Int targetPos = obj.GetComponent<Tile>().pos;
+                    Debug.Log(targetPos);
+                    Vector2Int startPos = new Vector2Int((int) selectedUnit.transform.position.x,(int) selectedUnit.transform.position.z);
+                    Debug.Log(startPos);
+                    pathfinder.SetNewDestination(startPos, targetPos);
+                    RecalculatePath(true);
                 }
                 if(hit.transform.tag == "Unit")
                 {
-                    Debug.Log("Unit was clicked");
-                    selectedUnit = obj;
-                    unitSelected = true;
+                    if(CanMove)
+                    {
+                        selectedUnit = obj;
+                        UnitSelected = true;
+                    }
                 }
             }
         }
+    }
+
+    void RecalculatePath(bool resetPath)
+    {
+        Vector2Int pos = new Vector2Int();
+
+        if(resetPath)
+        {
+            pos = pathfinder.StartPos;
+        }
+        else
+        {
+            mapManager.GetPosFromWorldPosition(transform.position);
+        }
+        StopAllCoroutines();
+        path.Clear();
+        path = pathfinder.GetNewPath();
+        StartCoroutine(FollowPath());
+    }
+
+    IEnumerator FollowPath()
+    {
+        for(int i = 1;i < path.Count; i++)
+        {
+            Vector3 startPos = selectedUnit.position;
+            Vector3 endPos = mapManager.GetWorldPositionFromPos(path[i].pos);
+            float travelPercent = 0f;
+
+            selectedUnit.LookAt(endPos);
+
+            while(travelPercent < 1f)
+            {
+                travelPercent += Time.deltaTime * movementSpeed;
+                selectedUnit.position = Vector3.Lerp(startPos, endPos, travelPercent);
+                yield return new WaitForEndOfFrame();
+            }
+        }
+        CanMove = true;
     }
 }

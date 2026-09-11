@@ -5,13 +5,15 @@ using UnityEngine;
 public class TileContainerScript : MonoBehaviour
 {
     [SerializeField] Vector2Int gridSize;
-    [SerializeField] int unitGridSize;
-    public int UnitGridSize {get { return unitGridSize;}}
-    Dictionary<Vector2Int, Tile> allTiles = new Dictionary<Vector2Int, Tile>();
-    Dictionary<Vector2Int, Tile> AllTiles { get { return allTiles;}}
+    [SerializeField] int unityGridSize;
+    public int UnityGridSize {get { return unityGridSize;}}
+    
+    [SerializeField] Transform TileParent;
+    Dictionary<Vector2Int, TileObj> allTiles = new Dictionary<Vector2Int, TileObj>();
+    Dictionary<Vector2Int, TileObj> AllTiles { get { return allTiles;}}
 
 
-    public Dictionary<Vector2Int, Tile> GetTiles()
+    public Dictionary<Vector2Int, TileObj> GetTiles()
     {
         return allTiles;
     }
@@ -23,17 +25,20 @@ public class TileContainerScript : MonoBehaviour
 
     private void createGrid()
     {
-        for(int x = 0; x < gridSize.x; x++)
+        foreach(Transform child in TileParent)
         {
-            for(int y = 0; x < gridSize.y; y++)
+            if(child.gameObject.tag == "Tile")
             {
-                Vector2Int pos = new Vector2Int(x,y);
-                allTiles.Add(pos, new Tile(pos, true));
+                Vector2Int pos = GetPosFromWorldPosition(child.position);
+                if(!allTiles.ContainsKey(pos))
+                {
+                    allTiles.Add(pos, new TileObj(pos, true));
+                }
             }
         }
     }
 
-    public Tile GetTile(Vector2Int pos)
+    public TileObj GetTile(Vector2Int pos)
     {
         if(allTiles.ContainsKey(pos))
         {
@@ -52,7 +57,7 @@ public class TileContainerScript : MonoBehaviour
 
     public void ResetNodes()
     {
-        foreach(KeyValuePair<Vector2Int,Tile> entry in allTiles)
+        foreach(KeyValuePair<Vector2Int,TileObj> entry in allTiles)
         {
             entry.Value.priorTile = null;
             entry.Value.explored = false;
@@ -64,8 +69,8 @@ public class TileContainerScript : MonoBehaviour
     {
         Vector2Int pos = new Vector2Int();
 
-        pos.x = Mathf.RoundToInt(position.x / unitGridSize);
-        pos.y = Mathf.RoundToInt(position.z / unitGridSize);
+        pos.x = Mathf.RoundToInt(position.x / unityGridSize);
+        pos.y = Mathf.RoundToInt(position.z / unityGridSize);
 
         return pos;
     }
@@ -74,8 +79,9 @@ public class TileContainerScript : MonoBehaviour
     {
         Vector3 position = new Vector3();
 
-        position.x = (pos.x * unitGridSize);
-        position.y = (pos.y * unitGridSize);
+        position.x = (pos.x * unityGridSize);
+        position.z = (pos.y * unityGridSize);
+        position.y = 1f;
 
         return position;
     }
@@ -109,12 +115,22 @@ public class TileContainerScript : MonoBehaviour
                 target = collision.transform;
                 target.position = new UnityEngine.Vector3(target.position.x, .25f, target.position.z);
             }
+            else
+            {
+                if(target != null)
+                {
+                    //lowers last tile
+                    target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);
+                    target = null;
+                }
+            }
         }
+        //if nothing is hit
         else
         {
             if(target != null)
             {
-                //raises hovered tile
+                //lowers last tile
                 target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);
                 target = null;
             }

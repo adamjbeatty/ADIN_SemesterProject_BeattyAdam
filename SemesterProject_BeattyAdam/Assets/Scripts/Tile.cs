@@ -1,19 +1,29 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
-using UnityEngine.Tilemaps;
 
 public class Tile : MonoBehaviour
 {
+    [SerializeField] bool blocked;
+    [SerializeField] bool pit;
     public Vector2Int pos;
-    public bool walkable;
-    public bool explored;
-    public bool path;
-    public Tile priorTile;
 
-    public Tile(Vector2Int pos, bool walkable)
+    TileContainerScript mapManager;
+
+    void Start()
     {
-        this.pos = pos;
-        this.walkable = walkable;
+        mapManager = FindAnyObjectByType<TileContainerScript>();
+        int x = (int)transform.position.x;
+        int z = (int)transform.position.z;
+
+        pos = new Vector2Int(x / mapManager.UnityGridSize, z / mapManager.UnityGridSize);
+
+        if(blocked)
+        {
+            mapManager.BlockNode(pos);
+        }
+        if(pit)
+        {
+            mapManager.BlockNode(pos);
+            GetComponentInChildren<MeshRenderer>().enabled = false;
+        }
     }
 }

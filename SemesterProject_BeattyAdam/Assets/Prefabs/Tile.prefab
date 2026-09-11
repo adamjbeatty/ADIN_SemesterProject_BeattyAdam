@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4752981309379483220}
   - component: {fileID: 1229240176176493555}
-  - component: {fileID: 251650710176227699}
+  - component: {fileID: 2253342886717916414}
   m_Layer: 0
   m_Name: Tile
   m_TagString: Tile
@@ -46,8 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f83282030461b6847918abd71e9577e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NameManager
-  pos: {x: 1, y: 0}
---- !u!114 &251650710176227699
+  pos: {x: 1, y: 1}
+--- !u!114 &2253342886717916414
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -56,7 +56,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2778826868198952864}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f0e30811d5cad647a9075cd7894c4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 224ea1a36c6c5614b96b3105f93d1181, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
   pos: {x: 0, y: 0}
