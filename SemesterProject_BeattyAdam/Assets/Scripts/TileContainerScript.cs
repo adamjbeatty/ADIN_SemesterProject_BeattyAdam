@@ -9,8 +9,14 @@ public class TileContainerScript : MonoBehaviour
     public int UnityGridSize {get { return unityGridSize;}}
     
     [SerializeField] Transform TileParent;
+    [SerializeField] Material blankMat;
+    public Material BlankMat {get {return blankMat;}}
+    [SerializeField] Material selectableMat;
+    public Material SelectableMat {get {return selectableMat;}}
+    [SerializeField] Material blockedMat;
+    public Material BlockedMat {get {return blockedMat;}}
     Dictionary<Vector2Int, TileObj> allTiles = new Dictionary<Vector2Int, TileObj>();
-    Dictionary<Vector2Int, TileObj> AllTiles { get { return allTiles;}}
+    public Dictionary<Vector2Int, TileObj> AllTiles { get { return allTiles;}}
 
 
     public Dictionary<Vector2Int, TileObj> GetTiles()
@@ -47,11 +53,36 @@ public class TileContainerScript : MonoBehaviour
         return null;
     }
 
+    public Transform GetRealTile(Vector2Int pos)
+    {
+        foreach(Transform child in TileParent)
+        {
+            if(child.CompareTag("Tile"))
+            {
+                if(child.GetComponent<Tile>().pos == pos)
+                {
+                    return child;
+                }
+            }
+        }
+        return null;
+    }
+
     public void BlockNode(Vector2Int pos)
     {
         if(allTiles.ContainsKey(pos))
         {
             allTiles[pos].walkable = false;
+            GetRealTile(pos).GetComponentInChildren<MeshRenderer>().material = blockedMat;
+        }
+    }
+
+    public void UnblockNode(Vector2Int pos)
+    {
+        if(allTiles.ContainsKey(pos))
+        {
+            allTiles[pos].walkable = true;
+            GetRealTile(pos).GetComponentInChildren<MeshRenderer>().material = blankMat;
         }
     }
 
@@ -62,6 +93,14 @@ public class TileContainerScript : MonoBehaviour
             entry.Value.priorTile = null;
             entry.Value.explored = false;
             entry.Value.path = false;
+            if(entry.Value.walkable)
+            {
+                GetRealTile(entry.Key).GetComponentInChildren<MeshRenderer>().material = blankMat;
+            }
+            else
+            {
+                GetRealTile(entry.Key).GetComponentInChildren<MeshRenderer>().material = blockedMat;
+            }
         }
     }
 

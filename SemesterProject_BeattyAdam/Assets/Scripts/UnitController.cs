@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public class UnitController : MonoBehaviour
 {
-    [SerializeField] float movementSpeed = 10f;
+    [SerializeField] float movementSpeed = 100f;
 
     Transform selectedUnit;
     bool UnitSelected = false;
@@ -39,22 +39,31 @@ public class UnitController : MonoBehaviour
             if(hasHit)
             {
                 Transform obj = hit.transform.parent;
-                if(obj.tag == "Tile" && UnitSelected && CanMove)
+                if(obj.CompareTag("Tile") && UnitSelected && CanMove)
                 {
-                    CanMove = false;
-                    Vector2Int targetPos = obj.GetComponent<Tile>().pos;
-                    Debug.Log(targetPos);
-                    Vector2Int startPos = new Vector2Int((int) selectedUnit.transform.position.x,(int) selectedUnit.transform.position.z);
-                    Debug.Log(startPos);
-                    pathfinder.SetNewDestination(startPos, targetPos);
-                    RecalculatePath(true);
-                }
-                if(hit.transform.tag == "Unit")
-                {
-                    if(CanMove)
+                    if(pathfinder.GetReachedTiles().ContainsKey(obj.GetComponent<Tile>().pos))
                     {
-                        selectedUnit = obj;
-                        UnitSelected = true;
+                        CanMove = false;
+                        Vector2Int targetPos = obj.GetComponent<Tile>().pos;
+                        Vector2Int startPos = new Vector2Int((int) selectedUnit.transform.position.x,(int) selectedUnit.transform.position.z);
+                        mapManager.UnblockNode(startPos);
+                        pathfinder.SetNewDestination(startPos, targetPos);
+                        RecalculatePath(true);
+                        obj = null;
+                        UnitSelected = false;
+                    }
+                }
+                if(obj.CompareTag("Unit"))
+                {
+                    if(!UnitSelected || selectedUnit != obj)
+                    {
+                        if(CanMove)
+                        {
+                            mapManager.ResetNodes();
+                            selectedUnit = obj;
+                            UnitSelected = true;
+                            pathfinder.BFS(obj.GetComponent<Unit>().pos,5);
+                        }
                     }
                 }
             }
@@ -95,7 +104,10 @@ public class UnitController : MonoBehaviour
                 selectedUnit.position = Vector3.Lerp(startPos, endPos, travelPercent);
                 yield return new WaitForEndOfFrame();
             }
+            selectedUnit.GetComponent<Unit>().pos = path[i].pos;
         }
+        mapManager.BlockNode(selectedUnit.GetComponent<Unit>().pos);
+        mapManager.ResetNodes();
         CanMove = true;
     }
 }
