@@ -52,6 +52,19 @@ public class TileContainerScript : MonoBehaviour
         if(allTiles.ContainsKey(pos))
         {
             allTiles[pos].walkable = false;
+<<<<<<< Updated upstream
+=======
+            GetRealTile(pos).GetComponentInChildren<MeshRenderer>().material = blockedMat;
+        }
+    }
+
+    public void UnblockNode(Vector2Int pos)
+    {
+        if(allTiles.ContainsKey(pos))
+        {
+            allTiles[pos].walkable = true;
+            GetRealTile(pos).GetComponentInChildren<MeshRenderer>().material = blankMat;
+>>>>>>> Stashed changes
         }
     }
 

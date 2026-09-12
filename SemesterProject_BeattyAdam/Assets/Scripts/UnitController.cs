@@ -40,7 +40,9 @@ public class UnitController : MonoBehaviour
             {
                 Transform obj = hit.transform.parent;
                 if(obj.tag == "Tile" && UnitSelected && CanMove)
+                if(obj.CompareTag("Tile") && UnitSelected && CanMove)
                 {
+<<<<<<< Updated upstream
                     CanMove = false;
                     Vector2Int targetPos = obj.GetComponent<Tile>().pos;
                     Debug.Log(targetPos);
@@ -50,11 +52,37 @@ public class UnitController : MonoBehaviour
                     RecalculatePath(true);
                 }
                 if(hit.transform.tag == "Unit")
+=======
+                    if(pathfinder.GetReachedTiles().ContainsKey(obj.GetComponent<Tile>().pos))
+                    {
+                        CanMove = false;
+                        Vector2Int targetPos = obj.GetComponent<Tile>().pos;
+                        Vector2Int startPos = new Vector2Int((int) selectedUnit.transform.position.x,(int) selectedUnit.transform.position.z);
+                        mapManager.UnblockNode(startPos);
+                        pathfinder.SetNewDestination(startPos, targetPos);
+                        RecalculatePath(true);
+                        obj = null;
+                        UnitSelected = false;
+                    }
+                }
+                if(obj.CompareTag("Unit"))
+>>>>>>> Stashed changes
                 {
                     if(CanMove)
+                    if(!UnitSelected || selectedUnit != obj)
                     {
+<<<<<<< Updated upstream
                         selectedUnit = obj;
                         UnitSelected = true;
+=======
+                        if(CanMove)
+                        {
+                            mapManager.ResetNodes();
+                            selectedUnit = obj;
+                            UnitSelected = true;
+                            pathfinder.BFS(obj.GetComponent<Unit>().pos,5);
+                        }
+>>>>>>> Stashed changes
                     }
                 }
             }
