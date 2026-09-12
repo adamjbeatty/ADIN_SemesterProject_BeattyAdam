@@ -10,6 +10,9 @@ public class Pathfinding : MonoBehaviour
     public Vector2Int StartPos { get { return startPos;}}
     [SerializeField] Vector2Int targetPos;
     public Vector2Int TargetPos { get { return targetPos;}}
+    [SerializeField] Material blankMat;
+    [SerializeField] Material blockedMat;
+    [SerializeField] Material selectableMat;
 
     TileObj startTile;
     TileObj endTile;
@@ -30,6 +33,11 @@ public class Pathfinding : MonoBehaviour
         }
     }
 
+    public Dictionary<Vector2Int, TileObj> GetReachedTiles()
+    {
+        return reached;
+    }
+
     public List<TileObj> GetNewPath()
     {
         return GetNewPath(startPos);
@@ -37,35 +45,58 @@ public class Pathfinding : MonoBehaviour
 
     public List<TileObj> GetNewPath(Vector2Int pos)
     {
-        mapManager.ResetNodes();
 
-        BFS(pos);
-        return BuildPath();
+        //BFS(pos, null);
+        List<TileObj> path = BuildPath();
+        mapManager.ResetNodes();
+        return path;
     }
 
-    void BFS(Vector2Int pos)
+    public void BFS(Vector2Int pos, int? speed)
     {
+        startTile = allTiles[pos];
         startTile.walkable = true;
-        endTile.walkable = true;
+        //endTile.walkable = true;
 
         frontier.Clear();
         reached.Clear();
 
-        bool isRunning = true;
+        //bool isRunning = true;
 
         frontier.Enqueue(allTiles[pos]);
         reached.Add(pos, allTiles[pos]);
 
-        while(frontier.Count > 0 && isRunning == true)
+        /*
+        if(speed == null)
         {
-            currentTile = frontier.Dequeue();
-            currentTile.explored = true;
-            ExploreNeighbors();
-            if(currentTile.pos == targetPos)
+            while(frontier.Count > 0 && isRunning == true)
             {
-                isRunning = false;
+                currentTile = frontier.Dequeue();
+                currentTile.explored = true;
+                ExploreNeighbors();
+                if(currentTile.pos == targetPos)
+                {
+                    isRunning = false;
+                }
             }
         }
+        */
+        //else
+        //{   
+            for(int i = 0; i < speed; i++)
+            {
+                Queue<TileObj> curFrontier = new Queue<TileObj>(frontier);
+                while(curFrontier.Count > 0)
+                {
+                    currentTile = curFrontier.Dequeue();
+                    frontier.Dequeue();
+                    currentTile.explored = true;
+                    Debug.Log(mapManager.SelectableMat);
+                    //mapManager.GetRealTile(currentTile.pos).GetComponentInChildren<MeshRenderer>().material = mapManager.SelectableMat;
+                    ExploreNeighbors();
+                }
+            }
+        //}
     }
 
     void ExploreNeighbors()
@@ -88,6 +119,7 @@ public class Pathfinding : MonoBehaviour
             {
                 neighbor.priorTile = currentTile;
                 reached.Add(neighbor.pos, neighbor);
+                mapManager.GetRealTile(neighbor.pos).GetComponentInChildren<MeshRenderer>().material = mapManager.SelectableMat;
                 frontier.Enqueue(neighbor);
             }
         }
@@ -123,6 +155,5 @@ public class Pathfinding : MonoBehaviour
         targetPos = targetPosition;
         startTile = allTiles[this.startPos];
         endTile = allTiles[this.targetPos];
-        GetNewPath();
     }
 }

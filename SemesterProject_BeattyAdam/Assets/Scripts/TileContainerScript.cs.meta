@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: 89bdb8d5a9151154ca765cbfdd46f751
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - TileParent: {instanceID: 0}
+  - blankMat: {fileID: 2100000, guid: 86f3c342a9d68464ab29d43ab5674dd9, type: 2}
+  - blockedMat: {fileID: 2100000, guid: ef7346a9b37c9714c93a7a6dd791bb85, type: 2}
+  - mainCamera: {instanceID: 0}
+  - target: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
