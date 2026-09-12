@@ -39,7 +39,6 @@ public class UnitController : MonoBehaviour
             if(hasHit)
             {
                 Transform obj = hit.transform.parent;
-                if(obj.tag == "Tile" && UnitSelected && CanMove)
                 if(obj.CompareTag("Tile") && UnitSelected && CanMove)
                 {
 <<<<<<< Updated upstream
@@ -68,7 +67,6 @@ public class UnitController : MonoBehaviour
                 if(obj.CompareTag("Unit"))
 >>>>>>> Stashed changes
                 {
-                    if(CanMove)
                     if(!UnitSelected || selectedUnit != obj)
                     {
 <<<<<<< Updated upstream
