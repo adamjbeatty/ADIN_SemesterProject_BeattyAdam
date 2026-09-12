@@ -45,18 +45,12 @@ public class Pathfinding : MonoBehaviour
 
     void BFS(Vector2Int pos)
     {
-<<<<<<< Updated upstream
         startTile.walkable = true;
         endTile.walkable = true;
-=======
-        startTile = allTiles[pos];
-        //startTile.walkable = true;
->>>>>>> Stashed changes
 
         frontier.Clear();
         reached.Clear();
 
-<<<<<<< Updated upstream
         bool isRunning = true;
 
         frontier.Enqueue(allTiles[pos]);
@@ -71,23 +65,6 @@ public class Pathfinding : MonoBehaviour
             {
                 isRunning = false;
             }
-=======
-        frontier.Enqueue(allTiles[pos]);
-        reached.Add(pos, allTiles[pos]);
-
-        
-            for(int i = 0; i < speed; i++)
-            {
-                Queue<TileObj> curFrontier = new Queue<TileObj>(frontier);
-                while(curFrontier.Count > 0)
-                {
-                    currentTile = curFrontier.Dequeue();
-                    frontier.Dequeue();
-                    currentTile.explored = true;
-                    Debug.Log(mapManager.SelectableMat);
-                    ExploreNeighbors();
-                }
->>>>>>> Stashed changes
         }
     }
 

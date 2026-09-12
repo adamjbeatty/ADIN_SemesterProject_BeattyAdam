@@ -33,14 +33,12 @@ public class CameraControl : MonoBehaviour
         //rotate camera left
         if(UnityEngine.InputSystem.Keyboard.current.eKey.isPressed)
         {
-            transform.RotateAround(pivotTarget.position, Vector3.up, rotationSpeed * Time.deltaTime * -1);
             //transform.RotateAround(pivotTarget.position, Vector3.up, rotationSpeed * Time.deltaTime * -1);
             pivotTarget.transform.Rotate(-rotationSpeed * Vector3.up * Time.deltaTime);
         }
         //rotate camera right
         else if(UnityEngine.InputSystem.Keyboard.current.qKey.isPressed)
         {
-            transform.RotateAround(pivotTarget.position, Vector3.up, rotationSpeed * Time.deltaTime);
             //transform.RotateAround(pivotTarget.position, Vector3.up, rotationSpeed * Time.deltaTime);
             pivotTarget.transform.Rotate(rotationSpeed * Vector3.up * Time.deltaTime);
         }
