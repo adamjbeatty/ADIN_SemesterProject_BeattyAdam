@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public class UnitController : MonoBehaviour
 {
-    [SerializeField] float movementSpeed = 100f;
+    [SerializeField] float movementSpeed;
 
     Transform selectedUnit;
     bool UnitSelected = false;
@@ -53,7 +53,7 @@ public class UnitController : MonoBehaviour
                         UnitSelected = false;
                     }
                 }
-                if(obj.CompareTag("Unit"))
+                else if(obj.CompareTag("Unit"))
                 {
                     if(!UnitSelected || selectedUnit != obj)
                     {
@@ -100,7 +100,7 @@ public class UnitController : MonoBehaviour
 
             while(travelPercent < 1f)
             {
-                travelPercent += Time.deltaTime * movementSpeed;
+                travelPercent += (Time.deltaTime * movementSpeed);
                 selectedUnit.position = Vector3.Lerp(startPos, endPos, travelPercent);
                 yield return new WaitForEndOfFrame();
             }
