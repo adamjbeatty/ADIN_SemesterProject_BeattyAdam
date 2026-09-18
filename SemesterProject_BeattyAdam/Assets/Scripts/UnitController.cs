@@ -3,6 +3,8 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEditor.Experimental.GraphView;
+using System;
 
 public class UnitController : MonoBehaviour
 {
@@ -14,6 +16,8 @@ public class UnitController : MonoBehaviour
     bool UnitSelected = false;
     bool CanMove = true;
     string state = "idle";
+    Vector3 selectedUnitPos;
+    Vector3 objPos;
 
     List<TileObj> path = new List<TileObj>();
 
@@ -42,6 +46,7 @@ public class UnitController : MonoBehaviour
             if(hasHit)
             {
                 Transform obj = hit.transform.parent;
+                objPos = obj.transform.position;
                 if(obj.CompareTag("Tile") && UnitSelected && CanMove)
                 {
                     if(pathfinder.GetReachedTiles().ContainsKey(obj.GetComponent<Tile>().pos))
@@ -49,8 +54,10 @@ public class UnitController : MonoBehaviour
                         state = "moving";
                         CanMove = false;
                         Vector2Int targetPos = obj.GetComponent<Tile>().pos;
-                        Vector2Int startPos = new Vector2Int((int) selectedUnit.transform.position.x,(int) selectedUnit.transform.position.z);
+                        Vector2Int startPos = new Vector2Int((int) selectedUnitPos.x,(int) selectedUnitPos.z);
+                        print(startPos);
                         mapManager.UnblockNode(startPos);
+                        //mapManager.UnblockNode(selectedUnit.GetComponent<Unit>().pos);
                         pathfinder.SetNewDestination(startPos, targetPos);
                         RecalculatePath(true);
                     }
@@ -68,7 +75,23 @@ public class UnitController : MonoBehaviour
                             mapManager.ResetNodes();
                             selectedUnit = obj;
                             selectedUnit.GetComponentInChildren<MeshRenderer>().material = selectedAllyMat;
+                            selectedUnitPos = objPos;
                             UnitSelected = true;
+                        }
+                    }
+                }
+                else if(obj.CompareTag("Enemy"))
+                {
+                    if(UnitSelected && state == "shoot")
+                    {
+                        if(CheckLOS(selectedUnitPos,objPos,"Enemy"))
+                        {
+                            print("enemy shot");
+                            state = "idle";
+                        }
+                        else
+                        {
+                            print("cant target enemy");
                         }
                     }
                 }
@@ -111,6 +134,7 @@ public class UnitController : MonoBehaviour
                 yield return new WaitForEndOfFrame();
             }
             selectedUnit.GetComponent<Unit>().pos = path[i].pos;
+            selectedUnitPos = mapManager.GetWorldPositionFromPos(path[i].pos);
         }
         mapManager.BlockNode(selectedUnit.GetComponent<Unit>().pos);
         mapManager.ResetNodes();
@@ -119,14 +143,41 @@ public class UnitController : MonoBehaviour
     }
 
 
+    public bool CheckLOS(Vector3 start, Vector3 end, String tag)
+    {
+        RaycastHit hit;
+        if(Physics.Linecast(selectedUnitPos,objPos, out hit))
+        {
+            Transform obj = hit.transform.parent;
+            if(obj.CompareTag(tag))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            return false;
+        }
+    }
 
-
-    public void move_pressed()
+    public void Move_Pressed()
     {
         if(UnitSelected && CanMove)
         {
-            state = "move?";
+            state = "move";
             pathfinder.BFS(selectedUnit.GetComponent<Unit>().pos,5);
+        }
+    }
+
+    public void Shoot_Pressed()
+    {
+        if(UnitSelected && CanMove)
+        {
+            state = "shoot";
         }
     }
 }

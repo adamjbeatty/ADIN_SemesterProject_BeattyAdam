@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class Unit : MonoBehaviour
@@ -7,6 +8,7 @@ public class Unit : MonoBehaviour
     public Vector2Int pos;
     [SerializeField] int health;
     [SerializeField] int speed;
+    [SerializeField] Transform healthBar;
     public int movementRemaining;
     public bool takenTurn;
     TileContainerScript mapManager;
@@ -24,5 +26,7 @@ public class Unit : MonoBehaviour
         pos = new Vector2Int(x / mapManager.UnityGridSize, z / mapManager.UnityGridSize);
 
         mapManager.BlockNode(pos);
+
+        healthBar.GetComponentInChildren<TextMeshPro>().text = health.ToString();
     }
 }
