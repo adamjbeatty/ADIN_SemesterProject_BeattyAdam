@@ -5,10 +5,16 @@ public class Unit : MonoBehaviour
 {
     
     public Vector2Int pos;
+    [SerializeField] int health;
+    [SerializeField] int speed;
+    public int movementRemaining;
+    public bool takenTurn;
     TileContainerScript mapManager;
 
     IEnumerator Start()
     {
+        movementRemaining = speed;
+
         yield return new WaitForEndOfFrame();
 
         mapManager = FindAnyObjectByType<TileContainerScript>();

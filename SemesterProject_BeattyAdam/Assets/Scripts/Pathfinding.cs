@@ -72,7 +72,6 @@ public class Pathfinding : MonoBehaviour
                     currentTile = curFrontier.Dequeue();
                     frontier.Dequeue();
                     currentTile.explored = true;
-                    Debug.Log(mapManager.SelectableMat);
                     ExploreNeighbors();
                 }
         }

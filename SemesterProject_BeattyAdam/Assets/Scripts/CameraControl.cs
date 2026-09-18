@@ -15,7 +15,7 @@ public class CameraControl : MonoBehaviour
     void Start()
     {
         rotationSpeed = 50.0f;
-        scrollSpeed = 1.5f;
+        scrollSpeed = .2f;
         moveSpeed = 5f;
 
         forward = transform.forward;
@@ -68,12 +68,11 @@ public class CameraControl : MonoBehaviour
         Vector2 scroll = UnityEngine.InputSystem.Mouse.current.scroll.ReadValue();
         if(scroll.y > 0f)
         {
-            transform.Translate(Vector3.forward * scrollSpeed);
-            Debug.Log(scrollSpeed);
+            transform.GetComponent<Camera>().orthographicSize -= scrollSpeed;
         }
         else if(scroll.y < 0f)
         {
-            transform.Translate(Vector3.back * scrollSpeed);
+            transform.GetComponent<Camera>().orthographicSize += scrollSpeed;
         }
     }
 }

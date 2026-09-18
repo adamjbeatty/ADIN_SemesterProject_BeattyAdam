@@ -7,10 +7,13 @@ using UnityEngine.InputSystem;
 public class UnitController : MonoBehaviour
 {
     [SerializeField] float movementSpeed;
+    [SerializeField] Material allyMat;
+    [SerializeField] Material selectedAllyMat;
 
     Transform selectedUnit;
     bool UnitSelected = false;
     bool CanMove = true;
+    string state = "idle";
 
     List<TileObj> path = new List<TileObj>();
 
@@ -43,14 +46,13 @@ public class UnitController : MonoBehaviour
                 {
                     if(pathfinder.GetReachedTiles().ContainsKey(obj.GetComponent<Tile>().pos))
                     {
+                        state = "moving";
                         CanMove = false;
                         Vector2Int targetPos = obj.GetComponent<Tile>().pos;
                         Vector2Int startPos = new Vector2Int((int) selectedUnit.transform.position.x,(int) selectedUnit.transform.position.z);
                         mapManager.UnblockNode(startPos);
                         pathfinder.SetNewDestination(startPos, targetPos);
                         RecalculatePath(true);
-                        obj = null;
-                        UnitSelected = false;
                     }
                 }
                 else if(obj.CompareTag("Unit"))
@@ -59,10 +61,14 @@ public class UnitController : MonoBehaviour
                     {
                         if(CanMove)
                         {
+                            if(UnitSelected)
+                            {
+                                selectedUnit.GetComponentInChildren<MeshRenderer>().material = allyMat;
+                            }
                             mapManager.ResetNodes();
                             selectedUnit = obj;
+                            selectedUnit.GetComponentInChildren<MeshRenderer>().material = selectedAllyMat;
                             UnitSelected = true;
-                            pathfinder.BFS(obj.GetComponent<Unit>().pos,5);
                         }
                     }
                 }
@@ -109,5 +115,18 @@ public class UnitController : MonoBehaviour
         mapManager.BlockNode(selectedUnit.GetComponent<Unit>().pos);
         mapManager.ResetNodes();
         CanMove = true;
+        state = "idle";
+    }
+
+
+
+
+    public void move_pressed()
+    {
+        if(UnitSelected && CanMove)
+        {
+            state = "move?";
+            pathfinder.BFS(selectedUnit.GetComponent<Unit>().pos,5);
+        }
     }
 }
