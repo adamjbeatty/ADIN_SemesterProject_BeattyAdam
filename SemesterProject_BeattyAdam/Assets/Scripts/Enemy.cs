@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Numerics;
+using NUnit.Framework.Internal;
 using TMPro;
 using UnityEngine;
 
@@ -6,6 +8,7 @@ public class Enemy : MonoBehaviour
 {
     public Vector2Int pos;
     [SerializeField] int health;
+    public int startingHealth;
     [SerializeField] int speed;
     [SerializeField] Transform healthBar;
     public int movementRemaining;
@@ -15,6 +18,7 @@ public class Enemy : MonoBehaviour
     IEnumerator Start()
     {
         movementRemaining = speed;
+        startingHealth = health;
 
         yield return new WaitForEndOfFrame();
 
@@ -29,4 +33,25 @@ public class Enemy : MonoBehaviour
         healthBar.GetComponentInChildren<TextMeshPro>().text = health.ToString();
     }
 
+
+    public void Damage(int value)
+    {
+        if((health - value) > 0)
+        {
+            SetHealth(health - value);
+        }
+    }
+    public void SetHealth(int value)
+    {
+        health = value;
+        healthBar.GetComponentInChildren<TextMeshPro>().text = value.ToString();
+        SpriteRenderer[] rendererArray = healthBar.GetComponentsInChildren<SpriteRenderer>();
+        foreach(SpriteRenderer Rend in rendererArray)
+        {
+            if(Rend.gameObject.CompareTag("ScalableHP"))
+            {
+                Rend.size = new UnityEngine.Vector2((float)(0.96 * ((float)health / startingHealth)),Rend.size.y);
+            }
+        }
+    }
 }

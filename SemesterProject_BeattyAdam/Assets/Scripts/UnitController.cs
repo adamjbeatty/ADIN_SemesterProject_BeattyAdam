@@ -55,9 +55,7 @@ public class UnitController : MonoBehaviour
                         CanMove = false;
                         Vector2Int targetPos = obj.GetComponent<Tile>().pos;
                         Vector2Int startPos = new Vector2Int((int) selectedUnitPos.x,(int) selectedUnitPos.z);
-                        print(startPos);
                         mapManager.UnblockNode(startPos);
-                        //mapManager.UnblockNode(selectedUnit.GetComponent<Unit>().pos);
                         pathfinder.SetNewDestination(startPos, targetPos);
                         RecalculatePath(true);
                     }
@@ -86,6 +84,7 @@ public class UnitController : MonoBehaviour
                     {
                         if(CheckLOS(selectedUnitPos,objPos,"Enemy"))
                         {
+                            obj.GetComponent<Enemy>().Damage(15);
                             print("enemy shot");
                             state = "idle";
                         }
@@ -148,8 +147,8 @@ public class UnitController : MonoBehaviour
         RaycastHit hit;
         if(Physics.Linecast(selectedUnitPos,objPos, out hit))
         {
-            Transform obj = hit.transform.parent;
-            if(obj.CompareTag(tag))
+            Transform obj2 = hit.transform.parent;
+            if(obj2.CompareTag(tag))
             {
                 return true;
             }
