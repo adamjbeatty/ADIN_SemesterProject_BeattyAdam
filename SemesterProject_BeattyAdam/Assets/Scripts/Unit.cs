@@ -8,6 +8,7 @@ public class Unit : MonoBehaviour
     public Vector2Int pos;
     [SerializeField] int health;
     [SerializeField] int speed;
+    public int Speed {get {return speed;}}
     [SerializeField] Transform healthBar;
     public int movementRemaining;
     public bool takenTurn;

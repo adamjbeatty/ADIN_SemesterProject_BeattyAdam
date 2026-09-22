@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] int health;
     public int startingHealth;
     [SerializeField] int speed;
+    public int Speed {get {return speed;}}
     [SerializeField] Transform healthBar;
     public int movementRemaining;
     public bool takenTurn;

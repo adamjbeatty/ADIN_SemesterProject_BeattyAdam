@@ -12,14 +12,16 @@ public class UnitController : MonoBehaviour
     [SerializeField] Material allyMat;
     [SerializeField] Material selectedAllyMat;
 
-    Transform selectedUnit;
-    bool UnitSelected = false;
+    public Transform selectedUnit;
+    public bool UnitSelected = false;
     bool CanMove = true;
     string state = "idle";
     Vector3 selectedUnitPos;
     Vector3 objPos;
 
     List<TileObj> path = new List<TileObj>();
+    public List<Transform> friendlyUnits = new List<Transform>();
+    public List<Transform> enemyUnits = new List<Transform>();
 
     TileContainerScript mapManager;
     Pathfinding pathfinder;
@@ -29,6 +31,20 @@ public class UnitController : MonoBehaviour
     {
         mapManager = FindAnyObjectByType<TileContainerScript>();
         pathfinder = FindAnyObjectByType<Pathfinding>();
+
+        foreach(Transform child in transform)
+        {
+            if(child.CompareTag("Unit"))
+            {
+                friendlyUnits.Add(child);
+                print("added a friendly unit");
+            }
+            else if(child.CompareTag("Enemy"))
+            {
+                enemyUnits.Add(child);
+                print("added an enemy unit");
+            }
+        }
     }
 
     // Update is called once per frame
@@ -82,7 +98,7 @@ public class UnitController : MonoBehaviour
                 {
                     if(UnitSelected && state == "shoot")
                     {
-                        if(CheckLOS(selectedUnitPos,objPos,"Enemy"))
+                        if(CheckLOS(selectedUnitPos,objPos,obj))
                         {
                             obj.GetComponent<Enemy>().Damage(15);
                             print("enemy shot");
@@ -142,13 +158,13 @@ public class UnitController : MonoBehaviour
     }
 
 
-    public bool CheckLOS(Vector3 start, Vector3 end, String tag)
+    public bool CheckLOS(Vector3 start, Vector3 end, Transform target)
     {
         RaycastHit hit;
         if(Physics.Linecast(selectedUnitPos,objPos, out hit))
         {
             Transform obj2 = hit.transform.parent;
-            if(obj2.CompareTag(tag))
+            if(obj2 == target)
             {
                 return true;
             }
