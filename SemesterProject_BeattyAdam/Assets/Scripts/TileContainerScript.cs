@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework.Internal;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering.Universal;
 
 public class TileContainerScript : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class TileContainerScript : MonoBehaviour
     Dictionary<Vector2Int, TileObj> allTiles = new Dictionary<Vector2Int, TileObj>();
     public Dictionary<Vector2Int, TileObj> AllTiles { get { return allTiles;}}
 
+    UnitController unitController;
+
 
     public Dictionary<Vector2Int, TileObj> GetTiles()
     {
@@ -28,6 +31,7 @@ public class TileContainerScript : MonoBehaviour
     void Awake()
     {
         createGrid();
+        unitController = FindAnyObjectByType<UnitController>();
     }
 
     private void createGrid()
@@ -89,11 +93,26 @@ public class TileContainerScript : MonoBehaviour
 
     public void ResetNodes()
     {
+
+        foreach(Transform unit in unitController.friendlyUnits)
+        {
+            Unit unitData = unit.GetComponent<Unit>();
+            allTiles[unitData.pos].walkable = false;
+        }
+        foreach(Transform unit in unitController.enemyUnits)
+        {
+            Enemy unitData = unit.GetComponent<Enemy>();
+            allTiles[unitData.pos].walkable = false;
+        }
+        
         foreach(KeyValuePair<Vector2Int,TileObj> entry in allTiles)
         {
             entry.Value.priorTile = null;
             entry.Value.explored = false;
             entry.Value.path = false;
+
+            
+
             if(entry.Value.walkable)
             {
                 GetRealTile(entry.Key).GetComponentInChildren<MeshRenderer>().material = blankMat;
@@ -101,6 +120,22 @@ public class TileContainerScript : MonoBehaviour
             else
             {
                 GetRealTile(entry.Key).GetComponentInChildren<MeshRenderer>().material = blockedMat;
+            }
+        }
+    }
+
+    public void MarkTilesInRange(Vector2Int pos, float range)
+    {
+        foreach(Transform child in TileParent)
+        {
+            if(child.CompareTag("Tile"))
+            {
+                Tile childData = child.GetComponent<Tile>();
+                if(Vector2Int.Distance(pos,childData.pos) <= range && pos != childData.pos)
+                {
+                    child.GetComponentInChildren<MeshRenderer>().material = selectableMat;
+                    allTiles[childData.pos].walkable = true;
+                }
             }
         }
     }

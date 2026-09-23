@@ -11,11 +11,13 @@ public class TurnManager : MonoBehaviour
     public bool turnActive = false;
 
     UnitController unitController;
+    TileContainerScript mapManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         unitController = FindAnyObjectByType<UnitController>();
+        mapManager = FindAnyObjectByType<TileContainerScript>();
     }
 
     // Update is called once per frame
@@ -30,22 +32,45 @@ public class TurnManager : MonoBehaviour
         {
             Unit unitData = unit.GetComponent<Unit>();
             unitData.movementRemaining = unitData.Speed;
+            unitData.actionsRemaining = 2;
             unitData.takenTurn = false;
         }
         foreach(Transform enemy in unitController.enemyUnits)
         {
             Enemy unitData = enemy.GetComponent<Enemy>();
             unitData.movementRemaining = unitData.Speed;
+            unitData.actionsRemaining = 2;
             unitData.takenTurn = false;
+        }
+    }
+
+    void CheckEndOfRound()
+    {
+        bool remainingUnits = false;
+        foreach(Transform unit in unitController.friendlyUnits)
+        {
+            Unit unitData = unit.GetComponent<Unit>();
+            if(!unitData.takenTurn)
+            {
+                remainingUnits = true;
+            }
+        }
+
+        if(!remainingUnits)
+        {
+            resetTurns();
+            print("Unit turns have been reset");
         }
     }
 
     public void beginTurn()
     {
-        print("step 1");
-        if(unitController.UnitSelected && playerTurn)
+        if(turnActive && unitController.CanMove)
         {
-            print("step 2");
+            endTurn();
+        }
+        else if(unitController.UnitSelected && playerTurn)
+        {
             Transform unit = unitController.selectedUnit;
             Unit unitData = unit.GetComponent<Unit>();
 
@@ -56,23 +81,33 @@ public class TurnManager : MonoBehaviour
                 activeUnit = unit;
                 activeData = unitData;
             }
+            else
+            {
+                print("This unit has already taken it's turn");
+            }
+        }
+        else
+        {
+            print("Select a unit to start turn");
         }
     }
 
     void endTurn()
     {
-        
-
+        print("This units turn is now over");
+        activeData.takenTurn = true;
         activeUnit = null;
         activeData = null;
+        turnActive = false;
         //playerTurn = false;
+        mapManager.ResetNodes();
+        CheckEndOfRound();
+
     }
 
-    void CheckPotential(Transform unit)
+    public void CheckPotential()
     {
-        Unit unitData = unit.GetComponent<Unit>();
-
-        if(unitData.movementRemaining <= 0 && unitData.actionsRemaining <= 0)
+        if(activeData.movementRemaining <= 0 && activeData.actionsRemaining <= 0)
         {
             endTurn();
         }

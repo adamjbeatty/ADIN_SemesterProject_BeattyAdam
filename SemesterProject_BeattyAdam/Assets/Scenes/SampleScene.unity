@@ -8951,13 +8951,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 1162423855}
+        m_TargetAssemblyTypeName: UnitController, Assembly-CSharp
+        m_MethodName: melee_Pressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -13000,6 +13000,7 @@ MonoBehaviour:
   selectedAllyMat: {fileID: 2100000, guid: f54057392d81a09449475ff7289c81d4, type: 2}
   selectedUnit: {fileID: 0}
   UnitSelected: 0
+  CanMove: 1
   friendlyUnits: []
   enemyUnits: []
 --- !u!114 &1162423856

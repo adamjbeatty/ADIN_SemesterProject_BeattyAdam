@@ -13,6 +13,7 @@ public class Enemy : MonoBehaviour
     public int Speed {get {return speed;}}
     [SerializeField] Transform healthBar;
     public int movementRemaining;
+    public int actionsRemaining = 2;
     public bool takenTurn;
     TileContainerScript mapManager;
 

@@ -14,7 +14,7 @@ public class UnitController : MonoBehaviour
 
     public Transform selectedUnit;
     public bool UnitSelected = false;
-    bool CanMove = true;
+    public bool CanMove = true;
     string state = "idle";
     Vector3 selectedUnitPos;
     Vector3 objPos;
@@ -101,9 +101,9 @@ public class UnitController : MonoBehaviour
                         if(CheckLOS(selectedUnitPos,objPos,obj))
                         {
                             obj.GetComponent<Enemy>().Damage(15);
-                            print("enemy shot");
                             selectedUnit.GetComponent<Unit>().actionsRemaining -= 1;
                             state = "idle";
+                            turnManager.CheckPotential();
                         }
                         else
                         {
@@ -152,7 +152,8 @@ public class UnitController : MonoBehaviour
             selectedUnit.GetComponent<Unit>().pos = path[i].pos;
             selectedUnitPos = mapManager.GetWorldPositionFromPos(path[i].pos);
         }
-        selectedUnit.GetComponent<Unit>().movementRemaining -= path.Count;
+        selectedUnit.GetComponent<Unit>().movementRemaining -= (path.Count - 1);
+        turnManager.CheckPotential();
         mapManager.BlockNode(selectedUnit.GetComponent<Unit>().pos);
         mapManager.ResetNodes();
         CanMove = true;
@@ -183,24 +184,39 @@ public class UnitController : MonoBehaviour
 
     public void Move_Pressed()
     {
+        mapManager.ResetNodes();
         if((selectedUnit == turnManager.activeUnit) && CanMove)
         {
             if(selectedUnit.GetComponent<Unit>().movementRemaining > 0)
             {
                 state = "move";
-                pathfinder.BFS(selectedUnit.GetComponent<Unit>().pos,5);
+                pathfinder.BFS(selectedUnit.GetComponent<Unit>().pos,selectedUnit.GetComponent<Unit>().movementRemaining);
             }
         }
     }
 
     public void Shoot_Pressed()
     {
+        mapManager.ResetNodes();
         if((selectedUnit == turnManager.activeUnit) && CanMove)
         {
             if(selectedUnit.GetComponent<Unit>().actionsRemaining > 0)
             {
                 print("Now shooting");
                 state = "shoot";
+            }
+        }
+    }
+
+    public void melee_Pressed()
+    {
+        mapManager.ResetNodes();
+        if((selectedUnit == turnManager.activeUnit) && CanMove)
+        {
+            if(selectedUnit.GetComponent<Unit>().actionsRemaining > 0)
+            {
+                mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,1.5f);
+                state = "melee";
             }
         }
     }
