@@ -42,13 +42,17 @@ public class TurnManager : MonoBehaviour
 
     public void beginTurn()
     {
+        print("step 1");
         if(unitController.UnitSelected && playerTurn)
         {
+            print("step 2");
             Transform unit = unitController.selectedUnit;
             Unit unitData = unit.GetComponent<Unit>();
 
             if(!unitData.takenTurn)
             {
+                print("Starting turn for selected unit");
+                turnActive = true;
                 activeUnit = unit;
                 activeData = unitData;
             }
@@ -57,8 +61,20 @@ public class TurnManager : MonoBehaviour
 
     void endTurn()
     {
+        
+
         activeUnit = null;
         activeData = null;
-        playerTurn = false;
+        //playerTurn = false;
+    }
+
+    void CheckPotential(Transform unit)
+    {
+        Unit unitData = unit.GetComponent<Unit>();
+
+        if(unitData.movementRemaining <= 0 && unitData.actionsRemaining <= 0)
+        {
+            endTurn();
+        }
     }
 }

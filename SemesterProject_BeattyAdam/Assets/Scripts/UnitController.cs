@@ -25,10 +25,12 @@ public class UnitController : MonoBehaviour
 
     TileContainerScript mapManager;
     Pathfinding pathfinder;
+    TurnManager turnManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        turnManager = FindAnyObjectByType<TurnManager>();
         mapManager = FindAnyObjectByType<TileContainerScript>();
         pathfinder = FindAnyObjectByType<Pathfinding>();
 
@@ -37,12 +39,10 @@ public class UnitController : MonoBehaviour
             if(child.CompareTag("Unit"))
             {
                 friendlyUnits.Add(child);
-                print("added a friendly unit");
             }
             else if(child.CompareTag("Enemy"))
             {
                 enemyUnits.Add(child);
-                print("added an enemy unit");
             }
         }
     }
@@ -102,6 +102,7 @@ public class UnitController : MonoBehaviour
                         {
                             obj.GetComponent<Enemy>().Damage(15);
                             print("enemy shot");
+                            selectedUnit.GetComponent<Unit>().actionsRemaining -= 1;
                             state = "idle";
                         }
                         else
@@ -151,6 +152,7 @@ public class UnitController : MonoBehaviour
             selectedUnit.GetComponent<Unit>().pos = path[i].pos;
             selectedUnitPos = mapManager.GetWorldPositionFromPos(path[i].pos);
         }
+        selectedUnit.GetComponent<Unit>().movementRemaining -= path.Count;
         mapManager.BlockNode(selectedUnit.GetComponent<Unit>().pos);
         mapManager.ResetNodes();
         CanMove = true;
@@ -181,18 +183,25 @@ public class UnitController : MonoBehaviour
 
     public void Move_Pressed()
     {
-        if(UnitSelected && CanMove)
+        if((selectedUnit == turnManager.activeUnit) && CanMove)
         {
-            state = "move";
-            pathfinder.BFS(selectedUnit.GetComponent<Unit>().pos,5);
+            if(selectedUnit.GetComponent<Unit>().movementRemaining > 0)
+            {
+                state = "move";
+                pathfinder.BFS(selectedUnit.GetComponent<Unit>().pos,5);
+            }
         }
     }
 
     public void Shoot_Pressed()
     {
-        if(UnitSelected && CanMove)
+        if((selectedUnit == turnManager.activeUnit) && CanMove)
         {
-            state = "shoot";
+            if(selectedUnit.GetComponent<Unit>().actionsRemaining > 0)
+            {
+                print("Now shooting");
+                state = "shoot";
+            }
         }
     }
 }
