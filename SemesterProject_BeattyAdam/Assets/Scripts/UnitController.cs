@@ -98,12 +98,20 @@ public class UnitController : MonoBehaviour
                 {
                     if(UnitSelected && state == "shoot")
                     {
-                        if(CheckLOS(selectedUnitPos,objPos,obj))
+                        if(CheckLOS(selectedUnitPos,objPos,obj) && Attack(obj.GetComponent<Enemy>(),6f,15))
                         {
-                            obj.GetComponent<Enemy>().Damage(15);
-                            selectedUnit.GetComponent<Unit>().actionsRemaining -= 1;
-                            state = "idle";
-                            turnManager.CheckPotential();
+                            
+                        }
+                        else
+                        {
+                            print("cant target enemy");
+                        }
+                    }
+                    else if(UnitSelected && state == "melee")
+                    {
+                        if(CheckLOS(selectedUnitPos,objPos,obj) && Attack(obj.GetComponent<Enemy>(),1.5f,30))
+                        {
+                            
                         }
                         else
                         {
@@ -182,6 +190,33 @@ public class UnitController : MonoBehaviour
         }
     }
 
+    public bool Attack(Enemy target, float range, int damage)
+    {
+        if(Vector2Int.Distance(turnManager.activeUnit.GetComponent<Unit>().pos, target.pos) <= range)
+        {
+            if(target.Damage(damage))
+            {
+                mapManager.AllTiles[target.pos].walkable = true;
+                enemyUnits.Remove(target.transform);
+                print("removed enemy");
+            }
+            turnManager.activeUnit.GetComponent<Unit>().actionsRemaining -= 1;
+
+            if(turnManager.activeUnit.GetComponent<Unit>().actionsRemaining <= 0)
+            {
+                mapManager.ResetNodes();
+                state = "idle";
+                turnManager.CheckPotential();
+            }
+
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
     public void Move_Pressed()
     {
         mapManager.ResetNodes();
@@ -202,7 +237,7 @@ public class UnitController : MonoBehaviour
         {
             if(selectedUnit.GetComponent<Unit>().actionsRemaining > 0)
             {
-                print("Now shooting");
+                mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,6f);
                 state = "shoot";
             }
         }

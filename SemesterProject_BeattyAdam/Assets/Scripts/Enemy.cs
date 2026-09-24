@@ -36,11 +36,17 @@ public class Enemy : MonoBehaviour
     }
 
 
-    public void Damage(int value)
+    public bool Damage(int value)
     {
         if((health - value) > 0)
         {
             SetHealth(health - value);
+            return false;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return true;
         }
     }
     public void SetHealth(int value)

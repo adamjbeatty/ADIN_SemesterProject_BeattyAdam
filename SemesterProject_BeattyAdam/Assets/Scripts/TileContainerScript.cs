@@ -93,7 +93,7 @@ public class TileContainerScript : MonoBehaviour
 
     public void ResetNodes()
     {
-
+                /*
         foreach(Transform unit in unitController.friendlyUnits)
         {
             Unit unitData = unit.GetComponent<Unit>();
@@ -104,6 +104,7 @@ public class TileContainerScript : MonoBehaviour
             Enemy unitData = unit.GetComponent<Enemy>();
             allTiles[unitData.pos].walkable = false;
         }
+        */
         
         foreach(KeyValuePair<Vector2Int,TileObj> entry in allTiles)
         {
@@ -134,9 +135,19 @@ public class TileContainerScript : MonoBehaviour
                 if(Vector2Int.Distance(pos,childData.pos) <= range && pos != childData.pos)
                 {
                     child.GetComponentInChildren<MeshRenderer>().material = selectableMat;
-                    allTiles[childData.pos].walkable = true;
                 }
             }
+        }
+    }
+    public bool CheckInRange(Vector2Int pos, Vector2Int targetPos, float range)
+    {
+        if(Vector2Int.Distance(pos,targetPos) <= range)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 
