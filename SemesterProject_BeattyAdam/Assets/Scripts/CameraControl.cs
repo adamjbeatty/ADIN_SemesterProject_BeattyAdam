@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class CameraControl : MonoBehaviour
 {
@@ -73,6 +73,13 @@ public class CameraControl : MonoBehaviour
         else if(scroll.y < 0f)
         {
             transform.GetComponent<Camera>().orthographicSize += scrollSpeed;
+        }
+
+
+        if(UnityEngine.InputSystem.Keyboard.current.rKey.isPressed)
+        {
+            string currentScene = SceneManager.GetActiveScene().name;
+			SceneManager.LoadScene(currentScene);
         }
     }
 }

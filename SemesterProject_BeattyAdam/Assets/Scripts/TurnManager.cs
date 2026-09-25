@@ -80,6 +80,7 @@ public class TurnManager : MonoBehaviour
                 turnActive = true;
                 activeUnit = unit;
                 activeData = unitData;
+                activeData.ActivateArrow();
             }
             else
             {
@@ -96,6 +97,7 @@ public class TurnManager : MonoBehaviour
     {
         print("This units turn is now over");
         activeData.takenTurn = true;
+        activeData.DeactivateArrow();
         activeUnit = null;
         activeData = null;
         turnActive = false;

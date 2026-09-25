@@ -3,20 +3,20 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-//using UnityEditor.Experimental.GraphView;
 using System;
+using TMPro;
 
 public class UnitController : MonoBehaviour
 {
     [SerializeField] float movementSpeed;
     [SerializeField] Material allyMat;
     [SerializeField] Material selectedAllyMat;
+    [SerializeField] Transform endText;
 
     public Transform selectedUnit;
     public bool UnitSelected = false;
     public bool CanMove = true;
     string state = "idle";
-    Vector3 selectedUnitPos;
     Vector3 objPos;
 
     List<TileObj> path = new List<TileObj>();
@@ -63,14 +63,14 @@ public class UnitController : MonoBehaviour
             {
                 Transform obj = hit.transform.parent;
                 objPos = obj.transform.position;
-                if(obj.CompareTag("Tile") && UnitSelected && CanMove)
+                if(obj.CompareTag("Tile") && state == "move" && CanMove)
                 {
                     if(pathfinder.GetReachedTiles().ContainsKey(obj.GetComponent<Tile>().pos))
                     {
                         state = "moving";
                         CanMove = false;
                         Vector2Int targetPos = obj.GetComponent<Tile>().pos;
-                        Vector2Int startPos = new Vector2Int((int) selectedUnitPos.x,(int) selectedUnitPos.z);
+                        Vector2Int startPos = new Vector2Int((int) turnManager.activeUnit.position.x,(int) turnManager.activeUnit.position.z);
                         mapManager.UnblockNode(startPos);
                         pathfinder.SetNewDestination(startPos, targetPos);
                         RecalculatePath(true);
@@ -89,7 +89,6 @@ public class UnitController : MonoBehaviour
                             mapManager.ResetNodes();
                             selectedUnit = obj;
                             selectedUnit.GetComponentInChildren<MeshRenderer>().material = selectedAllyMat;
-                            selectedUnitPos = objPos;
                             UnitSelected = true;
                         }
                     }
@@ -98,7 +97,7 @@ public class UnitController : MonoBehaviour
                 {
                     if(UnitSelected && state == "shoot")
                     {
-                        if(CheckLOS(selectedUnitPos,objPos,obj) && Attack(obj.GetComponent<Enemy>(),6f,15))
+                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Enemy>(),6f,150))
                         {
                             
                         }
@@ -109,7 +108,7 @@ public class UnitController : MonoBehaviour
                     }
                     else if(UnitSelected && state == "melee")
                     {
-                        if(CheckLOS(selectedUnitPos,objPos,obj) && Attack(obj.GetComponent<Enemy>(),1.5f,30))
+                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Enemy>(),1.5f,30))
                         {
                             
                         }
@@ -145,25 +144,25 @@ public class UnitController : MonoBehaviour
     {
         for(int i = 1;i < path.Count; i++)
         {
-            Vector3 startPos = selectedUnit.position;
+            Vector3 startPos = turnManager.activeUnit.position;
             Vector3 endPos = mapManager.GetWorldPositionFromPos(path[i].pos);
             float travelPercent = 0f;
 
-            selectedUnit.LookAt(endPos);
+            turnManager.activeUnit.LookAt(endPos);
 
             while(travelPercent < 1f)
             {
                 travelPercent += (Time.deltaTime * movementSpeed);
-                selectedUnit.position = Vector3.Lerp(startPos, endPos, travelPercent);
+                turnManager.activeUnit.position = Vector3.Lerp(startPos, endPos, travelPercent);
                 yield return new WaitForEndOfFrame();
             }
-            selectedUnit.GetComponent<Unit>().pos = path[i].pos;
-            selectedUnitPos = mapManager.GetWorldPositionFromPos(path[i].pos);
+            turnManager.activeUnit.GetComponent<Unit>().pos = path[i].pos;
+            //selectedUnitPos = mapManager.GetWorldPositionFromPos(path[i].pos);
         }
-        selectedUnit.GetComponent<Unit>().movementRemaining -= (path.Count - 1);
-        turnManager.CheckPotential();
-        mapManager.BlockNode(selectedUnit.GetComponent<Unit>().pos);
+        turnManager.activeUnit.GetComponent<Unit>().movementRemaining -= (path.Count - 1);
+        mapManager.BlockNode(turnManager.activeUnit.GetComponent<Unit>().pos);
         mapManager.ResetNodes();
+        turnManager.CheckPotential();
         CanMove = true;
         state = "idle";
     }
@@ -172,7 +171,7 @@ public class UnitController : MonoBehaviour
     public bool CheckLOS(Vector3 start, Vector3 end, Transform target)
     {
         RaycastHit hit;
-        if(Physics.Linecast(selectedUnitPos,objPos, out hit))
+        if(Physics.Linecast(start,end, out hit))
         {
             Transform obj2 = hit.transform.parent;
             if(obj2 == target)
@@ -199,6 +198,11 @@ public class UnitController : MonoBehaviour
                 mapManager.AllTiles[target.pos].walkable = true;
                 enemyUnits.Remove(target.transform);
                 print("removed enemy");
+
+                if(enemyUnits.Count <= 0)
+                {
+                    endText.GetComponent<TextMeshProUGUI>().enabled = true;
+                }
             }
             turnManager.activeUnit.GetComponent<Unit>().actionsRemaining -= 1;
 
@@ -220,12 +224,12 @@ public class UnitController : MonoBehaviour
     public void Move_Pressed()
     {
         mapManager.ResetNodes();
-        if((selectedUnit == turnManager.activeUnit) && CanMove)
+        if(CanMove)
         {
-            if(selectedUnit.GetComponent<Unit>().movementRemaining > 0)
+            if(turnManager.activeUnit.GetComponent<Unit>().movementRemaining > 0)
             {
                 state = "move";
-                pathfinder.BFS(selectedUnit.GetComponent<Unit>().pos,selectedUnit.GetComponent<Unit>().movementRemaining);
+                pathfinder.BFS(turnManager.activeUnit.GetComponent<Unit>().pos,turnManager.activeUnit.GetComponent<Unit>().movementRemaining);
             }
         }
     }
@@ -233,11 +237,11 @@ public class UnitController : MonoBehaviour
     public void Shoot_Pressed()
     {
         mapManager.ResetNodes();
-        if((selectedUnit == turnManager.activeUnit) && CanMove)
+        if(CanMove)
         {
-            if(selectedUnit.GetComponent<Unit>().actionsRemaining > 0)
+            if(turnManager.activeUnit.GetComponent<Unit>().actionsRemaining > 0)
             {
-                mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,6f);
+                mapManager.MarkTilesInRange(turnManager.activeUnit.GetComponent<Unit>().pos,6f);
                 state = "shoot";
             }
         }
@@ -246,11 +250,11 @@ public class UnitController : MonoBehaviour
     public void melee_Pressed()
     {
         mapManager.ResetNodes();
-        if((selectedUnit == turnManager.activeUnit) && CanMove)
+        if(CanMove)
         {
-            if(selectedUnit.GetComponent<Unit>().actionsRemaining > 0)
+            if(turnManager.activeUnit.GetComponent<Unit>().actionsRemaining > 0)
             {
-                mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,1.5f);
+                mapManager.MarkTilesInRange(turnManager.activeUnit.GetComponent<Unit>().pos,1.5f);
                 state = "melee";
             }
         }
