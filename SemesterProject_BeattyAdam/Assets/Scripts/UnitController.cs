@@ -97,7 +97,7 @@ public class UnitController : MonoBehaviour
                 {
                     if(UnitSelected && state == "shoot")
                     {
-                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Enemy>(),6f,150))
+                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Enemy>(),6f,15))
                         {
                             
                         }
@@ -157,7 +157,6 @@ public class UnitController : MonoBehaviour
                 yield return new WaitForEndOfFrame();
             }
             turnManager.activeUnit.GetComponent<Unit>().pos = path[i].pos;
-            //selectedUnitPos = mapManager.GetWorldPositionFromPos(path[i].pos);
         }
         turnManager.activeUnit.GetComponent<Unit>().movementRemaining -= (path.Count - 1);
         mapManager.BlockNode(turnManager.activeUnit.GetComponent<Unit>().pos);
@@ -224,7 +223,7 @@ public class UnitController : MonoBehaviour
     public void Move_Pressed()
     {
         mapManager.ResetNodes();
-        if(CanMove)
+        if(CanMove && turnManager.activeUnit != null)
         {
             if(turnManager.activeUnit.GetComponent<Unit>().movementRemaining > 0)
             {
@@ -237,7 +236,7 @@ public class UnitController : MonoBehaviour
     public void Shoot_Pressed()
     {
         mapManager.ResetNodes();
-        if(CanMove)
+        if(CanMove && turnManager.activeUnit != null)
         {
             if(turnManager.activeUnit.GetComponent<Unit>().actionsRemaining > 0)
             {
@@ -250,7 +249,7 @@ public class UnitController : MonoBehaviour
     public void melee_Pressed()
     {
         mapManager.ResetNodes();
-        if(CanMove)
+        if(CanMove && turnManager.activeUnit != null)
         {
             if(turnManager.activeUnit.GetComponent<Unit>().actionsRemaining > 0)
             {
