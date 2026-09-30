@@ -77,6 +77,13 @@ public class Pathfinding : MonoBehaviour
         }
     }
 
+    public Vector2Int? BFSClosestTileInRange(int speed, float range)
+    {
+        
+
+        return null;
+    }
+
     void ExploreNeighbors()
     {
         List<TileObj> neighbors = new List<TileObj>();

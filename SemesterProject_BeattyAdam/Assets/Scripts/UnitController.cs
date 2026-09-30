@@ -20,8 +20,8 @@ public class UnitController : MonoBehaviour
     Vector3 objPos;
 
     List<TileObj> path = new List<TileObj>();
-    public List<Transform> friendlyUnits = new List<Transform>();
-    public List<Transform> enemyUnits = new List<Transform>();
+    public List<Unit> friendlyUnits = new List<Unit>();
+    public List<Unit> enemyUnits = new List<Unit>();
 
     TileContainerScript mapManager;
     Pathfinding pathfinder;
@@ -38,11 +38,11 @@ public class UnitController : MonoBehaviour
         {
             if(child.CompareTag("Unit"))
             {
-                friendlyUnits.Add(child);
+                friendlyUnits.Add(child.GetComponent<Unit>());
             }
             else if(child.CompareTag("Enemy"))
             {
-                enemyUnits.Add(child);
+                enemyUnits.Add(child.GetComponent<Unit>());
             }
         }
     }
@@ -97,7 +97,7 @@ public class UnitController : MonoBehaviour
                 {
                     if(UnitSelected && state == "shoot")
                     {
-                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Enemy>(),6f,15))
+                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Unit>(),6f,15))
                         {
                             
                         }
@@ -108,7 +108,7 @@ public class UnitController : MonoBehaviour
                     }
                     else if(UnitSelected && state == "melee")
                     {
-                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Enemy>(),1.5f,30))
+                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Unit>(),1.5f,30))
                         {
                             
                         }
@@ -188,14 +188,14 @@ public class UnitController : MonoBehaviour
         }
     }
 
-    public bool Attack(Enemy target, float range, int damage)
+    public bool Attack(Unit target, float range, int damage)
     {
-        if(Vector2Int.Distance(turnManager.activeUnit.GetComponent<Unit>().pos, target.pos) <= range)
+        if(Vector2Int.Distance(turnManager.activeUnit.GetComponent<Unit>().pos, target.GetComponent<Unit>().pos) <= range)
         {
             if(target.Damage(damage))
             {
                 mapManager.AllTiles[target.pos].walkable = true;
-                enemyUnits.Remove(target.transform);
+                enemyUnits.Remove(target);
                 print("removed enemy");
 
                 if(enemyUnits.Count <= 0)

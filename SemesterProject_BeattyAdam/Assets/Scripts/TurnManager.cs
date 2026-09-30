@@ -28,29 +28,26 @@ public class TurnManager : MonoBehaviour
 
     void resetTurns()
     {
-        foreach(Transform unit in unitController.friendlyUnits)
+        foreach(Unit unit in unitController.friendlyUnits)
         {
-            Unit unitData = unit.GetComponent<Unit>();
-            unitData.movementRemaining = unitData.Speed;
-            unitData.actionsRemaining = 2;
-            unitData.takenTurn = false;
+            unit.movementRemaining = unit.Speed;
+            unit.actionsRemaining = 2;
+            unit.takenTurn = false;
         }
-        foreach(Transform enemy in unitController.enemyUnits)
+        foreach(Unit enemy in unitController.enemyUnits)
         {
-            Enemy unitData = enemy.GetComponent<Enemy>();
-            unitData.movementRemaining = unitData.Speed;
-            unitData.actionsRemaining = 2;
-            unitData.takenTurn = false;
+            enemy.movementRemaining = enemy.Speed;
+            enemy.actionsRemaining = 2;
+            enemy.takenTurn = false;
         }
     }
 
     void CheckEndOfRound()
     {
         bool remainingUnits = false;
-        foreach(Transform unit in unitController.friendlyUnits)
+        foreach(Unit unit in unitController.friendlyUnits)
         {
-            Unit unitData = unit.GetComponent<Unit>();
-            if(!unitData.takenTurn)
+            if(!unit.takenTurn)
             {
                 remainingUnits = true;
             }
