@@ -93,18 +93,7 @@ public class TileContainerScript : MonoBehaviour
 
     public void ResetNodes()
     {
-                /*
-        foreach(Transform unit in unitController.friendlyUnits)
-        {
-            Unit unitData = unit.GetComponent<Unit>();
-            allTiles[unitData.pos].walkable = false;
-        }
-        foreach(Transform unit in unitController.enemyUnits)
-        {
-            Enemy unitData = unit.GetComponent<Enemy>();
-            allTiles[unitData.pos].walkable = false;
-        }
-        */
+                
         
         foreach(KeyValuePair<Vector2Int,TileObj> entry in allTiles)
         {

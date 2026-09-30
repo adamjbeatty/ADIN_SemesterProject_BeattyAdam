@@ -12,11 +12,11 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ignore Units
   - Water
   - UI
-  - 
-  - 
+  - Player Units
+  - Enemy Units
   - 
   - 
   - 

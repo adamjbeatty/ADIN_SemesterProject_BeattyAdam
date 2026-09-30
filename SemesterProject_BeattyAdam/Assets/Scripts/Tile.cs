@@ -3,7 +3,6 @@ using UnityEngine;
 public class Tile : MonoBehaviour
 {
     [SerializeField] bool blocked;
-    [SerializeField] bool pit;
     public Vector2Int pos;
 
     TileContainerScript mapManager;
@@ -19,11 +18,6 @@ public class Tile : MonoBehaviour
         if(blocked)
         {
             mapManager.BlockNode(pos);
-        }
-        if(pit)
-        {
-            mapManager.BlockNode(pos);
-            GetComponentInChildren<MeshRenderer>().enabled = false;
         }
     }
 }

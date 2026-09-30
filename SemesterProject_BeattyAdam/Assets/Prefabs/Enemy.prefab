@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5904226687577907149}
   - component: {fileID: 4454677183235781788}
   - component: {fileID: 457317228972349609}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3776584439757128060}
   - component: {fileID: 2311030176098475707}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -169,6 +169,10 @@ MonoBehaviour:
   movementRemaining: 0
   actionsRemaining: 2
   takenTurn: 0
+  longAttackRange: 0
+  shortAttackRange: 0
+  longAttackDamage: 0
+  shortAttackDamage: 0
 --- !u!1001 &2508907309059151729
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -221,9 +225,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4233158003324489601, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5880659280669143670, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Name
       value: HealthBG
+      objectReference: {fileID: 0}
+    - target: {fileID: 5880659280669143670, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8007488166419804713, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8007488166419804713, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_TagString

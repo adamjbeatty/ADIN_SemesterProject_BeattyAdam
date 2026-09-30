@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Linq;
+using System.Collections;
 
 public class EnemyAI : MonoBehaviour
 {
@@ -10,6 +12,8 @@ public class EnemyAI : MonoBehaviour
     private TileContainerScript mapManager;
     private UnitController unitController;
     private TurnManager turnManager;
+    private Pathfinding pathFinder;
+    
 
     
 
@@ -20,41 +24,178 @@ public class EnemyAI : MonoBehaviour
         mapManager = FindAnyObjectByType<TileContainerScript>();
         unitController = FindAnyObjectByType<UnitController>();
         turnManager = FindAnyObjectByType<TurnManager>();
+        pathFinder = FindAnyObjectByType<Pathfinding>();
     }
 
 
     //This function works by finding multiple important values to use in a chance based decision making algorithm to determine what an enemy will do with it's turn
 
     //The following are the different turn actions an enemy can take:
-    /*
-        - Charge             | Enemy spends entire turn and actions on approaching a position where it can attack a unit: Used enemy wants to perform an attack but is out of range of any units for this turn
-        - Flee               | Enemy spends entire turn running to the safest spot it can find : Rarely used when an enemy is very low hp
-        - Retreat and shoot  | Enemy moves to a safer spot within range of a unit and fires at them : Used when ranged weight is high enough and enemy dislikes it's current position
-        - Shoot              | Enemy stays in spot or reajusts to see a target and fires at units : Used when ranged weight is high enough and enemy likes it's current position
-        - Retreat and melee  | Enemy attacks a close by unit and then backs away : Used when melee weight is high enough and enemy dislikes it's current position
-        - Melee              | Enemy attacks a unit within range : Used when melee weight is high enough and enemy likes it's current position
-    */
+  
     public void TakeTurn(Transform chosenUnit)
     {
+        StartCoroutine(TakeTurnCo(chosenUnit));
+    }
+    public IEnumerator TakeTurnCo(Transform chosenUnit)
+    {
+        print("Taking Enemy turn");
+
         unit = chosenUnit;
         unitData = unit.GetComponent<Unit>();
 
-        //Determines the enemy unit's priority for each target
-        Dictionary<Unit, int> targetPrioDict = new Dictionary<Unit, int>();
+        //Determine whether the unit prefers melee or ranged combat
+        int meleeWeight = (int)(unitData.ShortAttackRange * 5) + unitData.ShortAttackDamage;
+        int rangeWeight = (int)(unitData.LongAttackRange) + unitData.ShortAttackDamage;
+        bool preferMelee = false;
 
-        foreach(Unit friendly in unitController.friendlyUnits)
+        if(rangeWeight < meleeWeight)
         {
-            float tempDist = Vector2Int.Distance(friendly.pos, unitData.pos);
-            
-            targetPrioDict.Add(friendly, (int)(200 - (friendly.Health + (tempDist * 30))));
+            preferMelee = true;
         }
 
-        //The enemies chosen target
-        Unit target = null;
 
-        while(target == null)
+        pathFinder.BFS(unitData.pos,unitData.movementRemaining,false);
+
+        int highestTileValue = -10;
+        bool willMelee = false;
+        Vector2Int highestValueTile = unitData.pos;
+
+        //Iterates through each tile the unit can move to to find which one is the best to move to
+
+        foreach (Vector2Int pos in pathFinder.GetReachedTiles().Keys)
         {
-            
+            int tempTileValue = 0;
+            int highestAttackValue = 0;
+            foreach (Unit friendly in unitController.friendlyUnits)
+            {
+
+                //Iterates through all posible attacks from tile to determine which is the best for the unit to make.
+
+                int tempMAttackValue = 0;
+                int tempRAttackValue = 0;
+                if(unitController.CheckLOS(pos, friendly.pos))
+                {
+                    tempTileValue -= 1;
+                    float distance = Vector2Int.Distance(pos, friendly.pos);
+
+                    if(distance <= unitData.ShortAttackRange)
+                    {
+                        tempMAttackValue = unitData.ShortAttackDamage + (int)distance;
+                        if(preferMelee)
+                        {
+                            tempMAttackValue *= 2;
+                        }
+                        if(friendly.Health <= (friendly.startingHealth / 2))
+                        {
+                            tempMAttackValue += 5;
+                        }
+
+                        if(tempMAttackValue > highestAttackValue)
+                        {
+                            highestAttackValue = tempMAttackValue;
+                        }
+                        if(tempMAttackValue + tempTileValue > highestTileValue)
+                        {
+                            willMelee = true;
+                        }
+
+                    }
+                    if (distance <= unitData.LongAttackRange)
+                    {
+                        tempRAttackValue = unitData.LongAttackDamage + (int)distance;
+                        if(!preferMelee)
+                        {
+                            tempRAttackValue *= 2;
+                        }
+                        if(friendly.Health <= (friendly.startingHealth / 2))
+                        {
+                            tempRAttackValue += 5;
+                        }
+
+                        if(tempRAttackValue > highestAttackValue)
+                        {
+                            highestAttackValue = tempRAttackValue;
+                        }
+                        if(tempRAttackValue + tempTileValue > highestTileValue)
+                        {
+                            willMelee = false;
+                        }
+                    }
+                }
+            }
+
+            if(highestTileValue < (tempTileValue + highestAttackValue))
+            {
+                highestTileValue = tempTileValue + highestAttackValue;
+                highestValueTile = pos;
+            }
         }
+        print(highestTileValue);
+        print(highestValueTile);
+        print(willMelee);
+
+        //Move unit to new position
+        unitController.moveDone = false;
+
+        Vector2Int targetPos = highestValueTile;
+        Vector2Int startPos = unitData.pos;
+        mapManager.UnblockNode(startPos);
+        pathFinder.SetNewDestination(startPos, targetPos);
+        unitController.RecalculatePath(true, unit);
+
+        yield return new WaitUntil(() => unitController.moveDone);
+
+        
+        //Can only be true if enemy can attack a unit on it's turn, if false will move towards units (or just do nothing for now)
+        //If true it will choose a target withing range based on possible damage and distance, plus a bit of a random modifier
+        if(highestTileValue > 0)
+        {
+            Unit bestTarget = null;
+            int mostValuableTarget = 0;
+            foreach(Unit friendly in unitController.friendlyUnits)
+            {
+                int targetValue = 0;
+                float distance = Vector2Int.Distance(unitData.pos, friendly.pos);
+
+                if(willMelee)
+                {
+                    if(distance < unitData.ShortAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
+                    {
+                        targetValue = unitData.ShortAttackDamage + (int)distance + Random.Range(0,5);
+                        if(friendly.Health <= (friendly.startingHealth / 2))
+                        {
+                            targetValue += 3;
+                        }
+                    }
+                }
+                else
+                {
+                    if(distance < unitData.LongAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
+                    {
+                        targetValue = unitData.LongAttackDamage + (int)distance + Random.Range(0,5);
+                        if(friendly.Health <= (friendly.startingHealth / 2))
+                        {
+                            targetValue += 3;
+                        }
+                    }
+                }
+
+                if(targetValue > mostValuableTarget)
+                {
+                    bestTarget = friendly;
+                    mostValuableTarget = targetValue;
+                }
+            }
+            if(willMelee)
+            {
+                unitController.Attack(unitData, bestTarget, unitData.ShortAttackRange, unitData.ShortAttackDamage);
+            }
+            else
+            {
+                unitController.Attack(unitData, bestTarget, unitData.LongAttackRange, unitData.LongAttackDamage);
+            }
+        }
+
+        turnManager.endTurn();
     }
 }

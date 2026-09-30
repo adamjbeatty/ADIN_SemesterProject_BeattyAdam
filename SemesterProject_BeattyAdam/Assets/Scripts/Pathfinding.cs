@@ -52,7 +52,7 @@ public class Pathfinding : MonoBehaviour
         return path;
     }
 
-    public void BFS(Vector2Int pos, int? speed)
+    public void BFS(Vector2Int pos, int? speed, bool markTiles)
     {
         startTile = allTiles[pos];
         //startTile.walkable = true;
@@ -64,16 +64,26 @@ public class Pathfinding : MonoBehaviour
         reached.Add(pos, allTiles[pos]);
 
         
-            for(int i = 0; i < speed; i++)
+        for(int i = 0; i < speed; i++)
+        {
+            Queue<TileObj> curFrontier = new Queue<TileObj>(frontier);
+            while(curFrontier.Count > 0)
             {
-                Queue<TileObj> curFrontier = new Queue<TileObj>(frontier);
-                while(curFrontier.Count > 0)
+                currentTile = curFrontier.Dequeue();
+                frontier.Dequeue();
+                currentTile.explored = true;
+                ExploreNeighbors();
+            }
+        }
+        if(markTiles)
+        {
+            foreach(Vector2Int tilePos in reached.Keys)
+            {
+                if(mapManager.AllTiles[tilePos].walkable)
                 {
-                    currentTile = curFrontier.Dequeue();
-                    frontier.Dequeue();
-                    currentTile.explored = true;
-                    ExploreNeighbors();
+                    mapManager.GetRealTile(tilePos).GetComponentInChildren<MeshRenderer>().material = mapManager.SelectableMat;
                 }
+            }
         }
     }
 
@@ -104,7 +114,6 @@ public class Pathfinding : MonoBehaviour
             {
                 neighbor.priorTile = currentTile;
                 reached.Add(neighbor.pos, neighbor);
-                mapManager.GetRealTile(neighbor.pos).GetComponentInChildren<MeshRenderer>().material = mapManager.SelectableMat;
                 frontier.Enqueue(neighbor);
             }
         }

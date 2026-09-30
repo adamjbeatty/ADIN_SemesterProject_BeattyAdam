@@ -7,6 +7,7 @@ public class Unit : MonoBehaviour
     
     public Vector2Int pos;
     [SerializeField] int health;
+    public int Health {get {return health;}}
     public int startingHealth;
     [SerializeField] int speed;
     public int Speed {get {return speed;}}
@@ -15,18 +16,24 @@ public class Unit : MonoBehaviour
     public int movementRemaining;
     public int actionsRemaining = 2;
     public bool takenTurn;
+    public int initiative;
     TileContainerScript mapManager;
 
 
     [SerializeField] float longAttackRange;
+    public float LongAttackRange { get { return longAttackRange;}}
     [SerializeField] float shortAttackRange;
-    [SerializeField] float longAttackDamage;
-    [SerializeField] float shortAttackDamage;
+    public float ShortAttackRange { get { return shortAttackRange;}}
+    [SerializeField] int longAttackDamage;
+    public int LongAttackDamage { get { return longAttackDamage;}}
+    [SerializeField] int shortAttackDamage;
+    public int ShortAttackDamage { get { return shortAttackDamage;}}
 
     IEnumerator Start()
     {
         movementRemaining = speed;
         startingHealth = health;
+        initiative = Random.Range(1,100);
 
         yield return new WaitForEndOfFrame();
 

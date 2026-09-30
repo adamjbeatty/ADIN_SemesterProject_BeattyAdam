@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
+using System.Collections;
 
 public class TurnManager : MonoBehaviour
 {
@@ -9,21 +12,57 @@ public class TurnManager : MonoBehaviour
     public bool playerTurn = true;
     //Determines if any friendly unit is currently taking their turn
     public bool turnActive = false;
+    public List<Unit> turnOrder = new List<Unit>();
+    private int turnIncrement = 0;
 
     UnitController unitController;
     TileContainerScript mapManager;
+    CanvasScript canvas;
+    EnemyAI enemyAI;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         unitController = FindAnyObjectByType<UnitController>();
         mapManager = FindAnyObjectByType<TileContainerScript>();
+        canvas = FindAnyObjectByType<CanvasScript>();
+        enemyAI = FindAnyObjectByType<EnemyAI>();
     }
-
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
         
+    }
+
+   
+    public void PopulateTurnOrder(List<Unit> list1, List<Unit> list2)
+    {
+        turnOrder.AddRange(new List<Unit>(list1));
+        turnOrder.AddRange(new List<Unit>(list2));
+
+        turnOrder.Sort((u1, u2) => u1.initiative.CompareTo(u2.initiative));
+
+        foreach(Unit unit in turnOrder)
+        {
+            print(unit.transform.tag);
+        }
+    }
+
+    public void BeginCombat()
+    {
+        turnIncrement = 0;
+        if(turnOrder[0].transform.CompareTag("Unit"))
+        {
+            playerTurn = true;
+            canvas.SetTurnText("Player Turn");
+            canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
+            canvas.BlockTurnButton();
+        }
+        else
+        {
+            playerTurn = false;
+            canvas.BlockAllButtons();
+            canvas.BlockTurnButton();
+            StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
+        }
     }
 
     void resetTurns()
@@ -44,36 +83,26 @@ public class TurnManager : MonoBehaviour
 
     void CheckEndOfRound()
     {
-        bool remainingUnits = false;
-        foreach(Unit unit in unitController.friendlyUnits)
+        if(turnIncrement > turnOrder.Count - 1)
         {
-            if(!unit.takenTurn)
-            {
-                remainingUnits = true;
-            }
-        }
-
-        if(!remainingUnits)
-        {
+            turnIncrement = 0;
             resetTurns();
-            print("Unit turns have been reset");
+            print("Top of Initiative!");
         }
     }
 
-    public void beginTurn()
+    public void beginPlayerTurn()
     {
-        if(turnActive && unitController.CanMove)
-        {
-            endTurn();
-        }
-        else if(unitController.UnitSelected && playerTurn)
+        canvas.SetDirectionText("Use all actions or click 'end turn'");
+        canvas.UnblockTurnButton();
+
+        if(unitController.UnitSelected && playerTurn)
         {
             Transform unit = unitController.selectedUnit;
             Unit unitData = unit.GetComponent<Unit>();
 
             if(!unitData.takenTurn)
             {
-                print("Starting turn for selected unit");
                 turnActive = true;
                 activeUnit = unit;
                 activeData = unitData;
@@ -84,31 +113,76 @@ public class TurnManager : MonoBehaviour
                 print("This unit has already taken it's turn");
             }
         }
+    }
+
+    public IEnumerator BeginEnemyTurn(Unit enemy)
+    {
+        canvas.BlockAllButtons();
+        canvas.SetTurnText("Enemy Turn");
+        canvas.SetDirectionText("Wait for enemy turn to finish");
+
+        yield return new WaitForSeconds(3);
+        enemyAI.TakeTurn(enemy.transform);
+    }
+
+    public void endTurn()
+    {
+        canvas.BlockAllButtons();
+        canvas.BlockTurnButton();
+        turnIncrement += 1;
+
+        if(playerTurn)
+        {
+            activeData.takenTurn = true;
+            activeData.DeactivateArrow();
+            activeUnit = null;
+            activeData = null;
+            turnActive = false;
+            mapManager.ResetNodes();
+            CheckEndOfRound();
+
+            if(turnOrder[turnIncrement].transform.CompareTag("Enemy"))
+            {
+                playerTurn = false;
+                StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
+            }
+            else
+            {
+                canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
+            }
+        }
         else
         {
-            print("Select a unit to start turn");
+            mapManager.ResetNodes();
+            CheckEndOfRound();
+
+            if(turnOrder[turnIncrement].transform.CompareTag("Unit"))
+            {
+                playerTurn = true;
+                canvas.SetTurnText("Player Turn");
+                canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
+            }
+            else
+            {
+                StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
+            }
         }
     }
 
-    void endTurn()
+    public void CheckPotential(Unit checkedUnit)
     {
-        print("This units turn is now over");
-        activeData.takenTurn = true;
-        activeData.DeactivateArrow();
-        activeUnit = null;
-        activeData = null;
-        turnActive = false;
-        //playerTurn = false;
-        mapManager.ResetNodes();
-        CheckEndOfRound();
-
-    }
-
-    public void CheckPotential()
-    {
-        if(activeData.movementRemaining <= 0 && activeData.actionsRemaining <= 0)
+        if(checkedUnit.movementRemaining <= 0 && checkedUnit.actionsRemaining <= 0)
         {
             endTurn();
         }
+    }
+
+    public void RemoveFromOrder(Unit deletedUnit)
+    {
+        if(turnIncrement >= turnOrder.IndexOf(deletedUnit))
+        {
+            turnIncrement -= 1;
+        }
+        turnOrder.Remove(deletedUnit);
     }
 }
