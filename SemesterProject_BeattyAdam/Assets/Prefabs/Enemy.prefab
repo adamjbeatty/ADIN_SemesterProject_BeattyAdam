@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 457317228972349609}
   m_Layer: 7
   m_Name: Capsule
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -166,9 +166,11 @@ MonoBehaviour:
   speed: 0
   healthBar: {fileID: 1558640042194143693}
   arrow: {fileID: 0}
+  infoText: {fileID: 0}
   movementRemaining: 0
   actionsRemaining: 2
   takenTurn: 0
+  initiative: 0
   longAttackRange: 0
   shortAttackRange: 0
   longAttackDamage: 0

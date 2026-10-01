@@ -134,6 +134,8 @@ public class TurnManager : MonoBehaviour
         if(playerTurn)
         {
             activeData.takenTurn = true;
+            activeData.movementRemaining = 0;
+            activeData.actionsRemaining = 0;
             activeData.DeactivateArrow();
             activeUnit = null;
             activeData = null;
@@ -141,6 +143,7 @@ public class TurnManager : MonoBehaviour
             mapManager.ResetNodes();
             CheckEndOfRound();
 
+            /*
             if(turnOrder[turnIncrement].transform.CompareTag("Enemy"))
             {
                 playerTurn = false;
@@ -150,12 +153,14 @@ public class TurnManager : MonoBehaviour
             {
                 canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
             }
+            */
         }
         else
         {
             mapManager.ResetNodes();
             CheckEndOfRound();
 
+            /*
             if(turnOrder[turnIncrement].transform.CompareTag("Unit"))
             {
                 playerTurn = true;
@@ -166,6 +171,27 @@ public class TurnManager : MonoBehaviour
             {
                 StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
             }
+            */
+        }
+
+        if(turnOrder[turnIncrement].transform.CompareTag("Unit"))
+        {
+            playerTurn = true;
+            canvas.SetTurnText("Player Turn");
+            canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
+
+            if(unitController.selectedUnit != null)
+            {
+                if(!unitController.selectedUnit.GetComponent<Unit>().takenTurn)
+                {
+                    canvas.UnblockAllButtons();
+                }
+            }
+        }
+        else
+        {
+            playerTurn = false;
+            StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
         }
     }
 

@@ -164,7 +164,8 @@ public class TileContainerScript : MonoBehaviour
 
 
     public Camera mainCamera;
-    public Transform target; //last or currently hovered tile depending on context
+    public Transform tileTarget; //last or currently hovered tile depending on context
+    public Unit unitTarget;
 
 
     // Update is called once per frame
@@ -179,47 +180,61 @@ public class TileContainerScript : MonoBehaviour
             RaycastHit collision;
             if(Physics.Raycast(castRay, out collision))
             {
-                if(collision.transform.tag == "Tile")
+                if(collision.transform.CompareTag("Tile"))
                 {
                     //detects if hovered tile is diferent than last hovered tile
-                    if(target != collision.transform && target != null)
+                    if(tileTarget != collision.transform && tileTarget != null)
                     {
                         //lowers no longer hovered tiles
-                        target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);
+                        tileTarget.position = new UnityEngine.Vector3(tileTarget.position.x, 0f, tileTarget.position.z);
                     }
 
                     //sets target to current tile
-                    target = collision.transform;
-                    target.position = new UnityEngine.Vector3(target.position.x, .25f, target.position.z);
+                    tileTarget = collision.transform;
+                    tileTarget.position = new UnityEngine.Vector3(tileTarget.position.x, .25f, tileTarget.position.z);
                 }
-                else
+                else if(tileTarget != null)
                 {
-                    if(target != null)
-                    {
-                        //lowers last tile
-                        target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);
-                        target = null;
-                    }
+                    //lowers last tile
+                    tileTarget.position = new UnityEngine.Vector3(tileTarget.position.x, 0f, tileTarget.position.z);
+                    tileTarget = null;
+                }
+                if(collision.transform.CompareTag("Unit"))
+                {
+                    unitTarget = collision.transform.GetComponentInParent<Unit>();
+                    unitTarget.ShowText();
+                }
+                else if(unitTarget != null)
+                {
+                    unitTarget.HideText();
                 }
             }
             //if nothing is hit
             else
             {
-                if(target != null)
+                if(tileTarget != null)
                 {
                     //lowers last tile
-                    target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);
-                    target = null;
+                    tileTarget.position = new UnityEngine.Vector3(tileTarget.position.x, 0f, tileTarget.position.z);
+                    tileTarget = null;
+                }
+                if(unitTarget != null)
+                {
+                    unitTarget.HideText();
                 }
             }
         }
         else
         {
-            if(target != null)
+            if(tileTarget != null)
             {
                 //lowers last tile
-                target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);
-                target = null;
+                tileTarget.position = new UnityEngine.Vector3(tileTarget.position.x, 0f, tileTarget.position.z);
+                tileTarget = null;
+            }
+            if(unitTarget != null)
+            {
+                unitTarget.HideText();
             }
         }
     }

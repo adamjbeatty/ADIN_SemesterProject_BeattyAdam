@@ -48,6 +48,7 @@ public class UnitController : MonoBehaviour
             if(child.CompareTag("Unit"))
             {
                 friendlyUnits.Add(child.GetComponent<Unit>());
+                child.GetComponent<Unit>().HideText();
             }
             else if(child.CompareTag("Enemy"))
             {
@@ -75,49 +76,93 @@ public class UnitController : MonoBehaviour
             {
                 Transform obj = hit.transform.parent;
                 objPos = obj.transform.position;
-                if(obj.CompareTag("Tile") && state == "move" && CanMove)
+                if(obj.CompareTag("Tile") && CanMove)
                 {
-                    if(turnManager.activeUnit == null)
+                    if(state == "move")
                     {
-                        turnManager.beginPlayerTurn();
-                    }
+                        if(turnManager.activeUnit == null)
+                        {
+                            turnManager.beginPlayerTurn();
+                        }
 
-                    if(pathfinder.GetReachedTiles().ContainsKey(obj.GetComponent<Tile>().pos))
+                        if(pathfinder.GetReachedTiles().ContainsKey(obj.GetComponent<Tile>().pos))
+                        {
+                            state = "moving";
+                            CanMove = false;
+                            Vector2Int targetPos = obj.GetComponent<Tile>().pos;
+                            Vector2Int startPos = new Vector2Int((int) turnManager.activeUnit.position.x,(int) turnManager.activeUnit.position.z);
+                            mapManager.UnblockNode(startPos);
+                            pathfinder.SetNewDestination(startPos, targetPos);
+                            RecalculatePath(true, turnManager.activeUnit);
+                        }
+                    }
+                    else if(state == "shoot")
                     {
-                        state = "moving";
-                        CanMove = false;
-                        Vector2Int targetPos = obj.GetComponent<Tile>().pos;
-                        Vector2Int startPos = new Vector2Int((int) turnManager.activeUnit.position.x,(int) turnManager.activeUnit.position.z);
-                        mapManager.UnblockNode(startPos);
-                        pathfinder.SetNewDestination(startPos, targetPos);
-                        RecalculatePath(true, turnManager.activeUnit);
+                        foreach(Unit unit in enemyUnits)
+                        {
+                            if(unit.pos == obj.GetComponent<Tile>().pos)
+                            {
+                                if(turnManager.activeUnit == null)
+                                {
+                                    turnManager.beginPlayerTurn();
+                                }
+
+                                if(CheckLOS(turnManager.activeUnit.position,mapManager.GetWorldPositionFromPos(unit.pos),unit.transform) && Attack(unit,6f,15))
+                                {
+                                    
+                                }
+                                else
+                                {
+                                    print("cant target enemy");
+                                }
+                            }
+                        }
+                    }
+                    else if(state == "melee")
+                    {
+                        foreach(Unit unit in enemyUnits)
+                        {
+                            if(unit.pos == obj.GetComponent<Tile>().pos)
+                            {
+                                if(turnManager.activeUnit == null)
+                                {
+                                    turnManager.beginPlayerTurn();
+                                }
+
+                                if(CheckLOS(turnManager.activeUnit.position,mapManager.GetWorldPositionFromPos(unit.pos),unit.transform) && Attack(unit,1.5f,30))
+                                {
+                                    
+                                }
+                                else
+                                {
+                                    print("cant target enemy");
+                                }
+                            }
+                        }
                     }
                 }
                 else if(obj.CompareTag("Unit"))
                 {
-                    if(!UnitSelected || selectedUnit != obj)
+                    if(CanMove)
                     {
-                        if(CanMove)
+                        if(UnitSelected)
                         {
-                            if(UnitSelected)
-                            {
-                                selectedUnit.GetComponentInChildren<MeshRenderer>().material = allyMat;
-                            }
-                            mapManager.ResetNodes();
-                            selectedUnit = obj;
-                            selectedUnit.GetComponentInChildren<MeshRenderer>().material = selectedAllyMat;
-                            UnitSelected = true;
-                            
-                            if(obj.GetComponent<Unit>().takenTurn || !turnManager.playerTurn)
-                            {
-                                canvas.BlockAllButtons();
-                            }
-                            else
-                            {
-                                canvas.UnblockAllButtons();
-                            }
-                            
+                            selectedUnit.GetComponentInChildren<MeshRenderer>().material = allyMat;
                         }
+                        mapManager.ResetNodes();
+                        selectedUnit = obj;
+                        selectedUnit.GetComponentInChildren<MeshRenderer>().material = selectedAllyMat;
+                        UnitSelected = true;
+                         
+                        if(obj.GetComponent<Unit>().takenTurn || !turnManager.playerTurn)
+                        {
+                            canvas.BlockAllButtons();
+                        }
+                        else
+                        {
+                            canvas.UnblockAllButtons();
+                        }
+                            
                     }
                 }
                 else if(obj.CompareTag("Enemy"))
@@ -214,6 +259,10 @@ public class UnitController : MonoBehaviour
         }
     }
 
+
+
+
+
     public bool CheckLOS(Vector2Int start, Vector2Int end)
     {
         RaycastHit hit;
@@ -253,6 +302,10 @@ public class UnitController : MonoBehaviour
             return false;
         }
     }
+  
+  
+
+
 
     public bool Attack(Unit target, float range, int damage)
     {

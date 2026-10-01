@@ -13,6 +13,7 @@ public class Unit : MonoBehaviour
     public int Speed {get {return speed;}}
     [SerializeField] Transform healthBar;
     [SerializeField] Transform arrow;
+    [SerializeField] Transform infoText;
     public int movementRemaining;
     public int actionsRemaining = 2;
     public bool takenTurn;
@@ -35,11 +36,13 @@ public class Unit : MonoBehaviour
         startingHealth = health;
         initiative = Random.Range(1,100);
 
+
         yield return new WaitForEndOfFrame();
 
         mapManager = FindAnyObjectByType<TileContainerScript>();
         int x = (int)transform.position.x;
         int z = (int)transform.position.z;
+
 
         pos = new Vector2Int(x / mapManager.UnityGridSize, z / mapManager.UnityGridSize);
 
@@ -47,14 +50,44 @@ public class Unit : MonoBehaviour
 
         healthBar.GetComponentInChildren<TextMeshPro>().text = health.ToString();
     }
+    void Update()
+    {
+        if(transform.CompareTag("Unit"))
+        {
+            if(!takenTurn)
+            {
+                infoText.GetComponentInChildren<TextMeshPro>().text = $"Movement: {movementRemaining}\n\nActions: {actionsRemaining}";
+            }
+            else
+            {
+                infoText.GetComponentInChildren<TextMeshPro>().text = "Has taken turn this round.";
+            }
+        }
+    }
 
     public void ActivateArrow()
     {
-        arrow.GetComponent<ArrowAnimation>().Activate();
+        arrow.gameObject.SetActive(true);
+        //arrow.GetComponent<ArrowAnimation>().Activate();
     }
     public void DeactivateArrow()
     {
-        arrow.GetComponent<ArrowAnimation>().Deactivate();
+        arrow.gameObject.SetActive(false);
+        //arrow.GetComponent<ArrowAnimation>().Deactivate();
+    }
+
+    public void ShowText()
+    {
+        infoText.GetComponentInChildren<TextMeshPro>().enabled = true;
+    }
+    public void HideText()
+    {
+        infoText.GetComponentInChildren<TextMeshPro>().enabled = false;
+    }
+
+    public void UpdateText()
+    {
+        //infoText.GetComponentInChildren<TextMeshPro>().text = "Movement: {movementRemaining}\n\nActions: {actionsRemaining}";
     }
 
 
