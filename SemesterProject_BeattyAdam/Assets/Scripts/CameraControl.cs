@@ -75,6 +75,8 @@ public class CameraControl : MonoBehaviour
             transform.GetComponent<Camera>().orthographicSize += scrollSpeed;
         }
 
+        transform.GetComponent<Camera>().orthographicSize = Mathf.Clamp(transform.GetComponent<Camera>().orthographicSize,.5f,8f);
+
 
         if(UnityEngine.InputSystem.Keyboard.current.rKey.isPressed)
         {

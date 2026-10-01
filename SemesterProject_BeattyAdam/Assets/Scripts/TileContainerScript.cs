@@ -34,6 +34,10 @@ public class TileContainerScript : MonoBehaviour
         unitController = FindAnyObjectByType<UnitController>();
     }
 
+
+    //--------------------------------------------------------------------------------------------
+    //    Automatically populates the allTiles list based off the world positions of tile objects.
+    //--------------------------------------------------------------------------------------------
     private void createGrid()
     {
         foreach(Transform child in TileParent)
@@ -49,6 +53,11 @@ public class TileContainerScript : MonoBehaviour
         }
     }
 
+
+    //--------------------------------------------------------------------------------------------
+    //    The following two funtions either return the data script of transform for 
+    //    the given coordinates. Both are needed since neiter is attached to thesame object.
+    //--------------------------------------------------------------------------------------------
     public TileObj GetTile(Vector2Int pos)
     {
         if(allTiles.ContainsKey(pos))
@@ -73,6 +82,10 @@ public class TileContainerScript : MonoBehaviour
         return null;
     }
 
+
+    //--------------------------------------------------------------------------------------------
+    //    Enables or disables tiles to  walkable by units.
+    //--------------------------------------------------------------------------------------------
     public void BlockNode(Vector2Int pos)
     {
         if(allTiles.ContainsKey(pos))
@@ -91,6 +104,11 @@ public class TileContainerScript : MonoBehaviour
         }
     }
 
+
+    //--------------------------------------------------------------------------------------------
+    //    Resets the appearence and athfinding data in all nodes. Should be called very often
+    //    to keep the grid clean.
+    //--------------------------------------------------------------------------------------------
     public void ResetNodes()
     {
                 
@@ -114,6 +132,12 @@ public class TileContainerScript : MonoBehaviour
         }
     }
 
+
+
+    //--------------------------------------------------------------------------------------------
+    //    Following two functions perform operations to display a circular range forthe player
+    //    and calculate if two coords are within a specific distance of one another.
+    //--------------------------------------------------------------------------------------------
     public void MarkTilesInRange(Vector2Int pos, float range)
     {
         foreach(Transform child in TileParent)
@@ -140,6 +164,11 @@ public class TileContainerScript : MonoBehaviour
         }
     }
 
+
+
+    //--------------------------------------------------------------------------------------------
+    //    Convert Vector3 to Vector2Int and vice versa.
+    //--------------------------------------------------------------------------------------------
     public Vector2Int GetPosFromWorldPosition(Vector3 position)
     {
         Vector2Int pos = new Vector2Int();
@@ -162,6 +191,10 @@ public class TileContainerScript : MonoBehaviour
     }
 
 
+    //--------------------------------------------------------------------------------------------
+    //    Update handles detecting ambient mouse position for raising and lowering tiles 
+    //    and giving info on hovered units.
+    //--------------------------------------------------------------------------------------------
 
     public Camera mainCamera;
     public Transform tileTarget; //last or currently hovered tile depending on context

@@ -89,6 +89,7 @@ public class TurnManager : MonoBehaviour
             resetTurns();
             print("Top of Initiative!");
         }
+
     }
 
     public void beginPlayerTurn()
@@ -121,7 +122,7 @@ public class TurnManager : MonoBehaviour
         canvas.SetTurnText("Enemy Turn");
         canvas.SetDirectionText("Wait for enemy turn to finish");
 
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(1.5f);
         enemyAI.TakeTurn(enemy.transform);
     }
 
@@ -142,50 +143,40 @@ public class TurnManager : MonoBehaviour
             turnActive = false;
             mapManager.ResetNodes();
             CheckEndOfRound();
-
-            /*
-            if(turnOrder[turnIncrement].transform.CompareTag("Enemy"))
-            {
-                playerTurn = false;
-                StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
-            }
-            else
-            {
-                canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
-            }
-            */
         }
         else
         {
             mapManager.ResetNodes();
             CheckEndOfRound();
-
-            /*
-            if(turnOrder[turnIncrement].transform.CompareTag("Unit"))
-            {
-                playerTurn = true;
-                canvas.SetTurnText("Player Turn");
-                canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
-            }
-            else
-            {
-                StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
-            }
-            */
         }
 
         if(turnOrder[turnIncrement].transform.CompareTag("Unit"))
         {
-            playerTurn = true;
-            canvas.SetTurnText("Player Turn");
-            canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
-
-            if(unitController.selectedUnit != null)
+            bool turnRemaining = false;
+            foreach(Unit friendly in unitController.friendlyUnits)
             {
-                if(!unitController.selectedUnit.GetComponent<Unit>().takenTurn)
+                if(!friendly.takenTurn)
                 {
-                    canvas.UnblockAllButtons();
+                    turnRemaining = true;
                 }
+            }
+            if(turnRemaining)
+            {
+                playerTurn = true;
+                canvas.SetTurnText("Player Turn");
+                canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
+
+                if(unitController.selectedUnit != null)
+                {
+                    if(!unitController.selectedUnit.GetComponent<Unit>().takenTurn)
+                    {
+                        canvas.UnblockAllButtons();
+                    }
+                }
+            }
+            else
+            {
+                endTurn();
             }
         }
         else

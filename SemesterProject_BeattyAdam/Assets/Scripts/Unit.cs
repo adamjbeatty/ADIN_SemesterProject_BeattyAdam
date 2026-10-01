@@ -65,15 +65,18 @@ public class Unit : MonoBehaviour
         }
     }
 
+
+    //--------------------------------------------------------------------------------------------
+    //    The following functions handle the activation, deactivation, and editing of
+    //    descrptive obects attatched to the Unit
+    //--------------------------------------------------------------------------------------------
     public void ActivateArrow()
     {
         arrow.gameObject.SetActive(true);
-        //arrow.GetComponent<ArrowAnimation>().Activate();
     }
     public void DeactivateArrow()
     {
         arrow.gameObject.SetActive(false);
-        //arrow.GetComponent<ArrowAnimation>().Deactivate();
     }
 
     public void ShowText()
@@ -91,6 +94,11 @@ public class Unit : MonoBehaviour
     }
 
 
+
+    //--------------------------------------------------------------------------------------------
+    //    The following functions handle enemy damage and health display, if an enemy's hp
+    //    would be reduced to or below 0 the function returns true, oterwise false.
+    //--------------------------------------------------------------------------------------------
     public bool Damage(int value)
     {
         if((health - value) > 0)

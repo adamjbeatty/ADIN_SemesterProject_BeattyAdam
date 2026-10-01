@@ -60,9 +60,17 @@ public class UnitController : MonoBehaviour
         turnManager.BeginCombat();
     }
 
-    // Update is called once per frame
+    
+    //--------------------------------------------------------------------------------------------
+    //    The update function is exclusivly used to handle player click inputs on different 
+    //    objects. 
+    //    The ClickOnX() functions below update are called by update to perform their
+    //    respective actions.
+    //--------------------------------------------------------------------------------------------
+    
     void Update()
     {
+        //Clicking on gameobjects
         if(Mouse.current.leftButton.wasPressedThisFrame)
         {
             Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -78,137 +86,134 @@ public class UnitController : MonoBehaviour
                 objPos = obj.transform.position;
                 if(obj.CompareTag("Tile") && CanMove)
                 {
-                    if(state == "move")
-                    {
-                        if(turnManager.activeUnit == null)
-                        {
-                            turnManager.beginPlayerTurn();
-                        }
+                    bool empty = true;
 
-                        if(pathfinder.GetReachedTiles().ContainsKey(obj.GetComponent<Tile>().pos))
+                    foreach(Unit friendly in friendlyUnits)
+                    {
+                        if(friendly.pos == obj.GetComponent<Tile>().pos)
                         {
-                            state = "moving";
-                            CanMove = false;
-                            Vector2Int targetPos = obj.GetComponent<Tile>().pos;
-                            Vector2Int startPos = new Vector2Int((int) turnManager.activeUnit.position.x,(int) turnManager.activeUnit.position.z);
-                            mapManager.UnblockNode(startPos);
-                            pathfinder.SetNewDestination(startPos, targetPos);
-                            RecalculatePath(true, turnManager.activeUnit);
+                            ClickOnUnit(friendly.transform);
+                            empty = false;
                         }
                     }
-                    else if(state == "shoot")
+                    if(empty)
                     {
-                        foreach(Unit unit in enemyUnits)
+                        foreach(Unit enemy in enemyUnits)
                         {
-                            if(unit.pos == obj.GetComponent<Tile>().pos)
+                            if(enemy.pos == obj.GetComponent<Tile>().pos)
                             {
-                                if(turnManager.activeUnit == null)
-                                {
-                                    turnManager.beginPlayerTurn();
-                                }
-
-                                if(CheckLOS(turnManager.activeUnit.position,mapManager.GetWorldPositionFromPos(unit.pos),unit.transform) && Attack(unit,6f,15))
-                                {
-                                    
-                                }
-                                else
-                                {
-                                    print("cant target enemy");
-                                }
+                                ClickOnEnemy(enemy.transform);
+                                empty = false;
                             }
                         }
                     }
-                    else if(state == "melee")
+                    if(empty)
                     {
-                        foreach(Unit unit in enemyUnits)
-                        {
-                            if(unit.pos == obj.GetComponent<Tile>().pos)
-                            {
-                                if(turnManager.activeUnit == null)
-                                {
-                                    turnManager.beginPlayerTurn();
-                                }
-
-                                if(CheckLOS(turnManager.activeUnit.position,mapManager.GetWorldPositionFromPos(unit.pos),unit.transform) && Attack(unit,1.5f,30))
-                                {
-                                    
-                                }
-                                else
-                                {
-                                    print("cant target enemy");
-                                }
-                            }
-                        }
+                        ClickOnTile(obj);
                     }
                 }
                 else if(obj.CompareTag("Unit"))
                 {
-                    if(CanMove)
-                    {
-                        if(UnitSelected)
-                        {
-                            selectedUnit.GetComponentInChildren<MeshRenderer>().material = allyMat;
-                        }
-                        mapManager.ResetNodes();
-                        selectedUnit = obj;
-                        selectedUnit.GetComponentInChildren<MeshRenderer>().material = selectedAllyMat;
-                        UnitSelected = true;
-                         
-                        if(obj.GetComponent<Unit>().takenTurn || !turnManager.playerTurn)
-                        {
-                            canvas.BlockAllButtons();
-                        }
-                        else
-                        {
-                            canvas.UnblockAllButtons();
-                        }
-                            
-                    }
+                    ClickOnUnit(obj);
                 }
                 else if(obj.CompareTag("Enemy"))
                 {
-                    if(UnitSelected && state == "shoot")
-                    {
-
-                        if(turnManager.activeUnit == null)
-                        {
-                            turnManager.beginPlayerTurn();
-                        }
-
-                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Unit>(),6f,15))
-                        {
-                            
-                        }
-                        else
-                        {
-                            print("cant target enemy");
-                        }
-                    }
-                    else if(UnitSelected && state == "melee")
-                    {
-                        if(turnManager.activeUnit == null)
-                        {
-                            turnManager.beginPlayerTurn();
-                        }
-
-                        if(CheckLOS(turnManager.activeUnit.position,objPos,obj) && Attack(obj.GetComponent<Unit>(),1.5f,30))
-                        {
-                            
-                        }
-                        else
-                        {
-                            print("cant target enemy");
-                        }
-                    }
-                    else
-                    {
-                        enemyAI.TakeTurn(obj);
-                    }
+                    ClickOnEnemy(obj);
                 }
             }
         }
     }
 
+
+
+    void ClickOnTile(Transform tile)
+    {
+        if(state == "move")
+        {
+            if(turnManager.activeUnit == null)
+            {
+                turnManager.beginPlayerTurn();
+            }
+
+            if(pathfinder.GetReachedTiles().ContainsKey(tile.GetComponent<Tile>().pos))
+            {
+                state = "moving";
+                CanMove = false;
+                Vector2Int targetPos = tile.GetComponent<Tile>().pos;
+                Vector2Int startPos = new Vector2Int((int) turnManager.activeUnit.position.x,(int) turnManager.activeUnit.position.z);
+                mapManager.UnblockNode(startPos);
+                pathfinder.SetNewDestination(startPos, targetPos);
+                RecalculatePath(true, turnManager.activeUnit);
+            }
+        }
+    }
+    void ClickOnUnit(Transform unit)
+    {
+        if(CanMove)
+        {
+            if(UnitSelected)
+            {
+                selectedUnit.GetComponentInChildren<MeshRenderer>().material = allyMat;
+            }
+            mapManager.ResetNodes();
+            selectedUnit = unit;
+            selectedUnit.GetComponentInChildren<MeshRenderer>().material = selectedAllyMat;
+            UnitSelected = true;
+                         
+            if(unit.GetComponent<Unit>().takenTurn || !turnManager.playerTurn)
+            {
+                canvas.BlockAllButtons();
+            }
+            else
+            {
+                canvas.UnblockAllButtons();
+            }
+                            
+        }
+    }
+    void ClickOnEnemy(Transform enemy)
+    {
+        if(UnitSelected && state == "shoot")
+        {
+
+            if(turnManager.activeUnit == null)
+            {
+                turnManager.beginPlayerTurn();
+            }
+
+            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),6f,15))
+            {
+                            
+            }
+            else
+            {
+                print("cant target enemy");
+            }
+        }
+        else if(UnitSelected && state == "melee")
+        {
+            if(turnManager.activeUnit == null)
+            {
+                turnManager.beginPlayerTurn();
+            }
+
+            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),1.5f,30))
+            {
+                            
+            }
+            else
+            {
+                print("cant target enemy");
+            }
+        }
+    }
+
+
+
+    //--------------------------------------------------------------------------------------------
+    //    Starts a sequence of code to make a unit walk from its current position 
+    //    to an end position.
+    //--------------------------------------------------------------------------------------------
     public void RecalculatePath(bool resetPath, Transform unit)
     {
         moveDone = false;
@@ -262,7 +267,10 @@ public class UnitController : MonoBehaviour
 
 
 
-
+    //--------------------------------------------------------------------------------------------
+    //    The followng functions check if there is a clear lin of sight between two points
+    //    and can choose to include or ignore units in it's check.
+    //--------------------------------------------------------------------------------------------
     public bool CheckLOS(Vector2Int start, Vector2Int end)
     {
         RaycastHit hit;
@@ -306,7 +314,11 @@ public class UnitController : MonoBehaviour
   
 
 
-
+    //--------------------------------------------------------------------------------------------
+    //    The following functions have a unit attempt an attack on another unit.
+    //    They return true if the attack is succsesful and false if it's not
+    //    in such cases as lack of range or lack of LOS.
+    //--------------------------------------------------------------------------------------------
     public bool Attack(Unit target, float range, int damage)
     {
         return Attack(turnManager.activeUnit.GetComponent<Unit>(), target, range, damage);
@@ -330,6 +342,9 @@ public class UnitController : MonoBehaviour
                 }
                 else if(target.transform.CompareTag("Unit"))
                 {
+                    UnitSelected = false;
+                    selectedUnit = null;
+
                     friendlyUnits.Remove(target);
                     turnManager.RemoveFromOrder(target);
 
@@ -357,6 +372,12 @@ public class UnitController : MonoBehaviour
         }
     }
 
+
+
+    //--------------------------------------------------------------------------------------------
+    //    The followng functions are triggered by UI command buttons being pressed
+    //    and execute the appropriate code to give them functionality.
+    //--------------------------------------------------------------------------------------------
     public void Move_Pressed()
     {
         mapManager.ResetNodes();
