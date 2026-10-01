@@ -68,15 +68,15 @@ public class Unit : MonoBehaviour
 
     //--------------------------------------------------------------------------------------------
     //    The following functions handle the activation, deactivation, and editing of
-    //    descrptive obects attatched to the Unit
+    //    descriptive obects attatched to the Unit. Only player Units use these.
     //--------------------------------------------------------------------------------------------
     public void ActivateArrow()
     {
-        arrow.gameObject.SetActive(true);
+        arrow.GetComponent<MeshRenderer>().enabled = true;
     }
     public void DeactivateArrow()
     {
-        arrow.gameObject.SetActive(false);
+        arrow.GetComponent<MeshRenderer>().enabled = false;
     }
 
     public void ShowText()
@@ -86,11 +86,6 @@ public class Unit : MonoBehaviour
     public void HideText()
     {
         infoText.GetComponentInChildren<TextMeshPro>().enabled = false;
-    }
-
-    public void UpdateText()
-    {
-        //infoText.GetComponentInChildren<TextMeshPro>().text = "Movement: {movementRemaining}\n\nActions: {actionsRemaining}";
     }
 
 

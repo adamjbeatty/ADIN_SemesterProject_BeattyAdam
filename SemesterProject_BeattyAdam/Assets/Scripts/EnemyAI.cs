@@ -186,7 +186,6 @@ public class EnemyAI : MonoBehaviour
                     mostValuableTarget = targetValue;
                 }
             }
-            print($"Enemy attack targeng position: {bestTarget.pos}");
             if(willMelee)
             {
                 unitController.Attack(unitData, bestTarget, unitData.ShortAttackRange, unitData.ShortAttackDamage);
