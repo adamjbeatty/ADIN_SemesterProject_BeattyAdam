@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using System.Collections;
+using Unity.VisualScripting;
 
 public class TurnManager : MonoBehaviour
 {
@@ -111,7 +112,6 @@ public class TurnManager : MonoBehaviour
             }
             else
             {
-                print("This unit has already taken it's turn");
             }
         }
     }
@@ -132,6 +132,7 @@ public class TurnManager : MonoBehaviour
         canvas.BlockTurnButton();
         turnIncrement += 1;
 
+
         if(playerTurn)
         {
             activeData.takenTurn = true;
@@ -141,15 +142,11 @@ public class TurnManager : MonoBehaviour
             activeUnit = null;
             activeData = null;
             turnActive = false;
-            mapManager.ResetNodes();
-            CheckEndOfRound();
-        }
-        else
-        {
-            mapManager.ResetNodes();
-            CheckEndOfRound();
         }
 
+        mapManager.ResetNodes();
+        CheckEndOfRound();
+    
         if(turnOrder[turnIncrement].transform.CompareTag("Unit"))
         {
             bool turnRemaining = false;

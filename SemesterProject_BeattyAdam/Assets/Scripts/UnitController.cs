@@ -137,6 +137,8 @@ public class UnitController : MonoBehaviour
 
             if(pathfinder.GetReachedTiles().ContainsKey(tile.GetComponent<Tile>().pos))
             {
+                canvas.BlockAllButtons();
+                canvas.BlockTurnButton();
                 state = "moving";
                 CanMove = false;
                 Vector2Int targetPos = tile.GetComponent<Tile>().pos;
@@ -260,6 +262,8 @@ public class UnitController : MonoBehaviour
         {
             CanMove = true;
             state = "idle";
+            canvas.UnblockAllButtons();
+            canvas.UnblockTurnButton();
             turnManager.CheckPotential(turnManager.activeData);
         }
     }

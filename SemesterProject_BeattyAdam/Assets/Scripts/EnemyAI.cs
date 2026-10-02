@@ -38,7 +38,7 @@ public class EnemyAI : MonoBehaviour
     }
     public IEnumerator TakeTurnCo(Transform chosenUnit)
     {
-        print("Taking Enemy turn");
+
 
         unit = chosenUnit;
         unitData = unit.GetComponent<Unit>();
@@ -130,9 +130,6 @@ public class EnemyAI : MonoBehaviour
                 highestValueTile = pos;
             }
         }
-        print(highestTileValue);
-        print(highestValueTile);
-        print(willMelee);
 
         //Move unit to new position
         unitController.moveDone = false;
@@ -159,7 +156,7 @@ public class EnemyAI : MonoBehaviour
 
                 if(willMelee)
                 {
-                    if(distance < unitData.ShortAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
+                    if(distance <= unitData.ShortAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
                     {
                         targetValue = unitData.ShortAttackDamage + (int)distance + Random.Range(0,5);
                         if(friendly.Health <= (friendly.startingHealth / 2))
@@ -170,8 +167,9 @@ public class EnemyAI : MonoBehaviour
                 }
                 else
                 {
-                    if(distance < unitData.LongAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
+                    if(distance <= unitData.LongAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
                     {
+                        print("Ranged attack");
                         targetValue = unitData.LongAttackDamage + (int)distance + Random.Range(0,5);
                         if(friendly.Health <= (friendly.startingHealth / 2))
                         {
@@ -192,6 +190,7 @@ public class EnemyAI : MonoBehaviour
             }
             else
             {
+                print(bestTarget);
                 unitController.Attack(unitData, bestTarget, unitData.LongAttackRange, unitData.LongAttackDamage);
             }
         }
