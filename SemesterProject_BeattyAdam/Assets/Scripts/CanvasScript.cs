@@ -13,6 +13,8 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] Transform directionText;
     [SerializeField] Transform endText;
 
+    [SerializeField] Transform Initiative;
+
 
 
     public void BlockAllButtons()
@@ -89,5 +91,12 @@ public class CanvasScript : MonoBehaviour
     public void SetDirectionText(string newText)
     {
         directionText.GetComponent<TextMeshProUGUI>().text = newText;
+    }
+
+
+
+    public void AddInitiativeBlock(Transform block)
+    {
+        block.SetParent(Initiative, false);
     }
 }

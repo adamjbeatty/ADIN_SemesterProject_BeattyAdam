@@ -18,6 +18,7 @@ public class Unit : MonoBehaviour
     public int actionsRemaining = 2;
     public bool takenTurn;
     public int initiative;
+    public Transform initiativeBlock;
     TileContainerScript mapManager;
 
 

@@ -3,6 +3,8 @@ using UnityEngine;
 using System.Linq;
 using System.Collections;
 using Unity.VisualScripting;
+using Microsoft.Unity.VisualStudio.Editor;
+using UnityEngine.UI;
 
 public class TurnManager : MonoBehaviour
 {
@@ -16,6 +18,8 @@ public class TurnManager : MonoBehaviour
     public List<Unit> turnOrder = new List<Unit>();
     private int turnIncrement = 0;
 
+    [SerializeField] GameObject initiativeBlock;
+
     UnitController unitController;
     TileContainerScript mapManager;
     CanvasScript canvas;
@@ -23,6 +27,8 @@ public class TurnManager : MonoBehaviour
 
     void Awake()
     {
+        Random.InitState((int)System.DateTime.Now.Ticks);
+
         unitController = FindAnyObjectByType<UnitController>();
         mapManager = FindAnyObjectByType<TileContainerScript>();
         canvas = FindAnyObjectByType<CanvasScript>();
@@ -44,6 +50,8 @@ public class TurnManager : MonoBehaviour
         foreach(Unit unit in turnOrder)
         {
             print(unit.transform.tag);
+
+            AddInitiativeBlock(unit.transform);
         }
     }
 
@@ -64,6 +72,7 @@ public class TurnManager : MonoBehaviour
             canvas.BlockTurnButton();
             StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
         }
+        turnOrder[0].initiativeBlock.GetComponent<UnityEngine.UI.Image>().color = new Color32(224,144,46,255);
     }
 
     void resetTurns()
@@ -88,7 +97,6 @@ public class TurnManager : MonoBehaviour
         {
             turnIncrement = 0;
             resetTurns();
-            print("Top of Initiative!");
         }
 
     }
@@ -181,6 +189,13 @@ public class TurnManager : MonoBehaviour
             playerTurn = false;
             StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
         }
+
+        foreach(Unit unit in turnOrder)
+        {
+            unit.initiativeBlock.GetComponent<UnityEngine.UI.Image>().color = new Color32(229,229,229,255);
+        }
+        turnOrder[turnIncrement].initiativeBlock.GetComponent<UnityEngine.UI.Image>().color = new Color32(224,144,46,255);
+
     }
 
     public void CheckPotential(Unit checkedUnit)
@@ -191,6 +206,15 @@ public class TurnManager : MonoBehaviour
         }
     }
 
+    public bool IsThisUnitsTurn(Transform unit)
+    {
+        if(turnOrder[turnIncrement] == unit.GetComponent<Unit>())
+        {
+            return true;
+        }
+        return false;
+    }
+
     public void RemoveFromOrder(Unit deletedUnit)
     {
         if(turnIncrement >= turnOrder.IndexOf(deletedUnit))
@@ -198,5 +222,20 @@ public class TurnManager : MonoBehaviour
             turnIncrement -= 1;
         }
         turnOrder.Remove(deletedUnit);
+        RemoveInitiativeBlock(deletedUnit);
+    }
+
+    public void AddInitiativeBlock(Transform unit)
+    {
+        GameObject newBlock = Instantiate(initiativeBlock, Vector3.zero, Quaternion.identity);
+        InitiativeBlock blockScript = newBlock.GetComponent<InitiativeBlock>();
+
+        blockScript.Init(unit,unit.tag);
+        unit.GetComponent<Unit>().initiativeBlock = newBlock.transform;
+    }
+
+    public void RemoveInitiativeBlock(Unit unit)
+    {
+        unit.initiativeBlock.GetComponent<InitiativeBlock>().deconstruct();
     }
 }

@@ -169,7 +169,6 @@ public class EnemyAI : MonoBehaviour
                 {
                     if(distance <= unitData.LongAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
                     {
-                        print("Ranged attack");
                         targetValue = unitData.LongAttackDamage + (int)distance + Random.Range(0,5);
                         if(friendly.Health <= (friendly.startingHealth / 2))
                         {
@@ -190,7 +189,6 @@ public class EnemyAI : MonoBehaviour
             }
             else
             {
-                print(bestTarget);
                 unitController.Attack(unitData, bestTarget, unitData.LongAttackRange, unitData.LongAttackDamage);
             }
         }
