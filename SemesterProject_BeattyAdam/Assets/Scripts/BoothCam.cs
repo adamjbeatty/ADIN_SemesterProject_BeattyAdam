@@ -7,7 +7,7 @@ public class BoothCam : MonoBehaviour
     public RenderTexture texture;
     private CanvasScript canvas;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         canvas = FindAnyObjectByType<CanvasScript>();
         cam = GetComponent<Camera>();

@@ -15,6 +15,8 @@ public class Unit : MonoBehaviour
     [SerializeField] Transform healthBar;
     [SerializeField] Transform arrow;
     [SerializeField] Transform infoText;
+    [SerializeField] Transform displayPoint;
+    public Transform DisplayPoint { get { return displayPoint;}}
     public int movementRemaining;
     public int actionsRemaining = 2;
     public bool takenTurn;
@@ -23,12 +25,12 @@ public class Unit : MonoBehaviour
     TileContainerScript mapManager;
 
 
-    public Equip armor;
+    public Equip Armor;
     public Equip LHand;
     public Equip RHand;
-    public Equip Accsessory1;
-    public Equip Accsessory2;
-    public Equip Accsessory3;
+    public Equip Accessory1;
+    public Equip Accessory2;
+    public Equip Accessory3;
 
 
     [SerializeField] float longAttackRange;
@@ -138,7 +140,7 @@ public class Unit : MonoBehaviour
         switch(slot)
         {
             case "Armor":
-                armor = item;
+                Armor = item;
                 break;
             case "LHand":
                 LHand = item;
@@ -146,14 +148,14 @@ public class Unit : MonoBehaviour
             case "RHand":
                 RHand = item;
                 break;
-            case "Accsessory1":
-                Accsessory1 = item;
+            case "Accessory1":
+                Accessory1 = item;
                 break;
-            case "Accsessory2":
-                Accsessory2 = item;
+            case "Accessory2":
+                Accessory2 = item;
                 break;
-            case "Accsessory3":
-                Accsessory3 = item;
+            case "Accessory3":
+                Accessory3 = item;
                 break;
         }
 

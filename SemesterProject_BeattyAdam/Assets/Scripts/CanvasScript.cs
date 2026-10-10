@@ -14,6 +14,7 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] Transform endText;
 
     [SerializeField] Transform Initiative;
+    public GameObject FriendlyUnitDisplay;
 
 
 
@@ -98,5 +99,17 @@ public class CanvasScript : MonoBehaviour
     public void AddInitiativeBlock(Transform block)
     {
         block.SetParent(Initiative, false);
+    }
+
+
+
+    public void ShowUnitDisplay()
+    {
+        FriendlyUnitDisplay.SetActive(true);
+    }
+
+    public void HideUnitDisplay()
+    {
+        FriendlyUnitDisplay.SetActive(false);
     }
 }

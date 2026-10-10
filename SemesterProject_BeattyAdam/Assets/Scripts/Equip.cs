@@ -9,7 +9,7 @@ public class Equip : ScriptableObject
     public HandType type;
     public int handCount;
 
-    public Texture2D sprite;
+    public Sprite sprite;
     public GameObject model;
     
     public int defenseValue;

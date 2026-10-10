@@ -30,6 +30,8 @@ public class UnitController : MonoBehaviour
     TurnManager turnManager;
     EnemyAI enemyAI;
     CanvasScript canvas;
+    CameraControl camera;
+    EquipUI equipUI;
 
     void Awake()
     {
@@ -38,6 +40,8 @@ public class UnitController : MonoBehaviour
         mapManager = FindAnyObjectByType<TileContainerScript>();
         pathfinder = FindAnyObjectByType<Pathfinding>();
         canvas = FindAnyObjectByType<CanvasScript>();
+        camera = FindAnyObjectByType<CameraControl>();
+        equipUI = FindAnyObjectByType<EquipUI>();
     }
     void Start()
     {
@@ -119,6 +123,26 @@ public class UnitController : MonoBehaviour
                 else if(obj.CompareTag("Enemy"))
                 {
                     ClickOnEnemy(obj);
+                }
+            }
+        }
+        if(Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+            RaycastHit hit;
+
+            bool hasHit = Physics.Raycast(ray, out hit);
+
+            if(hasHit)
+            {
+                Transform obj = hit.transform.parent;
+                objPos = obj.transform.position;
+
+                if(obj.CompareTag("Unit"))
+                {
+                    camera.DisplayUnit(obj.GetComponent<Unit>());
+                    equipUI.ShowUnitGear(obj.GetComponent<Unit>());
                 }
             }
         }
