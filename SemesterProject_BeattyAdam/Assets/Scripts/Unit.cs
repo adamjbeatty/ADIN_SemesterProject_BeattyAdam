@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -22,6 +23,14 @@ public class Unit : MonoBehaviour
     TileContainerScript mapManager;
 
 
+    public Equip armor;
+    public Equip LHand;
+    public Equip RHand;
+    public Equip Accsessory1;
+    public Equip Accsessory2;
+    public Equip Accsessory3;
+
+
     [SerializeField] float longAttackRange;
     public float LongAttackRange { get { return longAttackRange;}}
     [SerializeField] float shortAttackRange;
@@ -35,7 +44,7 @@ public class Unit : MonoBehaviour
     {
         movementRemaining = speed;
         startingHealth = health;
-        initiative = Random.Range(1,100);
+        initiative = UnityEngine.Random.Range(1,100);
 
 
         yield return new WaitForEndOfFrame();
@@ -66,6 +75,7 @@ public class Unit : MonoBehaviour
         }
     }
 
+  
 
     //--------------------------------------------------------------------------------------------
     //    The following functions handle the activation, deactivation, and editing of
@@ -120,5 +130,33 @@ public class Unit : MonoBehaviour
                 Rend.size = new UnityEngine.Vector2((float)(0.96 * ((float)health / startingHealth)),Rend.size.y);
             }
         }
+    }
+
+
+    public void EquipItem(Equip item, String slot)
+    {
+        switch(slot)
+        {
+            case "Armor":
+                armor = item;
+                break;
+            case "LHand":
+                LHand = item;
+                break;
+            case "RHand":
+                RHand = item;
+                break;
+            case "Accsessory1":
+                Accsessory1 = item;
+                break;
+            case "Accsessory2":
+                Accsessory2 = item;
+                break;
+            case "Accsessory3":
+                Accsessory3 = item;
+                break;
+        }
+
+        
     }
 }
