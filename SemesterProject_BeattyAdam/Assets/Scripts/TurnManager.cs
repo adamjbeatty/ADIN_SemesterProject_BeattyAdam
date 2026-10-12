@@ -3,7 +3,7 @@ using UnityEngine;
 using System.Linq;
 using System.Collections;
 using Unity.VisualScripting;
-using Microsoft.Unity.VisualStudio.Editor;
+//using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine.UI;
 
 public class TurnManager : MonoBehaviour
