@@ -47,6 +47,10 @@ public class Unit : MonoBehaviour
     [SerializeField] int shortAttackDamage;
     public int ShortAttackDamage { get { return shortAttackDamage;}}
 
+    void Awake()
+    {
+        initiative = UnityEngine.Random.Range(1,100);
+    }
     IEnumerator Start()
     {
         UpdateStats();
@@ -56,7 +60,7 @@ public class Unit : MonoBehaviour
 
         if(inBattle)
         {
-            initiative = UnityEngine.Random.Range(1,100);
+            
 
             yield return new WaitForEndOfFrame();
 
