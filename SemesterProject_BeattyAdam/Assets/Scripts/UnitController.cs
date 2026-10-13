@@ -355,7 +355,8 @@ public class UnitController : MonoBehaviour
     {
         if(Vector2Int.Distance(attacker.pos, target.pos) <= range)
         {
-            if(target.Damage(damage))
+            var attack_data = target.Damage(damage);
+            if(attack_data.killed)
             {
                 mapManager.AllTiles[target.pos].walkable = true;
                 if(target.transform.CompareTag("Enemy"))
@@ -383,6 +384,7 @@ public class UnitController : MonoBehaviour
                 }
                 
             }
+            attacker.HitAttack(target, attack_data.trueDamage);
             attacker.actionsRemaining -= 1;
 
             if(attacker.actionsRemaining <= 0 && attacker.transform.CompareTag("Unit"))

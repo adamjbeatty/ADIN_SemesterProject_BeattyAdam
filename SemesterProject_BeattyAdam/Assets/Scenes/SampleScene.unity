@@ -6171,11 +6171,11 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: LHand
       value: 
-      objectReference: {fileID: 11400000, guid: 06dd0faa24ce4924a83b0f66b9941469, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: RHand
       value: 
-      objectReference: {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+      objectReference: {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: speed
       value: 0
@@ -20389,11 +20389,11 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: LHand
       value: 
-      objectReference: {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: RHand
       value: 
-      objectReference: {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+      objectReference: {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: armor
       value: 
@@ -20406,6 +20406,10 @@ PrefabInstance:
       propertyPath: health
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory1
+      value: 
+      objectReference: {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: actionsRemaining
       value: 0
@@ -20489,6 +20493,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 95307324}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: RHand
+      value: 
+      objectReference: {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: speed
       value: 0
@@ -28562,7 +28570,7 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: RHand
       value: 
-      objectReference: {fileID: 11400000, guid: cf8f5f147fa706147af690d132fd0138, type: 2}
+      objectReference: {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: speed
       value: 0

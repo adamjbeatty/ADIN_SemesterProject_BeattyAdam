@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
+using UnityEditor.UI;
 using UnityEngine;
 
 public class Unit : MonoBehaviour
@@ -112,17 +113,30 @@ public class Unit : MonoBehaviour
     //    The following functions handle enemy damage and health display, if an enemy's hp
     //    would be reduced to or below 0 the function returns true, oterwise false.
     //--------------------------------------------------------------------------------------------
-    public bool Damage(int value)
+    public (bool killed, int trueDamage) Damage(int value)
     {
         if((health - value) > 0)
         {
             SetHealth(health - value);
-            return false;
+            return (false, value);
         }
         else
         {
             Destroy(gameObject);
-            return true;
+            return (true, value);
+        }
+    }
+
+    public void Heal(int value)
+    {
+        print("Healing");
+        if((health + value) < startingHealth)
+        {
+            SetHealth(health + value);
+        }
+        else
+        {
+            SetHealth(startingHealth);
         }
     }
     public void SetHealth(int value)
@@ -222,6 +236,29 @@ public class Unit : MonoBehaviour
         {
             longAttackRange = template.LongRange;
             longAttackDamage = template.longDamage;
+        }
+    }
+
+    
+    public void HitAttack(Unit target, int damage)
+    {
+        foreach(Equip item in GetEquipment())
+        {
+            foreach(Effect effect in item.effects)
+            {
+                effect.HitAttack(this, target, damage);
+            }
+        }
+    }
+
+    public void GotHit(Unit target, int damage)
+    {
+        foreach(Equip item in GetEquipment())
+        {
+            foreach(Effect effect in item.effects)
+            {
+                effect.GotHit(this, target, damage);
+            }
         }
     }
 

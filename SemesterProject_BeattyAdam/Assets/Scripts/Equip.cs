@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR;
 
@@ -23,6 +24,7 @@ public class Equip : ScriptableObject
     public int actionMod;
     #endregion
 
+    public List<Effect> effects;
 
     public enum Slot {Armor, Held, Accessory}
 }

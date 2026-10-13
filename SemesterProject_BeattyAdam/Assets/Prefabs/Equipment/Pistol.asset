@@ -26,3 +26,5 @@ MonoBehaviour:
   meleeDamage: 0
   speedMod: 0
   actionMod: 0
+  effects:
+  - {fileID: 0}
