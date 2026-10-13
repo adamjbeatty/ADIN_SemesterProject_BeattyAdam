@@ -14,10 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Pistol
   slot: 1
-  type: 1
   handCount: 1
   sprite: {fileID: 0}
   model: {fileID: 0}
   defenseValue: 0
-  Range: 4.5
-  Damage: 25
+  damageReduction: 0
+  healthMod: 0
+  longRange: 3.5
+  meleeRange: 0
+  longDamage: 45
+  meleeDamage: 0
+  speedMod: 0
+  actionMod: 0

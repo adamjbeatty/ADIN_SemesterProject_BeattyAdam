@@ -79,14 +79,12 @@ public class TurnManager : MonoBehaviour
     {
         foreach(Unit unit in unitController.friendlyUnits)
         {
-            unit.movementRemaining = unit.Speed;
-            unit.actionsRemaining = 2;
+            unit.ResetTurn();
             unit.takenTurn = false;
         }
         foreach(Unit enemy in unitController.enemyUnits)
         {
-            enemy.movementRemaining = enemy.Speed;
-            enemy.actionsRemaining = 2;
+            enemy.ResetTurn();
             enemy.takenTurn = false;
         }
     }

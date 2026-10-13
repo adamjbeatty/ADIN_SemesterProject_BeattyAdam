@@ -14,9 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Simple Vest
   slot: 0
-  type: 0
+  handCount: 0
   sprite: {fileID: 0}
   model: {fileID: 0}
-  defenseValue: 15
-  Range: 0
-  Damage: 0
+  defenseValue: 0.15
+  damageReduction: 0
+  healthMod: 25
+  longRange: 0
+  meleeRange: 0
+  longDamage: 0
+  meleeDamage: 0
+  speedMod: 0
+  actionMod: 0

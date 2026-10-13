@@ -194,10 +194,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73f138faa1c45484b8d41af39f5b7fec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
+  template: {fileID: 11400000, guid: 0c708d2bf4944e44f9b2f10e88fb8d49, type: 2}
   pos: {x: 0, y: 0}
   health: 0
   startingHealth: 0
   speed: 0
+  actions: 0
   healthBar: {fileID: 1494395821453622773}
   arrow: {fileID: 8965849219222919842}
   infoText: {fileID: 3562007174291968068}
@@ -207,12 +209,12 @@ MonoBehaviour:
   takenTurn: 0
   initiative: 0
   initiativeBlock: {fileID: 0}
-  armor: {fileID: 0}
+  Armor: {fileID: 0}
   LHand: {fileID: 0}
   RHand: {fileID: 0}
-  Accsessory1: {fileID: 0}
-  Accsessory2: {fileID: 0}
-  Accsessory3: {fileID: 0}
+  Accessory1: {fileID: 0}
+  Accessory2: {fileID: 0}
+  Accessory3: {fileID: 0}
   longAttackRange: 0
   shortAttackRange: 0
   longAttackDamage: 0

@@ -207,7 +207,7 @@ public class UnitController : MonoBehaviour
                 turnManager.beginPlayerTurn();
             }
 
-            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),6f,15))
+            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),turnManager.activeUnit.GetComponent<Unit>().LongAttackRange,turnManager.activeUnit.GetComponent<Unit>().LongAttackDamage))
             {
                             
             }
@@ -223,7 +223,7 @@ public class UnitController : MonoBehaviour
                 turnManager.beginPlayerTurn();
             }
 
-            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),1.5f,30))
+            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),turnManager.activeUnit.GetComponent<Unit>().ShortAttackRange,turnManager.activeUnit.GetComponent<Unit>().ShortAttackDamage))
             {
                             
             }
@@ -429,15 +429,16 @@ public class UnitController : MonoBehaviour
         mapManager.ResetNodes();
         if(CanMove && turnManager.activeUnit != null)
         {
-            if(turnManager.activeUnit.GetComponent<Unit>().actionsRemaining > 0)
+            Unit activeUnit = turnManager.activeUnit.GetComponent<Unit>();
+            if(activeUnit.actionsRemaining > 0)
             {
-                mapManager.MarkTilesInRange(turnManager.activeUnit.GetComponent<Unit>().pos,6f);
+                mapManager.MarkTilesInRange(activeUnit.pos,activeUnit.LongAttackRange);
                 state = "shoot";
             }
         }
         else if(CanMove && UnitSelected && !selectedUnit.GetComponent<Unit>().takenTurn)
         {
-            mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,6f);
+            mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,selectedUnit.GetComponent<Unit>().LongAttackRange);
             state = "shoot";
         }
     }
@@ -447,15 +448,16 @@ public class UnitController : MonoBehaviour
         mapManager.ResetNodes();
         if(CanMove && turnManager.activeUnit != null)
         {
-            if(turnManager.activeUnit.GetComponent<Unit>().actionsRemaining > 0)
+            Unit activeUnit = turnManager.activeUnit.GetComponent<Unit>();
+            if(activeUnit.actionsRemaining > 0)
             {
-                mapManager.MarkTilesInRange(turnManager.activeUnit.GetComponent<Unit>().pos,1.5f);
+                mapManager.MarkTilesInRange(activeUnit.pos,activeUnit.ShortAttackRange);
                 state = "melee";
             }
         }
         else if(CanMove && UnitSelected && !selectedUnit.GetComponent<Unit>().takenTurn)
         {
-            mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,1.5f);
+            mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,selectedUnit.GetComponent<Unit>().ShortAttackRange);
             state = "melee";
         }
     }

@@ -85,7 +85,7 @@ public class EnemyAI : MonoBehaviour
                         {
                             tempMAttackValue *= 2;
                         }
-                        if(friendly.Health <= (friendly.startingHealth / 2))
+                        if(friendly.health <= (friendly.startingHealth / 2))
                         {
                             tempMAttackValue += 5;
                         }
@@ -107,7 +107,7 @@ public class EnemyAI : MonoBehaviour
                         {
                             tempRAttackValue *= 2;
                         }
-                        if(friendly.Health <= (friendly.startingHealth / 2))
+                        if(friendly.health <= (friendly.startingHealth / 2))
                         {
                             tempRAttackValue += 5;
                         }
@@ -159,7 +159,7 @@ public class EnemyAI : MonoBehaviour
                     if(distance <= unitData.ShortAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
                     {
                         targetValue = unitData.ShortAttackDamage + (int)distance + Random.Range(0,5);
-                        if(friendly.Health <= (friendly.startingHealth / 2))
+                        if(friendly.health <= (friendly.startingHealth / 2))
                         {
                             targetValue += 3;
                         }
@@ -170,7 +170,7 @@ public class EnemyAI : MonoBehaviour
                     if(distance <= unitData.LongAttackRange && unitController.CheckLOS(unitData.pos, friendly.pos))
                     {
                         targetValue = unitData.LongAttackDamage + (int)distance + Random.Range(0,5);
-                        if(friendly.Health <= (friendly.startingHealth / 2))
+                        if(friendly.health <= (friendly.startingHealth / 2))
                         {
                             targetValue += 3;
                         }

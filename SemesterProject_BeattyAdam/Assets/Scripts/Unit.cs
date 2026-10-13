@@ -1,17 +1,20 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Unit : MonoBehaviour
 {
-    
+    [SerializeField] UnitTemplate template;
     public Vector2Int pos;
-    [SerializeField] int health;
-    public int Health {get {return health;}}
+    public int health;
     public int startingHealth;
-    [SerializeField] int speed;
-    public int Speed {get {return speed;}}
+    public int speed;
+    public int actions;
+    private float defense;
+    private int damageReduction;
     [SerializeField] Transform healthBar;
     [SerializeField] Transform arrow;
     [SerializeField] Transform infoText;
@@ -44,8 +47,10 @@ public class Unit : MonoBehaviour
 
     IEnumerator Start()
     {
-        movementRemaining = speed;
-        startingHealth = health;
+        UpdateStats();
+        ResetTurn();
+
+        health = startingHealth;
         initiative = UnityEngine.Random.Range(1,100);
 
 
@@ -134,7 +139,11 @@ public class Unit : MonoBehaviour
         }
     }
 
-
+    public void ResetTurn()
+    {
+        actionsRemaining = actions;
+        movementRemaining = speed;
+    }
     public void EquipItem(Equip item, String slot)
     {
         switch(slot)
@@ -160,5 +169,92 @@ public class Unit : MonoBehaviour
         }
 
         
+    }
+
+    public void UpdateStats()
+    {
+        startingHealth = template.health;
+        speed = template.speed;
+        defense = template.defense;
+        damageReduction = template.damageReduction;
+        actions = template.actions;
+
+        int meleeCount = 0;
+        int rangedCount = 0;
+        foreach(Equip item in GetEquipment())
+        {
+            startingHealth += item.healthMod;
+            speed += item.speedMod;
+            defense += (1 - defense) * item.defenseValue;
+            damageReduction += item.damageReduction;
+            actions += item.actionMod;
+
+            if(item.longRange > 0)
+            {
+                rangedCount += 1;
+
+                longAttackRange += item.longRange;
+                longAttackDamage += item.longDamage;
+            }
+            if(item.meleeRange > 0)
+            {
+                meleeCount += 1;
+
+                shortAttackRange += item.meleeRange;
+                shortAttackDamage += item.meleeDamage;
+            }
+        }
+
+        if(meleeCount > 0)
+        {
+            shortAttackRange /= meleeCount;
+        }
+        else
+        {
+            shortAttackRange = template.meleeRange;
+            shortAttackDamage = template.meleeDamage;
+        }
+        if(rangedCount > 0)
+        {
+            longAttackRange /= rangedCount;
+        }
+        else
+        {
+            longAttackRange = template.LongRange;
+            longAttackDamage = template.longDamage;
+        }
+    }
+
+
+    public List<Equip> GetEquipment()
+    {
+        List<Equip> equipment = new List<Equip>();
+
+        if(Armor != null)
+        {
+            equipment.Add(Armor);
+        }
+        if(LHand != null)
+        {
+            equipment.Add(LHand);
+        }
+        if(RHand != null)
+        {
+            equipment.Add(RHand);
+        }
+        if(Accessory1 != null)
+        {
+            equipment.Add(Accessory1);
+        }
+        if(Accessory2 != null)
+        {
+            equipment.Add(Accessory2);
+        }
+        if(Accessory3 != null)
+        {
+            equipment.Add(Accessory3);
+        }
+
+        return equipment;
     }
 }

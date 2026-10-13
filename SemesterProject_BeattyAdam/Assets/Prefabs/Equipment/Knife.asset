@@ -14,10 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Knife
   slot: 1
-  type: 2
   handCount: 1
   sprite: {fileID: 0}
   model: {fileID: 0}
   defenseValue: 0
-  Range: 1.5
-  Damage: 30
+  damageReduction: 0
+  healthMod: -5
+  longRange: 0
+  meleeRange: 1.5
+  longDamage: 60
+  meleeDamage: 0
+  speedMod: 2
+  actionMod: 0

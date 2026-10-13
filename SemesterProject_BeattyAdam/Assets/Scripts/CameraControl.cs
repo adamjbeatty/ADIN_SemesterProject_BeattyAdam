@@ -140,14 +140,19 @@ public class CameraControl : MonoBehaviour
     }
     
 
-    public void Reset()
+    public IEnumerator CoReset()
     {
         transform.SetParent(pivotTarget,true);
-        freeCam = true;
 
         canvas.HideUnitDisplay();
 
-        StartCoroutine(FlyTo(truePos,trueRotation,trueZoom));
+        yield return StartCoroutine(FlyTo(truePos,trueRotation,trueZoom));
+        freeCam = true;
+    }
+
+    public void Reset()
+    {
+        StartCoroutine(CoReset());
     }
     public IEnumerator CoDisplayUnit(Unit unit)
     {

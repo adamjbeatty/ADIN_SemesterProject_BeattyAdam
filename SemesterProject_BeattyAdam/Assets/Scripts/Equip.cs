@@ -6,18 +6,24 @@ public class Equip : ScriptableObject
 {
     public string itemName;
     public Slot slot;
-    public HandType type;
     public int handCount;
 
     public Sprite sprite;
     public GameObject model;
     
-    public int defenseValue;
-    public float Range;
-    public int Damage;
+    #region stat modifiers
+    public float defenseValue;
+    public int damageReduction;
+    public int healthMod;
+    public float longRange;
+    public float meleeRange;
+    public int longDamage;
+    public int meleeDamage;
+    public int speedMod;
+    public int actionMod;
+    #endregion
 
 
     public enum Slot {Armor, Held, Accessory}
-    public enum HandType {None, Ranged, Melee, Defensive}
 }
 
