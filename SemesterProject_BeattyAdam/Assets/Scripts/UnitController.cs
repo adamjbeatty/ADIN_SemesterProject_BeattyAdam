@@ -19,7 +19,7 @@ public class UnitController : MonoBehaviour
     public bool CanMove = true;
     public bool moveDone;
     string state = "idle";
-    Vector3 objPos;
+    Vector3 targetPos;
 
     List<TileObj> path = new List<TileObj>();
     public List<Unit> friendlyUnits = new List<Unit>();
@@ -64,6 +64,15 @@ public class UnitController : MonoBehaviour
         turnManager.BeginCombat();
     }
 
+    private void OnEnable()
+    {
+        CameraControl.OnClick += Click;
+    }
+    private void OnDisable()
+    {
+        CameraControl.OnClick -= Click;
+    }
+
     
     //--------------------------------------------------------------------------------------------
     //    The update function is exclusivly used to handle player click inputs on different 
@@ -71,10 +80,61 @@ public class UnitController : MonoBehaviour
     //    The ClickOnX() functions below update are called by update to perform their
     //    respective actions.
     //--------------------------------------------------------------------------------------------
-    
+    public void Click()
+    {
+        if(camera.target != null)
+        {
+
+            Transform target = camera.target;
+
+            targetPos = target.position;
+
+            if(target.CompareTag("Tile") && CanMove)
+            {
+                bool empty = true;
+
+                foreach(Unit friendly in friendlyUnits)
+                {
+                    if(friendly.pos == target.GetComponentInParent<Tile>().pos)
+                    {
+                        ClickOnUnit(friendly.transform);
+                        empty = false;
+                    }
+                }
+                if(empty)
+                {
+                    foreach(Unit enemy in enemyUnits)
+                    {
+                        if(enemy.pos == target.GetComponentInParent<Tile>().pos)
+                        {
+                            ClickOnEnemy(enemy.transform);
+                            empty = false;
+                        }
+                    }
+                }
+                if(empty)
+                {
+                    ClickOnTile(target);
+                }
+            }
+            else if(target.CompareTag("Unit"))
+            {
+                ClickOnUnit(target);
+            }
+            else if(target.CompareTag("Enemy"))
+            {
+                ClickOnEnemy(target);
+            }
+        }
+    }
+    public void RClick()
+    {
+        
+    }
     void Update()
     {
         //Clicking on gameobjects
+        /*
         if(Mouse.current.leftButton.wasPressedThisFrame)
         {
             Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -126,6 +186,7 @@ public class UnitController : MonoBehaviour
                 }
             }
         }
+        
         if(Mouse.current.rightButton.wasPressedThisFrame)
         {
             
@@ -146,6 +207,7 @@ public class UnitController : MonoBehaviour
                 }
             }
         }
+        */
     }
 
 

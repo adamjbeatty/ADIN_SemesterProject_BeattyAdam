@@ -1,6 +1,12 @@
 using System.Collections;
 using UnityEngine;
+using System;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
+using NUnit.Framework.Internal;
+using UnityEngine.Rendering.Universal;
 
 public class CameraControl : MonoBehaviour
 {
@@ -11,11 +17,13 @@ public class CameraControl : MonoBehaviour
     private Vector3 truePos;
     private float trueZoom;
     private Quaternion trueRotation;
-    private bool freeCam = true;
+    public bool freeCam = true;
     [SerializeField] Vector2Int mapEdges;
     CanvasScript canvas;
     Vector3 forward;
     Vector3 right;
+    private UnityEngine.Vector3 mousePosition;
+    
 
 
     void Awake()
@@ -38,7 +46,15 @@ public class CameraControl : MonoBehaviour
         right.Normalize();
     }
 
-    // Update is called once per frame
+    
+
+    private Ray castRay;
+    public Transform target = null;
+    public Camera mainCamera;
+
+    public static event Action OnClick;
+    public static event Action OnRClick;
+
     void Update()
     {
         if(freeCam)
@@ -109,6 +125,79 @@ public class CameraControl : MonoBehaviour
                 Reset();
             }
         }
+
+
+
+
+        mousePosition = UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+        castRay = mainCamera.ScreenPointToRay(mousePosition);
+
+        if(!EventSystem.current.IsPointerOverGameObject())
+        {
+            RaycastHit collision;
+            if(Physics.Raycast(castRay, out collision))
+            {
+
+                if(target != null && collision.transform != target)
+                {
+                    DeHover(target);
+                }
+                target = collision.transform;
+
+                if(target.transform.CompareTag("Tile"))
+                {
+                    //detects if hovered tile is diferent than last hovered tile
+                    if(target != collision.transform && target != null)
+                    {
+                        //lowers no longer hovered tiles
+                        target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);
+                    }
+
+                    //sets target to current tile
+                    target = collision.transform;
+                    target.position = new UnityEngine.Vector3(target.position.x, .25f, target.position.z);
+                }
+                else if(target.transform.CompareTag("Unit"))
+                {
+                    target.GetComponentInParent<Unit>().ShowText();
+                }
+            }
+            else if(target != null)
+            {
+                DeHover(target);
+                target = null;
+            }
+        }
+        else if(target != null)
+        {
+            DeHover(target);
+            target = null;
+        }
+
+
+        if(Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            OnClick?.Invoke();
+        }
+        if(Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            OnRClick?.Invoke();
+        }
+        
+    }
+
+    private void DeHover(Transform target)
+    {
+        Debug.Log("DeHover");
+        if(target.CompareTag("Tile"))
+        {
+            target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);
+        }
+        else if(target.CompareTag("Unit"))
+        {
+            target.GetComponentInParent<Unit>().HideText();
+        }
+        target = null;
     }
 
 

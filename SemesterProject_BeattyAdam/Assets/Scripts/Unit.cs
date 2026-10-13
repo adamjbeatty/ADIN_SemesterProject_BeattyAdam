@@ -16,6 +16,7 @@ public class Unit : MonoBehaviour
     public int actions;
     private float defense;
     private int damageReduction;
+    public bool inBattle;
     [SerializeField] Transform healthBar;
     [SerializeField] Transform arrow;
     [SerializeField] Transform infoText;
@@ -52,21 +53,24 @@ public class Unit : MonoBehaviour
         ResetTurn();
 
         health = startingHealth;
-        initiative = UnityEngine.Random.Range(1,100);
+
+        if(inBattle)
+        {
+            initiative = UnityEngine.Random.Range(1,100);
+
+            yield return new WaitForEndOfFrame();
+
+            mapManager = FindAnyObjectByType<TileContainerScript>();
+            int x = (int)transform.position.x;
+            int z = (int)transform.position.z;
 
 
-        yield return new WaitForEndOfFrame();
+            pos = new Vector2Int(x / mapManager.UnityGridSize, z / mapManager.UnityGridSize);
 
-        mapManager = FindAnyObjectByType<TileContainerScript>();
-        int x = (int)transform.position.x;
-        int z = (int)transform.position.z;
+            mapManager.BlockNode(pos);
 
-
-        pos = new Vector2Int(x / mapManager.UnityGridSize, z / mapManager.UnityGridSize);
-
-        mapManager.BlockNode(pos);
-
-        healthBar.GetComponentInChildren<TextMeshPro>().text = health.ToString();
+            healthBar.GetComponentInChildren<TextMeshPro>().text = health.ToString();
+        }
     }
     void Update()
     {
