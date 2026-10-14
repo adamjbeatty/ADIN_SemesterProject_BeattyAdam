@@ -4396,6 +4396,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2311030176098475707, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
+      propertyPath: inBattle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2311030176098475707, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
       propertyPath: template
       value: 
       objectReference: {fileID: 11400000, guid: 770d594cc61661b498b7f7c5534bfdb5, type: 2}
@@ -6186,6 +6190,10 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: health
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: inBattle
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: actionsRemaining
@@ -19132,6 +19140,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2311030176098475707, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
+      propertyPath: inBattle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2311030176098475707, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
       propertyPath: template
       value: 
       objectReference: {fileID: 11400000, guid: 770d594cc61661b498b7f7c5534bfdb5, type: 2}
@@ -20457,6 +20469,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: inBattle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: Accessory1
       value: 
       objectReference: {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
@@ -20554,6 +20570,10 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: health
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: inBattle
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: actionsRemaining
@@ -28628,6 +28648,10 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: health
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: inBattle
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: actionsRemaining

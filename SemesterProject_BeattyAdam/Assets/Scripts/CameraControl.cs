@@ -188,7 +188,6 @@ public class CameraControl : MonoBehaviour
 
     private void DeHover(Transform target)
     {
-        Debug.Log("DeHover");
         if(target.CompareTag("Tile"))
         {
             target.position = new UnityEngine.Vector3(target.position.x, 0f, target.position.z);

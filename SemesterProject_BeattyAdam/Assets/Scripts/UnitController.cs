@@ -84,9 +84,7 @@ public class UnitController : MonoBehaviour
     {
         if(camera.target != null)
         {
-
             Transform target = camera.target;
-
             targetPos = target.position;
 
             if(target.CompareTag("Tile") && CanMove)
@@ -114,126 +112,57 @@ public class UnitController : MonoBehaviour
                 }
                 if(empty)
                 {
-                    ClickOnTile(target);
+                    ClickOnTile(target.parent);
                 }
             }
             else if(target.CompareTag("Unit"))
             {
-                ClickOnUnit(target);
+                ClickOnUnit(target.parent);
             }
             else if(target.CompareTag("Enemy"))
             {
-                ClickOnEnemy(target);
+                ClickOnEnemy(target.parent);
             }
         }
     }
     public void RClick()
     {
-        
-    }
-    void Update()
-    {
-        //Clicking on gameobjects
-        /*
-        if(Mouse.current.leftButton.wasPressedThisFrame)
+        if(camera.target != null)
         {
-            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-            RaycastHit hit;
+            Transform target = camera.target;
+            targetPos = target.position;
 
-            bool hasHit = Physics.Raycast(ray, out hit);
-
-            
-
-            if(hasHit)
+            if(target.CompareTag("Unit"))
             {
-                Transform obj = hit.transform.parent;
-                objPos = obj.transform.position;
-                if(obj.CompareTag("Tile") && CanMove)
-                {
-                    bool empty = true;
-
-                    foreach(Unit friendly in friendlyUnits)
-                    {
-                        if(friendly.pos == obj.GetComponent<Tile>().pos)
-                        {
-                            ClickOnUnit(friendly.transform);
-                            empty = false;
-                        }
-                    }
-                    if(empty)
-                    {
-                        foreach(Unit enemy in enemyUnits)
-                        {
-                            if(enemy.pos == obj.GetComponent<Tile>().pos)
-                            {
-                                ClickOnEnemy(enemy.transform);
-                                empty = false;
-                            }
-                        }
-                    }
-                    if(empty)
-                    {
-                        ClickOnTile(obj);
-                    }
-                }
-                else if(obj.CompareTag("Unit"))
-                {
-                    ClickOnUnit(obj);
-                }
-                else if(obj.CompareTag("Enemy"))
-                {
-                    ClickOnEnemy(obj);
-                }
+                camera.DisplayUnit(target.GetComponent<Unit>());
+                equipUI.ShowUnitGear(target.GetComponent<Unit>());
             }
         }
-        
-        if(Mouse.current.rightButton.wasPressedThisFrame)
-        {
-            
-            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-            RaycastHit hit;
-
-            bool hasHit = Physics.Raycast(ray, out hit);
-
-            if(hasHit)
-            {
-                Transform obj = hit.transform.parent;
-                objPos = obj.transform.position;
-
-                if(obj.CompareTag("Unit"))
-                {
-                    camera.DisplayUnit(obj.GetComponent<Unit>());
-                    equipUI.ShowUnitGear(obj.GetComponent<Unit>());
-                }
-            }
-        }
-        */
     }
 
 
 
     void ClickOnTile(Transform tile)
     {
-        if(state == "move")
+    if(state == "move" && pathfinder.GetReachedTiles().ContainsKey(tile.GetComponent<Tile>().pos))
+    {
+        if(turnManager.activeUnit == null)
         {
-            if(turnManager.activeUnit == null)
-            {
-                turnManager.beginPlayerTurn();
-            }
-
-            if(pathfinder.GetReachedTiles().ContainsKey(tile.GetComponent<Tile>().pos))
-            {
-                canvas.BlockAllButtons();
-                canvas.BlockTurnButton();
-                state = "moving";
-                CanMove = false;
-                Vector2Int targetPos = tile.GetComponent<Tile>().pos;
-                Vector2Int startPos = new Vector2Int((int) turnManager.activeUnit.position.x,(int) turnManager.activeUnit.position.z);
-                mapManager.UnblockNode(startPos);
-                pathfinder.SetNewDestination(startPos, targetPos);
-                RecalculatePath(true, turnManager.activeUnit);
-            }
+            turnManager.beginPlayerTurn();
         }
+        canvas.BlockAllButtons();
+        canvas.BlockTurnButton();
+
+        state = "moving";
+        CanMove = false;
+
+        Vector2Int targetPos = tile.GetComponent<Tile>().pos;
+        Vector2Int startPos = new Vector2Int((int) turnManager.activeUnit.position.x,(int) turnManager.activeUnit.position.z);
+
+        mapManager.UnblockNode(startPos);
+        pathfinder.SetNewDestination(startPos, targetPos);
+        RecalculatePath(true, turnManager.activeUnit);
+    }
     }
     void ClickOnUnit(Transform unit)
     {
@@ -263,7 +192,6 @@ public class UnitController : MonoBehaviour
     {
         if(UnitSelected && state == "shoot")
         {
-
             if(turnManager.activeUnit == null)
             {
                 turnManager.beginPlayerTurn();
