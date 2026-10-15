@@ -166,8 +166,9 @@ public class Unit : MonoBehaviour
         actionsRemaining = actions;
         movementRemaining = speed;
     }
-    public void EquipItem(Equip item, String slot)
-    {
+    public Equip EquipItem(Equip item, String slot)
+    {   
+        Equip returnVal = null;
         switch(slot)
         {
             case "Armor":
@@ -190,6 +191,7 @@ public class Unit : MonoBehaviour
                 break;
         }
 
+        return returnVal;
         
     }
 

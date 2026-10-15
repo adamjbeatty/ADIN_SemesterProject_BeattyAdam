@@ -67,10 +67,12 @@ public class UnitController : MonoBehaviour
     private void OnEnable()
     {
         CameraControl.OnClick += Click;
+        CameraControl.OnRClick += RClick;
     }
     private void OnDisable()
     {
         CameraControl.OnClick -= Click;
+        CameraControl.OnRClick -= RClick;
     }
 
     

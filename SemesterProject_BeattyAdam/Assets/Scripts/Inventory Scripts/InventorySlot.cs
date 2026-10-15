@@ -5,7 +5,9 @@ public class InventorySlot : MonoBehaviour
 {
     public Image icon;
     Equip item;
+    Unit unit;
     public Slot slot;
+    public Type type;
 
     public void AddItem(Equip newItem)
     {
@@ -23,5 +25,19 @@ public class InventorySlot : MonoBehaviour
         icon.enabled = false;
     }
 
+    public void OnClick()
+    {
+        switch (type)
+        {
+            case Type.Item:
+
+                break;
+            case Type.Unit:
+
+                break;
+        }
+    }
+
     public enum Slot {Inventory, Armor, LHand, RHand, Accessory1, Accessory2, Accessory3};
+    public enum Type {Item, Unit};
 }
