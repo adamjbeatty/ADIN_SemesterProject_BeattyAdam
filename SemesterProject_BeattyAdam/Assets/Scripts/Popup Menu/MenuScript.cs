@@ -1,16 +1,109 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.XR;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEngine.UI;
+using System.Collections;
 
 public class MenuScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public InventorySlot selectedSlot;
+    public Unit selectedUnit;
+    public string confirmType;
+
+    public GameObject armorEquip;
+    public GameObject handButtons;
+    public GameObject accButtons;
+    public GameObject unequip;
+    public GameObject destroyButton;
+    public GameObject relieveButton;
+    public GameObject ConfirmButton;
+
+    public TextMeshProUGUI nameTXT;
+    public TextMeshProUGUI descTXT;
+
+
+
+
+
+
+    public void CreateMenu(Unit unit, Equip item, InventorySlot slot)
     {
-        
+        DisableAll();
+        selectedSlot = slot;
+
+        if(unit != null)
+        {
+            selectedUnit = unit;
+
+            relieveButton.SetActive(true);
+        }
+        else if(item != null)
+        {
+            destroyButton.SetActive(true);
+
+            nameTXT.text = "     " + item.itemName;
+            descTXT.text = item.itemDescription;
+        }
+
+        gameObject.SetActive(true);
+        transform.position = Mouse.current.position.ReadValue();
+
+        if(slot.slot == InventorySlot.Slot.Inventory)
+        {
+            switch(item.slot)
+            {
+                case Equip.Slot.Armor:
+                    armorEquip.SetActive(true);
+                    break;
+                case Equip.Slot.Held:
+                    handButtons.SetActive(true);
+                    break;
+                case Equip.Slot.Accessory:
+                    accButtons.SetActive(true);
+                    break;
+            }
+        }
+        else
+        {
+            unequip.SetActive(true);
+        }
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(GetComponent<RectTransform>());
     }
 
-    // Update is called once per frame
-    void Update()
+    public void CloseMenu()
     {
-        
+        DisableAll();
+        gameObject.SetActive(false);
+    }
+
+
+    public void BeginConfirmation(string type)
+    {
+        confirmType = type;
+        StartCoroutine(ConfirmationRoutine());
+    }
+    public IEnumerator ConfirmationRoutine()
+    {
+        ConfirmButton.SetActive(true);
+        ConfirmButton.GetComponent<Button>().interactable = false;
+
+        yield return new WaitForSeconds(1.5f);
+
+        ConfirmButton.GetComponent<Button>().interactable = true;
+    }
+
+
+    public void DisableAll()
+    {
+        armorEquip.SetActive(false);
+        handButtons.SetActive(false);
+        accButtons.SetActive(false);
+        unequip.SetActive(false);
+        destroyButton.SetActive(false);
+        relieveButton.SetActive(false);
+        ConfirmButton.SetActive(false);
     }
 }

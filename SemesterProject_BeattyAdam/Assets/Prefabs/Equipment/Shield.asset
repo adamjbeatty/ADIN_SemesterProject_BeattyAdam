@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc7313abbf6d4fb418774fce9d0c3383, type: 3}
   m_Name: Shield
   m_EditorClassIdentifier: Assembly-CSharp::Equip
-  itemName: 
-  slot: 0
+  itemName: Shield
+  itemDescription: Good for partially blocking attacks.
+  slot: 1
   handCount: 0
   sprite: {fileID: 0}
   model: {fileID: 0}
@@ -26,3 +27,4 @@ MonoBehaviour:
   meleeDamage: 0
   speedMod: 0
   actionMod: 0
+  effects: []

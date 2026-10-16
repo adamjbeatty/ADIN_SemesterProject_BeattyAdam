@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Draining Rifle
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Draining Rifle
+  itemDescription: Relatively weak rifle that heals the wielder when dealing damage.
   slot: 1
   handCount: 2
   sprite: {fileID: 0}

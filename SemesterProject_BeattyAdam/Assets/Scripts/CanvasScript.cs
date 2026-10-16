@@ -17,6 +17,21 @@ public class CanvasScript : MonoBehaviour
     public GameObject FriendlyUnitDisplay;
 
 
+    public static CanvasScript Instance { get; private set;}
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+
 
     public void BlockAllButtons()
     {

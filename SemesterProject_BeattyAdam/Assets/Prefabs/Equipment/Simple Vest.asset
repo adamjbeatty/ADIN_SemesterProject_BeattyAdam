@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Simple Vest
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Simple Vest
+  itemDescription: A decent layer of protection.
   slot: 0
   handCount: 0
   sprite: {fileID: 0}
@@ -26,3 +27,4 @@ MonoBehaviour:
   meleeDamage: 0
   speedMod: 0
   actionMod: 0
+  effects: []

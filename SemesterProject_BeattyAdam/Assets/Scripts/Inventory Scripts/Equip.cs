@@ -6,6 +6,7 @@ using UnityEngine.XR;
 public class Equip : ScriptableObject
 {
     public string itemName;
+    public string itemDescription;
     public Slot slot;
     public int handCount;
 

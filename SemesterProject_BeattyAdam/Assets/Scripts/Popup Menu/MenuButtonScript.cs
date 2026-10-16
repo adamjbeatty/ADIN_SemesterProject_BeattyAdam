@@ -1,17 +1,20 @@
 using UnityEngine;
 
-public class MenuButtonScript : MonoBehaviour
+public abstract class MenuButtonScript : MonoBehaviour
 {
     public Type type;
-    public InventorySlot selectedSlot;
     public bool isApplied;
     
     public GlobalData globaldata;
+    public MenuScript menu;
 
-    void Awake()
+    void Start()
     {
         globaldata = GlobalData.Instance;
+        menu = FindAnyObjectByType<MenuScript>(FindObjectsInactive.Include);
     }
+
+    public abstract void OnClick();
 
     public enum Type {Unit, Item};
 }

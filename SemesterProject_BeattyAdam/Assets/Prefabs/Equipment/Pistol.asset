@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Pistol
+  itemDescription: Weak, close ranged handgun.
   slot: 1
   handCount: 1
   sprite: {fileID: 0}

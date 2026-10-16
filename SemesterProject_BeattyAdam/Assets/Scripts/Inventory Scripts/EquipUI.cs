@@ -14,8 +14,12 @@ public class EquipUI : MonoBehaviour
 
     public CanvasScript canvas;
 
+    public static EquipUI Instance { get; private set;}
+
     void Awake()
     {
+        Instance = this;
+
         canvas = FindAnyObjectByType<CanvasScript>();
     }
 
@@ -36,7 +40,6 @@ public class EquipUI : MonoBehaviour
 
         foreach(Transform child in canvas.FriendlyUnitDisplay.transform.GetComponentsInChildren<RectTransform>())
         {
-            print(child);
             if(child.CompareTag("InvSlot"))
             {
                 InventorySlot script = child.GetComponent<InventorySlot>();

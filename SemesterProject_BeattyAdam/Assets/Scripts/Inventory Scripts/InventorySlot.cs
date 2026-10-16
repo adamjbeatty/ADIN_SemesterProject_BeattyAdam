@@ -4,10 +4,20 @@ using UnityEngine.UI;
 public class InventorySlot : MonoBehaviour
 {
     public Image icon;
-    Equip item;
-    Unit unit;
+    public Equip item;
+    public Unit unit;
     public Slot slot;
     public Type type;
+
+    public Equip testItem;
+    
+
+    public MenuScript menu;
+
+    void Start()
+    {
+        menu = FindAnyObjectByType<MenuScript>(FindObjectsInactive.Include);
+    }
 
     public void AddItem(Equip newItem)
     {
@@ -27,14 +37,9 @@ public class InventorySlot : MonoBehaviour
 
     public void OnClick()
     {
-        switch (type)
+        if(unit != null || item != null)
         {
-            case Type.Item:
-
-                break;
-            case Type.Unit:
-
-                break;
+            menu.CreateMenu(unit, item, this);
         }
     }
 

@@ -166,31 +166,40 @@ public class Unit : MonoBehaviour
         actionsRemaining = actions;
         movementRemaining = speed;
     }
+
+    //Calling EquipItem(null,"anything") functions as removing an item and returning what was removed.
     public Equip EquipItem(Equip item, String slot)
     {   
         Equip returnVal = null;
         switch(slot)
         {
             case "Armor":
+                returnVal = Armor;
                 Armor = item;
                 break;
             case "LHand":
+                returnVal = LHand;
                 LHand = item;
                 break;
             case "RHand":
+                returnVal = RHand;
                 RHand = item;
                 break;
             case "Accessory1":
+                returnVal = Accessory1;
                 Accessory1 = item;
                 break;
             case "Accessory2":
+                returnVal = Accessory2;
                 Accessory2 = item;
                 break;
             case "Accessory3":
+                returnVal = Accessory3;
                 Accessory3 = item;
                 break;
         }
 
+        EquipUI.Instance.ShowUnitGear(this);
         return returnVal;
         
     }

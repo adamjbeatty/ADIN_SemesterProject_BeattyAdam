@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Knife
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Knife
+  itemDescription: Pointy.
   slot: 1
   handCount: 1
   sprite: {fileID: 0}
@@ -26,3 +27,4 @@ MonoBehaviour:
   meleeDamage: 0
   speedMod: 2
   actionMod: 0
+  effects: []
