@@ -18,6 +18,7 @@ public class CameraControl : MonoBehaviour
     private float trueZoom;
     private Quaternion trueRotation;
     public bool freeCam = true;
+    public bool controlLock = false;
     [SerializeField] Vector2Int mapEdges;
     CanvasScript canvas;
     Vector3 forward;
@@ -57,7 +58,7 @@ public class CameraControl : MonoBehaviour
 
     void Update()
     {
-        if(freeCam)
+        if(freeCam && !controlLock && pivotTarget != null)
         {
             //rotate camera left
             if(UnityEngine.InputSystem.Keyboard.current.eKey.isPressed)
@@ -230,34 +231,58 @@ public class CameraControl : MonoBehaviour
 
     public IEnumerator CoReset()
     {
+        controlLock = true;
         transform.SetParent(pivotTarget,true);
 
         canvas.CloseEquipDisplay();
+        canvas.CloseInventoryDisplay();
 
         yield return StartCoroutine(FlyTo(truePos,trueRotation,trueZoom));
         freeCam = true;
+        controlLock = false;
     }
 
     public void Reset()
     {
-        StartCoroutine(CoReset());
+        if(!controlLock)
+        {
+            StartCoroutine(CoReset());
+        }
     }
     public IEnumerator CoDisplayUnit(Unit unit)
     {
         transform.SetParent(null, true);
         freeCam = false;
+        controlLock = true;
 
-        Transform newPoint = unit.DisplayPoint;
+        Transform newPoint= null;
+        if(transform.GetComponent<Camera>().orthographic)
+        {
+            newPoint = unit.OrthoDisplayPoint;
+        }
+        else
+        {
+            newPoint = unit.PerspDisplayPoint;
+        }
         yield return StartCoroutine(FlyTo(newPoint.position, newPoint.rotation, 1.3f));
 
         if(unit.transform.CompareTag("Unit"))
         {
             canvas.OpenEquipDisplay(unit);
+            canvas.OpenInventoryDisplay();
         }
+        controlLock = false;
     }
 
-    public void DisplayUnit(Unit unit)
+    public void DisplayUnit(Unit unit,bool bypass=false)
     {
-        StartCoroutine(CoDisplayUnit(unit));
+        if(!controlLock && freeCam)
+        {
+            truePos = transform.position;
+            trueRotation = transform.rotation;
+            trueZoom = transform.GetComponent<Camera>().orthographicSize;
+
+            StartCoroutine(CoDisplayUnit(unit));
+        }
     }
 }

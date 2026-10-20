@@ -20,8 +20,10 @@ public class Unit : MonoBehaviour
     [SerializeField] Transform healthBar;
     [SerializeField] Transform arrow;
     [SerializeField] Transform infoText;
-    [SerializeField] Transform displayPoint;
-    public Transform DisplayPoint { get { return displayPoint;}}
+    [SerializeField] Transform orthoDisplayPoint;
+    public Transform OrthoDisplayPoint { get { return orthoDisplayPoint;}}
+    [SerializeField] Transform perspDisplayPoint;
+    public Transform PerspDisplayPoint { get { return perspDisplayPoint;}}
     public int movementRemaining;
     public int actionsRemaining = 2;
     public bool takenTurn;
@@ -230,14 +232,10 @@ public class Unit : MonoBehaviour
 
         List<Equip> items = GetEquipment();
 
-        print("Updating stats of:" + name);
-
         int meleeCount = 0;
         int rangedCount = 0;
         foreach(Equip item in items)
         {
-            print(item);
-
             startingHealth += item.healthMod;
             speed += item.speedMod;
             defense += (1 - defense) * item.defenseValue;

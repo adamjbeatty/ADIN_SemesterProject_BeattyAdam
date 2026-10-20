@@ -143,6 +143,7 @@ public class CanvasScript : MonoBehaviour
     public void OpenInventoryDisplay()
     {
         InventoryDisplay.SetActive(true);
+        //InventoryDisplay.GetComponentInChildren<InventoryUI>().PopulateInventory();
     }
     public void CloseInventoryDisplay()
     {

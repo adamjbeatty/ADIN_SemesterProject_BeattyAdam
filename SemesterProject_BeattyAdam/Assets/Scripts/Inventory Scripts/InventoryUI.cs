@@ -13,10 +13,10 @@ public class InventoryUI : MonoBehaviour
 
     void Awake()
     {
-        Instance = this;
     }
     void Start()
     {
+        Instance = this;
         globalData = GlobalData.Instance;
 
         foreach(InventorySlot slot in GetComponentsInChildren<InventorySlot>())
@@ -24,15 +24,16 @@ public class InventoryUI : MonoBehaviour
             slots.Add(slot);
         }
 
+        print(globalData);
         PopulateInventory();
         print(slots.Count);
     }
 
     public void PopulateInventory()
     {
-        print("Populating");
+        ClearSlots();
         int i = 0;
-        foreach(Equip item in globalData.Inventory)
+        foreach(Equip item in GlobalData.Instance.Inventory)
         {
             slots[i].AddItem(item);
             i += 1;

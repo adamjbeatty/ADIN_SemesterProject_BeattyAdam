@@ -35,14 +35,15 @@ public class Hub : MonoBehaviour
         {
             if(camera.target.CompareTag("Unit"))
             {
-                OpenEquipOnUnit(camera.target.GetComponentInParent<Unit>());
+                camera.DisplayUnit(camera.target.GetComponentInParent<Unit>());
+                //OpenEquipOnUnit(camera.target.GetComponentInParent<Unit>());
             }
         }
     }
 
     private void RClick()
     {
-        CloseEquip();
+        camera.Reset();
     }
 
 
