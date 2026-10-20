@@ -39,12 +39,27 @@ public class UnitController : MonoBehaviour
         turnManager = FindAnyObjectByType<TurnManager>();
         mapManager = FindAnyObjectByType<TileContainerScript>();
         pathfinder = FindAnyObjectByType<Pathfinding>();
-        canvas = FindAnyObjectByType<CanvasScript>();
+        canvas = CanvasScript.Instance;
         camera = FindAnyObjectByType<CameraControl>();
         equipUI = FindAnyObjectByType<EquipUI>();
     }
     void Start()
     {
+        canvas.CombatSetup(this,turnManager);
+        int i = 0;
+
+        foreach(Unit unit in GlobalData.Instance.playerUnits)
+        {
+            if(unit.CompareTag("Unit"))
+            {
+                unit.transform.position = mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos);
+                friendlyUnits.Add(unit);
+                unit.inBattle = true;
+                unit.RollInitiative();
+                unit.Restart();
+                i += 1;
+            }
+        }
         
 
         foreach(Transform child in transform)
@@ -58,6 +73,8 @@ public class UnitController : MonoBehaviour
             {
                 enemyUnits.Add(child.GetComponent<Unit>());
             }
+
+            child.GetComponent<Unit>().RollInitiative();
         }
 
         turnManager.PopulateTurnOrder(friendlyUnits, enemyUnits);
@@ -136,8 +153,8 @@ public class UnitController : MonoBehaviour
 
             if(target.CompareTag("Unit"))
             {
-                camera.DisplayUnit(target.GetComponent<Unit>());
-                equipUI.ShowUnitGear(target.GetComponent<Unit>());
+                camera.DisplayUnit(target.GetComponentInParent<Unit>());
+                //equipUI.ShowUnitGear(target.GetComponent<Unit>());
             }
         }
     }

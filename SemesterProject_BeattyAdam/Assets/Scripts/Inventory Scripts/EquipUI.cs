@@ -11,9 +11,9 @@ public class EquipUI : MonoBehaviour
     public InventorySlot Accessory3;
 
     public List<InventorySlot> slots = new List<InventorySlot>();
+    public Unit selectedUnit;
 
     public CanvasScript canvas;
-
     public static EquipUI Instance { get; private set;}
 
     void Awake()
@@ -38,7 +38,7 @@ public class EquipUI : MonoBehaviour
         Accessory3 = null;
 
 
-        foreach(Transform child in canvas.FriendlyUnitDisplay.transform.GetComponentsInChildren<RectTransform>())
+        foreach(Transform child in canvas.EquipmentDisplay.transform.GetComponentsInChildren<RectTransform>())
         {
             if(child.CompareTag("InvSlot"))
             {
@@ -83,6 +83,7 @@ public class EquipUI : MonoBehaviour
     public void ShowUnitGear(Unit unit)
     {
         ClearUnitSlots();
+        selectedUnit = unit;
 
         if(unit.Armor)
         {

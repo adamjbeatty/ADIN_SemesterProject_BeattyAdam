@@ -31,7 +31,7 @@ public class TurnManager : MonoBehaviour
 
         unitController = FindAnyObjectByType<UnitController>();
         mapManager = FindAnyObjectByType<TileContainerScript>();
-        canvas = FindAnyObjectByType<CanvasScript>();
+        canvas = CanvasScript.Instance;
         enemyAI = FindAnyObjectByType<EnemyAI>();
     }
     void Start()
@@ -49,8 +49,6 @@ public class TurnManager : MonoBehaviour
 
         foreach(Unit unit in turnOrder)
         {
-            print(unit.transform.tag);
-
             AddInitiativeBlock(unit.transform);
         }
     }

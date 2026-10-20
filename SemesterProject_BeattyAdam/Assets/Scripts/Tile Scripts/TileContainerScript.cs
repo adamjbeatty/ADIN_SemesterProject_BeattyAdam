@@ -9,6 +9,9 @@ public class TileContainerScript : MonoBehaviour
     [SerializeField] Vector2Int gridSize;
     [SerializeField] int unityGridSize;
     public int UnityGridSize {get { return unityGridSize;}}
+
+    public List<Tile> playerSpawns = new List<Tile>();
+    public List<Tile> enemySpawns = new List<Tile>();
     
     [SerializeField] Transform TileParent;
     [SerializeField] Material blankMat;
@@ -48,6 +51,15 @@ public class TileContainerScript : MonoBehaviour
                 if(!allTiles.ContainsKey(pos))
                 {
                     allTiles.Add(pos, new TileObj(pos, true));
+
+                    if(child.GetComponent<Tile>().playerStart)
+                    {
+                        playerSpawns.Add(child.GetComponent<Tile>());
+                    }
+                    else if(child.GetComponent<Tile>().playerStart)
+                    {
+                        enemySpawns.Add(child.GetComponent<Tile>());
+                    }
                 }
             }
         }

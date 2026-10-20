@@ -47,11 +47,16 @@ public class Unit : MonoBehaviour
     [SerializeField] int shortAttackDamage;
     public int ShortAttackDamage { get { return shortAttackDamage;}}
 
-    void Awake()
+    public void Restart()
     {
-        initiative = UnityEngine.Random.Range(1,100);
+        StartCoroutine(Init());
     }
-    IEnumerator Start()
+    void Start()
+    {
+        StartCoroutine(Init());
+    }
+
+    private IEnumerator Init()
     {
         UpdateStats();
         ResetTurn();
@@ -60,7 +65,14 @@ public class Unit : MonoBehaviour
 
         if(inBattle)
         {
-            
+            if(transform.CompareTag("Unit"))
+            {
+                healthBar.gameObject.SetActive(true);
+                arrow.gameObject.SetActive(true);
+                infoText.gameObject.SetActive(true);
+                DeactivateArrow();
+                HideText();
+            }
 
             yield return new WaitForEndOfFrame();
 
@@ -211,11 +223,21 @@ public class Unit : MonoBehaviour
         defense = template.defense;
         damageReduction = template.damageReduction;
         actions = template.actions;
+        longAttackRange = 0;
+        longAttackDamage = 0;
+        shortAttackDamage = 0;
+        shortAttackRange = 0;
+
+        List<Equip> items = GetEquipment();
+
+        print("Updating stats of:" + name);
 
         int meleeCount = 0;
         int rangedCount = 0;
-        foreach(Equip item in GetEquipment())
+        foreach(Equip item in items)
         {
+            print(item);
+
             startingHealth += item.healthMod;
             speed += item.speedMod;
             defense += (1 - defense) * item.defenseValue;
@@ -312,5 +334,12 @@ public class Unit : MonoBehaviour
         }
 
         return equipment;
+    }
+
+
+    public int RollInitiative()
+    {
+        initiative = UnityEngine.Random.Range(1,100);
+        return initiative;
     }
 }

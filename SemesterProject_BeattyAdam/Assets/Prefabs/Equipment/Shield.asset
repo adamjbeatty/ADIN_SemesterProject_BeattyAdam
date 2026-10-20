@@ -15,8 +15,8 @@ MonoBehaviour:
   itemName: Shield
   itemDescription: Good for partially blocking attacks.
   slot: 1
-  handCount: 0
-  sprite: {fileID: 0}
+  handCount: 1
+  sprite: {fileID: -989166891, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
   model: {fileID: 0}
   defenseValue: 0.2
   damageReduction: 5

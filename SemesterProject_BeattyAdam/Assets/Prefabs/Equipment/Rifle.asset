@@ -10,23 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc7313abbf6d4fb418774fce9d0c3383, type: 3}
-  m_Name: Draining Rifle
+  m_Name: Rifle
   m_EditorClassIdentifier: Assembly-CSharp::Equip
-  itemName: Draining Rifle
-  itemDescription: Relatively weak rifle that heals the wielder when dealing damage.
+  itemName: Rifle
+  itemDescription: Simple assault rifle, mass produced for war.
   slot: 1
   handCount: 2
-  sprite: {fileID: 0}
+  sprite: {fileID: -1525363364, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
   model: {fileID: 0}
   defenseValue: 0
-  damageReduction: -5
+  damageReduction: 0
   healthMod: 0
-  longRange: 8
+  longRange: 7
   meleeRange: 0
-  longDamage: 10
+  longDamage: 35
   meleeDamage: 0
   speedMod: 0
   actionMod: 0
-  effects:
-  - {fileID: 11400000, guid: 1e3aa74337053974892714b4a1f117ff, type: 2}
-  - {fileID: 11400000, guid: cdf8370ae170b794797495f80a2b0618, type: 2}
+  effects: []

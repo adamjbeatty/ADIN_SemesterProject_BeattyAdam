@@ -16,7 +16,7 @@ MonoBehaviour:
   itemDescription: A decent layer of protection.
   slot: 0
   handCount: 0
-  sprite: {fileID: 0}
+  sprite: {fileID: 566865836, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
   model: {fileID: 0}
   defenseValue: 0.15
   damageReduction: 0

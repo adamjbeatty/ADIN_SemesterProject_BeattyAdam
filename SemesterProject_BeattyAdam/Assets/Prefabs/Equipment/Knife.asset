@@ -16,15 +16,15 @@ MonoBehaviour:
   itemDescription: Pointy.
   slot: 1
   handCount: 1
-  sprite: {fileID: 0}
+  sprite: {fileID: -826475022, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
   model: {fileID: 0}
   defenseValue: 0
   damageReduction: 0
   healthMod: -5
   longRange: 0
   meleeRange: 1.5
-  longDamage: 60
-  meleeDamage: 0
+  longDamage: 0
+  meleeDamage: 35
   speedMod: 2
   actionMod: 0
   effects: []

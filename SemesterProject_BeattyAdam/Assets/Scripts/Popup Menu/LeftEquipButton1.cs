@@ -4,7 +4,7 @@ public class LeftEquipButton : MenuButtonScript
 {
     public override void OnClick()
     {
-        Equip returnItem = globaldata.EquipToUnit(menu.selectedSlot.item,"LHand",menu.selectedUnit);
+        Equip returnItem = globaldata.EquipToUnit(menu.selectedSlot.item,"LHand",EquipUI.Instance.selectedUnit);
 
         if(returnItem != null)
         {
@@ -14,5 +14,6 @@ public class LeftEquipButton : MenuButtonScript
         {
             menu.selectedSlot.ClearSlot();
         }
+        menu.CloseMenu();
     }
 }

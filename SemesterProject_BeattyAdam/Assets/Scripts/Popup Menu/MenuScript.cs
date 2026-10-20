@@ -33,14 +33,19 @@ public class MenuScript : MonoBehaviour
         DisableAll();
         selectedSlot = slot;
 
-        if(unit != null)
+        Vector3[] corners = new Vector3[4];
+        slot.GetComponent<RectTransform>().GetWorldCorners(corners);
+
+        if(item == null)
         {
             selectedUnit = unit;
 
             relieveButton.SetActive(true);
         }
-        else if(item != null)
+        else
         {
+            selectedUnit = unit;
+            
             destroyButton.SetActive(true);
 
             nameTXT.text = "     " + item.itemName;
@@ -48,7 +53,7 @@ public class MenuScript : MonoBehaviour
         }
 
         gameObject.SetActive(true);
-        transform.position = Mouse.current.position.ReadValue();
+        transform.position = corners[2];
 
         if(slot.slot == InventorySlot.Slot.Inventory)
         {

@@ -16,7 +16,7 @@ MonoBehaviour:
   itemDescription: Sphere of explosiveness.
   slot: 2
   handCount: 0
-  sprite: {fileID: 0}
+  sprite: {fileID: -727545879, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
   model: {fileID: 0}
   defenseValue: 0
   damageReduction: 0

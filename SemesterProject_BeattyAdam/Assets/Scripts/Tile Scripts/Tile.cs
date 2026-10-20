@@ -5,6 +5,9 @@ public class Tile : MonoBehaviour
     [SerializeField] bool blocked;
     public Vector2Int pos;
 
+    public bool playerStart;
+    public bool enemyStart;
+
     TileContainerScript mapManager;
 
     void Start()

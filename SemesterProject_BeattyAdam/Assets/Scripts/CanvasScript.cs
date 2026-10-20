@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System;
 
 public class CanvasScript : MonoBehaviour
 {
@@ -8,13 +9,19 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] Transform meleeButton;
     [SerializeField] Transform shootButton;
     [SerializeField] Transform turnButton;
+    [SerializeField] GameObject combatButton;
 
     [SerializeField] Transform turnText;
     [SerializeField] Transform directionText;
     [SerializeField] Transform endText;
 
+    public GameObject EquipmentDisplay;
+    [SerializeField] GameObject InventoryDisplay;
+    [SerializeField] GameObject PopupMenu;
+
+    [SerializeField] GameObject ActionPanal;
+
     [SerializeField] Transform Initiative;
-    public GameObject FriendlyUnitDisplay;
 
 
     public static CanvasScript Instance { get; private set;}
@@ -29,6 +36,22 @@ public class CanvasScript : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+
+    public void CombatSetup(UnitController controllerScript, TurnManager turnScript)
+    {
+        Initiative.gameObject.SetActive(true);
+        ActionPanal.SetActive(true);
+        combatButton.SetActive(false);
+        BlockAllButtons();
+        CloseEquipDisplay();
+        CloseInventoryDisplay();
+
+        moveButton.GetComponent<Button>().onClick.AddListener(controllerScript.Move_Pressed);
+        meleeButton.GetComponent<Button>().onClick.AddListener(controllerScript.melee_Pressed);
+        shootButton.GetComponent<Button>().onClick.AddListener(controllerScript.Shoot_Pressed);
+        turnButton.GetComponent<Button>().onClick.AddListener(turnScript.endTurn);
     }
 
 
@@ -117,14 +140,25 @@ public class CanvasScript : MonoBehaviour
     }
 
 
-
-    public void ShowUnitDisplay()
+    public void OpenInventoryDisplay()
     {
-        FriendlyUnitDisplay.SetActive(true);
+        InventoryDisplay.SetActive(true);
+    }
+    public void CloseInventoryDisplay()
+    {
+        InventoryDisplay.SetActive(false);
     }
 
-    public void HideUnitDisplay()
+    public void OpenEquipDisplay(Unit unit)
     {
-        FriendlyUnitDisplay.SetActive(false);
+        EquipmentDisplay.SetActive(true);
+        PopupMenu.SetActive(false);
+        EquipmentDisplay.GetComponent<EquipUI>().ShowUnitGear(unit);
+    }
+    public void CloseEquipDisplay()
+    {
+        EquipmentDisplay.SetActive(false);
+        PopupMenu.SetActive(false);
+        EquipmentDisplay.GetComponent<EquipUI>().ClearUnitSlots();
     }
 }

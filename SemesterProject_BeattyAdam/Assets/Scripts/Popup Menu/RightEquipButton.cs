@@ -5,7 +5,7 @@ public class RightEquipButton : MenuButtonScript
     public override void OnClick()
     {
 
-        Equip returnItem = globaldata.EquipToUnit(menu.selectedSlot.item,"RHand",menu.selectedUnit);
+        Equip returnItem = globaldata.EquipToUnit(menu.selectedSlot.item,"RHand",EquipUI.Instance.selectedUnit);
 
         if(returnItem != null)
         {

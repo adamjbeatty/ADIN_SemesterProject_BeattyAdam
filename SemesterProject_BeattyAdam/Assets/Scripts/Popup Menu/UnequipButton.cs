@@ -29,7 +29,7 @@ public class UnequipButton : MenuButtonScript
                 break;
         }
 
-        Equip returnItem = globaldata.EquipToUnit(null, slotToClear, menu.selectedUnit);
+        Equip returnItem = globaldata.EquipToUnit(null, slotToClear, EquipUI.Instance.selectedUnit);
 
         InventoryUI.Instance.FirstOpenSlot().AddItem(returnItem);
 

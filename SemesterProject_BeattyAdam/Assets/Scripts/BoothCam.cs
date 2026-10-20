@@ -17,7 +17,6 @@ public class BoothCam : MonoBehaviour
 
     public Texture2D Photograph(Transform unit)
     {
-        print("Photo");
         Vector3 origin = unit.position;
         Quaternion originRotation = unit.rotation;
         unit.position = new Vector3(0f,20f,0f);

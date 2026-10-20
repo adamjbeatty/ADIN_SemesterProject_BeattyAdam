@@ -232,7 +232,7 @@ public class CameraControl : MonoBehaviour
     {
         transform.SetParent(pivotTarget,true);
 
-        canvas.HideUnitDisplay();
+        canvas.CloseEquipDisplay();
 
         yield return StartCoroutine(FlyTo(truePos,trueRotation,trueZoom));
         freeCam = true;
@@ -252,7 +252,7 @@ public class CameraControl : MonoBehaviour
 
         if(unit.transform.CompareTag("Unit"))
         {
-            canvas.ShowUnitDisplay();
+            canvas.OpenEquipDisplay(unit);
         }
     }
 
