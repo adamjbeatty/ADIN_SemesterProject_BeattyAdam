@@ -18,8 +18,8 @@ MonoBehaviour:
   handCount: 1
   sprite: {fileID: 1309232192, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
   model: {fileID: 0}
-  defenseValue: 0
   damageReduction: 0
+  armor: 0
   healthMod: 0
   longRange: 4.5
   meleeRange: 0
@@ -27,5 +27,4 @@ MonoBehaviour:
   meleeDamage: 0
   speedMod: 0
   actionMod: 0
-  effects:
-  - {fileID: 0}
+  effects: []

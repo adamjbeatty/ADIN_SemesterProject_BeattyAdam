@@ -151,7 +151,7 @@ public class UnitController : MonoBehaviour
             Transform target = camera.target;
             targetPos = target.position;
 
-            if(target.CompareTag("Unit"))
+            if(target.CompareTag("Unit") || target.CompareTag("Enemy"))
             {
                 camera.DisplayUnit(target.GetComponentInParent<Unit>());
                 //equipUI.ShowUnitGear(target.GetComponent<Unit>());

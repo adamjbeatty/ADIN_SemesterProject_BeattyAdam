@@ -11,6 +11,7 @@ public class GlobalData : MonoBehaviour
     public int currency;
 
     public InventoryUI invUI;
+    public EquipUI equipUI;
 
     public static event Action updateInv;
 
@@ -25,7 +26,8 @@ public class GlobalData : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        invUI = FindAnyObjectByType<InventoryUI>();
+        invUI = FindAnyObjectByType<InventoryUI>(FindObjectsInactive.Include);
+        equipUI = FindAnyObjectByType<EquipUI>(FindObjectsInactive.Include);
     }
 
 

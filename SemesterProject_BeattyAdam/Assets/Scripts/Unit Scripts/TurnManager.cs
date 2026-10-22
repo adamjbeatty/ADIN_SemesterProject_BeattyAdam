@@ -55,6 +55,7 @@ public class TurnManager : MonoBehaviour
 
     public void BeginCombat()
     {
+        resetTurns();
         turnIncrement = 0;
         if(turnOrder[0].transform.CompareTag("Unit"))
         {

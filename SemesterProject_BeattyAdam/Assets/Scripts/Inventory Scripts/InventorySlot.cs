@@ -13,10 +13,12 @@ public class InventorySlot : MonoBehaviour
     
 
     public MenuScript menu;
+    public StatsUI stats;
 
     void Start()
     {
         menu = FindAnyObjectByType<MenuScript>(FindObjectsInactive.Include);
+        stats = FindAnyObjectByType<StatsUI>(FindObjectsInactive.Include);
     }
 
     public void AddItem(Equip newItem)
@@ -37,9 +39,13 @@ public class InventorySlot : MonoBehaviour
 
     public void OnClick()
     {
-        if(unit != null || item != null)
+        if(unit != null || item != null && !InventoryUI.Instance.viewOnly)
         {
             menu.CreateMenu(unit, item, this);
+        }
+        if(item != null)
+        {
+            stats.DisplayData(item);
         }
     }
 

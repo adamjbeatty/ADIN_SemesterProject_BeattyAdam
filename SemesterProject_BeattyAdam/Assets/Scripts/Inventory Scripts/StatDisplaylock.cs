@@ -25,4 +25,10 @@ public class StatDisplaylock : MonoBehaviour
         statValue = $"{value}";
         valueText.GetComponent<TextMeshProUGUI>().text = statValue;
     }
+
+    public void resetValue()
+    {
+        statValue = "0";
+        valueText.GetComponent<TextMeshProUGUI>().text = statValue;
+    }
 }

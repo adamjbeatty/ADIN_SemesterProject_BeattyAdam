@@ -14,8 +14,8 @@ public class Equip : ScriptableObject
     public GameObject model;
     
     #region stat modifiers
-    public float defenseValue;
-    public int damageReduction;
+    public float damageReduction;
+    public int armor;
     public int healthMod;
     public float longRange;
     public float meleeRange;

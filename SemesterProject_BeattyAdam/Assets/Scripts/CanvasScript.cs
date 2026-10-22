@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
+using System.Collections;
 
 public class CanvasScript : MonoBehaviour
 {
@@ -38,6 +39,10 @@ public class CanvasScript : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    void Start()
+    {
+        //InventoryDisplay.SetActive(false);
+    }
 
     public void CombatSetup(UnitController controllerScript, TurnManager turnScript)
     {

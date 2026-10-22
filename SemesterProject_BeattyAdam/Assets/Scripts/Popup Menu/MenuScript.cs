@@ -20,8 +20,8 @@ public class MenuScript : MonoBehaviour
     public GameObject relieveButton;
     public GameObject ConfirmButton;
 
-    public TextMeshProUGUI nameTXT;
-    public TextMeshProUGUI descTXT;
+    //public TextMeshProUGUI nameTXT;
+    //public TextMeshProUGUI descTXT;
 
 
 
@@ -48,12 +48,12 @@ public class MenuScript : MonoBehaviour
             
             destroyButton.SetActive(true);
 
-            nameTXT.text = "     " + item.itemName;
-            descTXT.text = item.itemDescription;
+            //nameTXT.text = "     " + item.itemName;
+            //descTXT.text = item.itemDescription;
         }
 
         gameObject.SetActive(true);
-        transform.position = corners[2];
+        transform.position = corners[1];
 
         if(slot.slot == InventorySlot.Slot.Inventory)
         {

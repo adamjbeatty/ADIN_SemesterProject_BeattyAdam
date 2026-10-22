@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 using System.Collections.Generic;
 using NUnit.Framework.Internal;
 using UnityEngine.Rendering.Universal;
+using Unity.VisualScripting;
 
 public class CameraControl : MonoBehaviour
 {
@@ -45,6 +46,10 @@ public class CameraControl : MonoBehaviour
         right = transform.right;
         right.y = 0f;
         right.Normalize();
+        
+        truePos = transform.position;
+        trueRotation = transform.rotation;
+        trueZoom = transform.GetComponent<Camera>().orthographicSize;
     }
 
     
@@ -268,8 +273,27 @@ public class CameraControl : MonoBehaviour
 
         if(unit.transform.CompareTag("Unit"))
         {
-            canvas.OpenEquipDisplay(unit);
-            canvas.OpenInventoryDisplay();
+            if(unit.canEdit)
+            {
+                InventoryUI.Instance.viewOnly = false;
+            }
+            else
+            {
+                InventoryUI.Instance.viewOnly = true;
+            }
+            InventoryUI.Instance.currentType = InventoryUI.Type.unit;
+        }
+        else if(unit.transform.CompareTag("Enemy"))
+        {
+            InventoryUI.Instance.viewOnly = true;
+            InventoryUI.Instance.currentType = InventoryUI.Type.enemy;
+        }
+
+        canvas.OpenEquipDisplay(unit);
+        canvas.OpenInventoryDisplay();
+        if(InventoryUI.Instance != null)
+        {
+            InventoryUI.Instance.PopulateInventory();
         }
         controlLock = false;
     }

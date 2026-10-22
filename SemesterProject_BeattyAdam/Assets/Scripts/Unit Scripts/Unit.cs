@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.Burst.Intrinsics;
 using Unity.VisualScripting;
 using UnityEditor.UI;
 using UnityEngine;
@@ -14,8 +15,8 @@ public class Unit : MonoBehaviour
     public int startingHealth;
     public int speed;
     public int actions;
-    private float defense;
-    private int damageReduction;
+    private float damageReduction;
+    private int armor;
     public bool inBattle;
     [SerializeField] Transform healthBar;
     [SerializeField] Transform arrow;
@@ -27,6 +28,7 @@ public class Unit : MonoBehaviour
     public int movementRemaining;
     public int actionsRemaining = 2;
     public bool takenTurn;
+    public bool canEdit;
     public int initiative;
     public Transform initiativeBlock;
     TileContainerScript mapManager;
@@ -38,6 +40,8 @@ public class Unit : MonoBehaviour
     public Equip Accessory1;
     public Equip Accessory2;
     public Equip Accessory3;
+
+    public bool twoHanding;
 
 
     [SerializeField] float longAttackRange;
@@ -61,7 +65,10 @@ public class Unit : MonoBehaviour
     private IEnumerator Init()
     {
         UpdateStats();
-        ResetTurn();
+        if(transform.CompareTag("Enemy"))
+        {
+            ResetTurn();
+        }
 
         health = startingHealth;
 
@@ -179,6 +186,7 @@ public class Unit : MonoBehaviour
     {
         actionsRemaining = actions;
         movementRemaining = speed;
+        canEdit = false;
     }
 
     //Calling EquipItem(null,"anything") functions as removing an item and returning what was removed.
@@ -194,10 +202,56 @@ public class Unit : MonoBehaviour
             case "LHand":
                 returnVal = LHand;
                 LHand = item;
+                if(item != null)
+                {
+                    if(twoHanding && RHand != null)
+                    {
+                        GlobalData.Instance.Inventory.Add(RHand);
+                        InventoryUI.Instance.FirstOpenSlot().AddItem(RHand);
+                        RHand = null;
+                    }
+                    else if(item.handCount == 2 && RHand != null)
+                    {
+                        GlobalData.Instance.Inventory.Add(RHand);
+                        InventoryUI.Instance.FirstOpenSlot().AddItem(RHand);
+                        RHand = null;
+                    }
+                    if(item.handCount == 2)
+                    {
+                        twoHanding = true;
+                    }
+                    else
+                    {
+                        twoHanding = false;
+                    }
+                }
                 break;
             case "RHand":
                 returnVal = RHand;
                 RHand = item;
+                if(item != null)
+                {
+                    if(twoHanding && LHand != null)
+                    {
+                        GlobalData.Instance.Inventory.Add(LHand);
+                        InventoryUI.Instance.FirstOpenSlot().AddItem(LHand);
+                        LHand = null;
+                    }
+                    else if(item.handCount == 2 && LHand != null)
+                    {
+                        GlobalData.Instance.Inventory.Add(LHand);
+                        InventoryUI.Instance.FirstOpenSlot().AddItem(LHand);
+                        LHand = null;
+                    }
+                    if(item.handCount == 2)
+                    {
+                        twoHanding = true;
+                    }
+                    else
+                    {
+                        twoHanding = false;
+                    }
+                }
                 break;
             case "Accessory1":
                 returnVal = Accessory1;
@@ -222,8 +276,8 @@ public class Unit : MonoBehaviour
     {
         startingHealth = template.health;
         speed = template.speed;
-        defense = template.defense;
-        damageReduction = template.damageReduction;
+        armor = template.damageReduction;
+        damageReduction = template.defense;
         actions = template.actions;
         longAttackRange = 0;
         longAttackDamage = 0;
@@ -238,8 +292,8 @@ public class Unit : MonoBehaviour
         {
             startingHealth += item.healthMod;
             speed += item.speedMod;
-            defense += (1 - defense) * item.defenseValue;
-            damageReduction += item.damageReduction;
+            damageReduction += (1 - armor) * item.damageReduction;
+            armor += item.armor;
             actions += item.actionMod;
 
             if(item.longRange > 0)
@@ -283,9 +337,16 @@ public class Unit : MonoBehaviour
     {
         foreach(Equip item in GetEquipment())
         {
-            foreach(Effect effect in item.effects)
+            if(item.effects.Count != 0)
             {
-                effect.HitAttack(this, target, damage);
+                foreach(Effect effect in item.effects)
+                {
+                    if(effect != null)
+                    {
+                        print(effect);
+                        effect.HitAttack(this, target, damage);
+                    }
+                }
             }
         }
     }

@@ -6,18 +6,26 @@ public class InventoryUI : MonoBehaviour
     public static InventoryUI Instance { get; private set;}
 
 
+    public bool viewOnly;
+    public Type currentType;
+    public enum Type {unit, enemy, inventoryOnly, roster};
+
     private GlobalData globalData;
+    private CanvasScript canvas;
     private List<InventorySlot> slots = new List<InventorySlot>();
 
 
 
     void Awake()
     {
+        //Instance = this;
+        //globalData = GlobalData.Instance;
     }
     void Start()
     {
         Instance = this;
         globalData = GlobalData.Instance;
+        canvas = CanvasScript.Instance;
 
         foreach(InventorySlot slot in GetComponentsInChildren<InventorySlot>())
         {
@@ -27,6 +35,8 @@ public class InventoryUI : MonoBehaviour
         print(globalData);
         PopulateInventory();
         print(slots.Count);
+
+        canvas.CloseInventoryDisplay();
     }
 
     public void PopulateInventory()
