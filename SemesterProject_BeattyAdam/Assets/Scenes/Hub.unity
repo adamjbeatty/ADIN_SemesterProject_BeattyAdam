@@ -1289,18 +1289,21 @@ MonoBehaviour:
   - {fileID: 1147981953}
   - {fileID: 1222267198}
   Inventory:
-  - {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
-  - {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
-  - {fileID: 11400000, guid: 43ea139c1df280542806b2db2c54813e, type: 2}
   - {fileID: 11400000, guid: cf8f5f147fa706147af690d132fd0138, type: 2}
-  - {fileID: 11400000, guid: 06dd0faa24ce4924a83b0f66b9941469, type: 2}
-  - {fileID: 11400000, guid: 4e7fce4f6ddcf3c47a7cb4dc76556660, type: 2}
-  - {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
-  - {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
-  - {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
-  - {fileID: 11400000, guid: 69d33acae51749c418f81ecc65897650, type: 2}
-  - {fileID: 11400000, guid: 27a420f12d9d2db44b575446c4c5c077, type: 2}
+  - {fileID: 11400000, guid: cf8f5f147fa706147af690d132fd0138, type: 2}
+  - {fileID: 11400000, guid: cf8f5f147fa706147af690d132fd0138, type: 2}
   - {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+  - {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+  - {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+  - {fileID: 11400000, guid: 06dd0faa24ce4924a83b0f66b9941469, type: 2}
+  - {fileID: 11400000, guid: 06dd0faa24ce4924a83b0f66b9941469, type: 2}
+  - {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
+  - {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
+  - {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
+  - {fileID: 11400000, guid: 4e7fce4f6ddcf3c47a7cb4dc76556660, type: 2}
+  - {fileID: 11400000, guid: 43ea139c1df280542806b2db2c54813e, type: 2}
+  - {fileID: 11400000, guid: 6d1277fa3de4be74aba6a973c33d1068, type: 2}
+  - {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
   currency: 0
   invUI: {fileID: 0}
   equipUI: {fileID: 0}
@@ -1338,9 +1341,9 @@ RectTransform:
   - {fileID: 808090057}
   m_Father: {fileID: 154421933}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 170, y: -36}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &201990439
@@ -1362,20 +1365,20 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
+  m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.8773585, g: 0.8773585, b: 0.8773585, a: 1}
+    m_HighlightedColor: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
     m_PressedColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.3882353}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 2145495099, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: -1509547409, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
+    m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -5610,9 +5613,9 @@ RectTransform:
   - {fileID: 274988429}
   m_Father: {fileID: 154421933}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 305, y: -36}
   m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &832948350
@@ -11057,9 +11060,9 @@ RectTransform:
   - {fileID: 1623031784}
   m_Father: {fileID: 154421933}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 60, y: -36}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1029925342
@@ -11081,20 +11084,20 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
+  m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.8773585, g: 0.8773585, b: 0.8773585, a: 1}
+    m_HighlightedColor: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
     m_PressedColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.3882353}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 2145495099, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: -1509547409, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
+    m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -12794,15 +12797,27 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: LHand
       value: 
-      objectReference: {fileID: 11400000, guid: 06dd0faa24ce4924a83b0f66b9941469, type: 2}
+      objectReference: {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: RHand
       value: 
-      objectReference: {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+      objectReference: {fileID: 11400000, guid: 27a420f12d9d2db44b575446c4c5c077, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: canEdit
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory1
+      value: 
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory2
+      value: 
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory3
+      value: 
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
     - target: {fileID: 8237486526456779071, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -12999,9 +13014,9 @@ RectTransform:
   - {fileID: 316305914}
   m_Father: {fileID: 154421933}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 225, y: -36}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1205618607
@@ -13023,20 +13038,20 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
+  m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.8773585, g: 0.8773585, b: 0.8773585, a: 1}
+    m_HighlightedColor: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
     m_PressedColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.3882353}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 2145495099, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: -1509547409, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
+    m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -13184,7 +13199,7 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: Armor
       value: 
-      objectReference: {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: canEdit
       value: 1
@@ -13192,15 +13207,15 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: Accessory1
       value: 
-      objectReference: {fileID: 11400000, guid: 69d33acae51749c418f81ecc65897650, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: Accessory2
       value: 
-      objectReference: {fileID: 11400000, guid: 69d33acae51749c418f81ecc65897650, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: Accessory3
       value: 
-      objectReference: {fileID: 11400000, guid: 69d33acae51749c418f81ecc65897650, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 8237486526456779071, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -13453,23 +13468,31 @@ PrefabInstance:
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: Armor
       value: 
-      objectReference: {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: LHand
       value: 
-      objectReference: {fileID: 11400000, guid: 06dd0faa24ce4924a83b0f66b9941469, type: 2}
+      objectReference: {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: RHand
       value: 
-      objectReference: {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+      objectReference: {fileID: 11400000, guid: 27a420f12d9d2db44b575446c4c5c077, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: canEdit
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory1
+      value: 
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: Accessory2
       value: 
-      objectReference: {fileID: 11400000, guid: 69d33acae51749c418f81ecc65897650, type: 2}
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory3
+      value: 
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
     - target: {fileID: 8237486526456779071, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -14377,7 +14400,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1352050065
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19621,13 +19644,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1404466192}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: LHand
+      value: 
+      objectReference: {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: RHand
       value: 
-      objectReference: {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
+      objectReference: {fileID: 11400000, guid: 27a420f12d9d2db44b575446c4c5c077, type: 2}
     - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: canEdit
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory1
+      value: 
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory2
+      value: 
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
+    - target: {fileID: 7297800008702123256, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
+      propertyPath: Accessory3
+      value: 
+      objectReference: {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
     - target: {fileID: 8237486526456779071, guid: 13c57768e3be8e849bfd0a417c957b73, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -20037,9 +20076,9 @@ RectTransform:
   - {fileID: 250054244}
   m_Father: {fileID: 154421933}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 115, y: -36}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2016975249
@@ -20061,20 +20100,20 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
+  m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.8773585, g: 0.8773585, b: 0.8773585, a: 1}
+    m_HighlightedColor: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
     m_PressedColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.3882353}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 2145495099, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: -1509547409, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
+    m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted

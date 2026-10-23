@@ -4,9 +4,13 @@ using UnityEngine;
 public class LifeSteal : Effect
 {
     public float percentage;
-    public override void HitAttack(Unit host = null, Unit target = null, int damage = 0)
+    public string requiredType;
+    public override void HitAttack(Unit host = null, Unit target = null, int damage = 0, string type = null)
     {
-        host.Heal((int)(damage * percentage));
+        if(requiredType == "Any" || requiredType == type)
+        {
+            host.Heal((int)(damage * percentage));
+        }
     }
 
 

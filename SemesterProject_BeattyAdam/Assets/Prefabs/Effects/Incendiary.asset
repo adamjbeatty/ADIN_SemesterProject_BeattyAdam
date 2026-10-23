@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Incendiary
   m_EditorClassIdentifier: Assembly-CSharp::ExtraDamage
   extraDamage: 10
+  requiredType: Ranged

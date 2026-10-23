@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using System.Linq;
 using System.Collections;
+using System.IO;
 
 public class EnemyAI : MonoBehaviour
 {
@@ -132,15 +133,21 @@ public class EnemyAI : MonoBehaviour
         }
 
         //Move unit to new position
-        unitController.moveDone = false;
+        if(highestTileValue > 0)
+        {
+            unitController.moveDone = false;
 
-        Vector2Int targetPos = highestValueTile;
-        Vector2Int startPos = unitData.pos;
-        mapManager.UnblockNode(startPos);
-        pathFinder.SetNewDestination(startPos, targetPos);
-        unitController.RecalculatePath(true, unit);
+            Vector2Int targetPos = highestValueTile;
+            Vector2Int startPos = unitData.pos;
+            if(startPos != targetPos)
+            {
+                mapManager.UnblockNode(startPos);
+                pathFinder.SetNewDestination(startPos, targetPos);
+                unitController.RecalculatePath(true, unit);
 
-        yield return new WaitUntil(() => unitController.moveDone);
+                yield return new WaitUntil(() => unitController.moveDone);
+            }
+        }
 
         
         //Can only be true if enemy can attack a unit on it's turn, if false will move towards units (or just do nothing for now)
@@ -185,14 +192,34 @@ public class EnemyAI : MonoBehaviour
             }
             if(willMelee)
             {
-                unitController.Attack(unitData, bestTarget, unitData.ShortAttackRange, unitData.ShortAttackDamage);
+                unitController.Attack(unitData, bestTarget, unitData.ShortAttackRange, unitData.ShortAttackDamage,"Melee");
             }
             else
             {
-                unitController.Attack(unitData, bestTarget, unitData.LongAttackRange, unitData.LongAttackDamage);
+                unitController.Attack(unitData, bestTarget, unitData.LongAttackRange, unitData.LongAttackDamage,"Ranged");
             }
         }
+        else
+        {
+            pathFinder.BFS(unitData.pos,50,false,"Unit");
+            List<Vector2Int> reached = pathFinder.GetReachedTiles().Keys.ToList();
 
+            if(mapManager.whatsOnNode(reached[reached.Count - 1]) == "Unit")
+            {
+                unitController.moveDone = false;
+
+                Vector2Int targetPos = reached[reached.Count - 1];
+                Vector2Int startPos = unitData.pos;
+                if(startPos != targetPos)
+                {
+                    mapManager.UnblockNode(startPos);
+                    pathFinder.SetNewDestination(startPos, targetPos);
+                    unitController.RecalculatePath(true, unit, unitData.speed);
+
+                    yield return new WaitUntil(() => unitController.moveDone);
+                }
+            }
+        }
         turnManager.endTurn();
     }
 }

@@ -6,7 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/CombatScene.unity
+    path: Assets/Scenes/Hub.unity
+    guid: eccfb35071b8449b78e9ceceee8bd652
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level1.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level2.unity
+    guid: edf6abe4a5483974dbbb8950a7cf8b6c
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level3.unity
+    guid: f4b632ae0ceeaa04cb7d716437a29b1c
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level4.unity
+    guid: c9d863ef773448f44bf4d69739253ef5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

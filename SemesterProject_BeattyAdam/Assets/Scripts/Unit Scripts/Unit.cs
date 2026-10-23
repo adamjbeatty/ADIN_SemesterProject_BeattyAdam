@@ -142,17 +142,25 @@ public class Unit : MonoBehaviour
     //    The following functions handle enemy damage and health display, if an enemy's hp
     //    would be reduced to or below 0 the function returns true, oterwise false.
     //--------------------------------------------------------------------------------------------
-    public (bool killed, int trueDamage) Damage(int value)
+    public (bool killed, int trueDamage) Damage(int value, bool trueDamage = false)
     {
-        if((health - value) > 0)
+        int endDamage = value;
+
+        if(!trueDamage)
         {
-            SetHealth(health - value);
-            return (false, value);
+            endDamage -= armor;
+            endDamage = (int)(endDamage * (1 - damageReduction));
+        }
+        
+        if((health - endDamage) > 0)
+        {
+            SetHealth(health - endDamage);
+            return (false, endDamage);
         }
         else
         {
             Destroy(gameObject);
-            return (true, value);
+            return (true, endDamage);
         }
     }
 
@@ -295,20 +303,20 @@ public class Unit : MonoBehaviour
             damageReduction += (1 - armor) * item.damageReduction;
             armor += item.armor;
             actions += item.actionMod;
+            longAttackDamage += item.longDamage;
+            shortAttackDamage += item.meleeDamage;
 
             if(item.longRange > 0)
             {
                 rangedCount += 1;
 
                 longAttackRange += item.longRange;
-                longAttackDamage += item.longDamage;
             }
             if(item.meleeRange > 0)
             {
                 meleeCount += 1;
 
                 shortAttackRange += item.meleeRange;
-                shortAttackDamage += item.meleeDamage;
             }
         }
 
@@ -319,7 +327,7 @@ public class Unit : MonoBehaviour
         else
         {
             shortAttackRange = template.meleeRange;
-            shortAttackDamage = template.meleeDamage;
+            shortAttackDamage += template.meleeDamage;
         }
         if(rangedCount > 0)
         {
@@ -328,13 +336,14 @@ public class Unit : MonoBehaviour
         else
         {
             longAttackRange = template.LongRange;
-            longAttackDamage = template.longDamage;
+            longAttackDamage += template.longDamage;
         }
     }
 
     
-    public void HitAttack(Unit target, int damage)
+    public void HitAttack(Unit target, int damage, string type)
     {
+        print(type);
         foreach(Equip item in GetEquipment())
         {
             if(item.effects.Count != 0)
@@ -344,7 +353,7 @@ public class Unit : MonoBehaviour
                     if(effect != null)
                     {
                         print(effect);
-                        effect.HitAttack(this, target, damage);
+                        effect.HitAttack(this, target, damage, type);
                     }
                 }
             }

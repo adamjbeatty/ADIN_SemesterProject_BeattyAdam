@@ -216,7 +216,7 @@ public class UnitController : MonoBehaviour
                 turnManager.beginPlayerTurn();
             }
 
-            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),turnManager.activeUnit.GetComponent<Unit>().LongAttackRange,turnManager.activeUnit.GetComponent<Unit>().LongAttackDamage))
+            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),turnManager.activeUnit.GetComponent<Unit>().LongAttackRange,turnManager.activeUnit.GetComponent<Unit>().LongAttackDamage, "Ranged"))
             {
                             
             }
@@ -232,7 +232,7 @@ public class UnitController : MonoBehaviour
                 turnManager.beginPlayerTurn();
             }
 
-            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),turnManager.activeUnit.GetComponent<Unit>().ShortAttackRange,turnManager.activeUnit.GetComponent<Unit>().ShortAttackDamage))
+            if(CheckLOS(turnManager.activeUnit.position,enemy.transform.position,enemy) && Attack(enemy.GetComponent<Unit>(),turnManager.activeUnit.GetComponent<Unit>().ShortAttackRange,turnManager.activeUnit.GetComponent<Unit>().ShortAttackDamage, "Melee"))
             {
                             
             }
@@ -249,7 +249,7 @@ public class UnitController : MonoBehaviour
     //    Starts a sequence of code to make a unit walk from its current position 
     //    to an end position.
     //--------------------------------------------------------------------------------------------
-    public void RecalculatePath(bool resetPath, Transform unit)
+    public void RecalculatePath(bool resetPath, Transform unit, int? speed = null)
     {
         moveDone = false;
         Vector2Int pos = new Vector2Int();
@@ -265,12 +265,17 @@ public class UnitController : MonoBehaviour
         StopAllCoroutines();
         path.Clear();
         path = pathfinder.GetNewPath();
-        StartCoroutine(FollowPath(unit));
+        StartCoroutine(FollowPath(unit, speed));
     }
 
-    IEnumerator FollowPath(Transform unit)
+    IEnumerator FollowPath(Transform unit, int? speed)
     {
-        for(int i = 1;i < path.Count; i++)
+        int? movement = path.Count;
+        if(speed != null)
+        {
+            movement = speed;
+        }
+        for(int i = 1;i < movement; i++)
         {
             Vector3 startPos = unit.position;
             Vector3 endPos = mapManager.GetWorldPositionFromPos(path[i].pos);
@@ -356,11 +361,11 @@ public class UnitController : MonoBehaviour
     //    They return true if the attack is succsesful and false if it's not
     //    in such cases as lack of range or lack of LOS.
     //--------------------------------------------------------------------------------------------
-    public bool Attack(Unit target, float range, int damage)
+    public bool Attack(Unit target, float range, int damage, string type)
     {
-        return Attack(turnManager.activeUnit.GetComponent<Unit>(), target, range, damage);
+        return Attack(turnManager.activeUnit.GetComponent<Unit>(), target, range, damage, type);
     }
-    public bool Attack(Unit attacker,Unit target, float range, int damage)
+    public bool Attack(Unit attacker,Unit target, float range, int damage, string type)
     {
         if(Vector2Int.Distance(attacker.pos, target.pos) <= range)
         {
@@ -372,6 +377,8 @@ public class UnitController : MonoBehaviour
                 {
                     enemyUnits.Remove(target);
                     turnManager.RemoveFromOrder(target);
+
+                    print($"Remaining enemies: {enemyUnits.Count}");
 
                     if(enemyUnits.Count <= 0)
                     {
@@ -393,7 +400,7 @@ public class UnitController : MonoBehaviour
                 }
                 
             }
-            attacker.HitAttack(target, attack_data.trueDamage);
+            attacker.HitAttack(target, attack_data.trueDamage, type);
             attacker.actionsRemaining -= 1;
 
             if(attacker.actionsRemaining <= 0 && attacker.transform.CompareTag("Unit"))

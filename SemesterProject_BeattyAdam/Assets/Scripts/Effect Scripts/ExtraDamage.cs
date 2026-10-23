@@ -5,10 +5,14 @@ using UnityEngine.InputSystem.Interactions;
 public class ExtraDamage : Effect
 {
     public int extraDamage;
-    public override void HitAttack(Unit host = null, Unit target = null, int damage = 0)
+    public string requiredType;
+    public override void HitAttack(Unit host = null, Unit target = null, int damage = 0, string type = null)
     {
-        Debug.Log("Dealing extra damage");
-        target.Damage(extraDamage);
+        if(requiredType == "Any" || requiredType == type)
+        {
+            Debug.Log("Dealing extra damage");
+            target.Damage(extraDamage, true);
+        }
     }
 
     #region Empty Ovverides

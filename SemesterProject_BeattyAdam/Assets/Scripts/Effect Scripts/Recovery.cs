@@ -10,6 +10,6 @@ public class Recovery : Effect
     }
 
     #region Empty Ovverides
-    public override void HitAttack(Unit host = null, Unit target = null, int damage = 0) {}
+    public override void HitAttack(Unit host = null, Unit target = null, int damage = 0, string type = null) {}
     #endregion
 }

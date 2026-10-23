@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NUnit.Framework.Internal;
 using UnityEngine;
@@ -200,6 +201,33 @@ public class TileContainerScript : MonoBehaviour
         position.y = 1f;
 
         return position;
+    }
+
+
+    public String whatsOnNode(Vector2Int pos)
+    {
+        if(!allTiles[pos].walkable)
+        {
+            foreach(Unit unit in unitController.friendlyUnits)
+            {
+                if(unit.pos == pos)
+                {
+                    return "Unit";
+                }
+            }
+            foreach(Unit unit in unitController.enemyUnits)
+            {
+                if(unit.pos == pos)
+                {
+                    return "Enemy";
+                }
+            }
+            return "Obstacle";
+        }
+        else
+        {
+            return "Nothing";
+        }
     }
 
 

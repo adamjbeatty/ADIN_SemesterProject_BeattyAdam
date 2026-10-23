@@ -52,10 +52,9 @@ public class Pathfinding : MonoBehaviour
         return path;
     }
 
-    public void BFS(Vector2Int pos, int? speed, bool markTiles)
+    public void BFS(Vector2Int pos, int? speed, bool markTiles, string searchFor = null)
     {
         startTile = allTiles[pos];
-        //startTile.walkable = true;
 
         frontier.Clear();
         reached.Clear();
@@ -72,7 +71,10 @@ public class Pathfinding : MonoBehaviour
                 currentTile = curFrontier.Dequeue();
                 frontier.Dequeue();
                 currentTile.explored = true;
-                ExploreNeighbors();
+                if(ExploreNeighbors(searchFor))
+                {
+                    return;
+                }
             }
         }
         if(markTiles)
@@ -94,7 +96,7 @@ public class Pathfinding : MonoBehaviour
         return null;
     }
 
-    void ExploreNeighbors()
+    bool ExploreNeighbors(string searchFor = null)
     {
         List<TileObj> neighbors = new List<TileObj>();
 
@@ -116,7 +118,18 @@ public class Pathfinding : MonoBehaviour
                 reached.Add(neighbor.pos, neighbor);
                 frontier.Enqueue(neighbor);
             }
+            else if(searchFor != null)
+            {
+                if(mapManager.whatsOnNode(neighbor.pos) == "Unit")
+                {
+                    neighbor.priorTile = currentTile;
+                    reached.Add(neighbor.pos, neighbor);
+                    return true;
+                }
+            }
         }
+
+        return false;
     }
 
     List<TileObj> BuildPath()
