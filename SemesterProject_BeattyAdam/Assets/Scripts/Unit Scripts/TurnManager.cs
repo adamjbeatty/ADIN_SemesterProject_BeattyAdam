@@ -49,6 +49,7 @@ public class TurnManager : MonoBehaviour
 
         foreach(Unit unit in turnOrder)
         {
+            print(unit);
             AddInitiativeBlock(unit.transform);
         }
     }
@@ -224,11 +225,13 @@ public class TurnManager : MonoBehaviour
 
     public void AddInitiativeBlock(Transform unit)
     {
+
         GameObject newBlock = Instantiate(initiativeBlock, Vector3.zero, Quaternion.identity);
         InitiativeBlock blockScript = newBlock.GetComponent<InitiativeBlock>();
 
         blockScript.Init(unit,unit.tag);
         unit.GetComponent<Unit>().initiativeBlock = newBlock.transform;
+
     }
 
     public void RemoveInitiativeBlock(Unit unit)

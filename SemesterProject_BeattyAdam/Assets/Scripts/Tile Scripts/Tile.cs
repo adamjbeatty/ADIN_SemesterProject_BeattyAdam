@@ -10,7 +10,7 @@ public class Tile : MonoBehaviour
 
     TileContainerScript mapManager;
 
-    void Start()
+    void Awake()
     {
         mapManager = FindAnyObjectByType<TileContainerScript>();
         int x = (int)transform.position.x;
@@ -22,5 +22,10 @@ public class Tile : MonoBehaviour
         {
             mapManager.BlockNode(pos);
         }
+    }
+
+    void Start()
+    {
+        
     }
 }

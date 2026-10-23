@@ -34,7 +34,7 @@ public class TileContainerScript : MonoBehaviour
 
     void Awake()
     {
-        createGrid();
+        //createGrid();
         unitController = FindAnyObjectByType<UnitController>();
     }
 
@@ -42,7 +42,7 @@ public class TileContainerScript : MonoBehaviour
     //--------------------------------------------------------------------------------------------
     //    Automatically populates the allTiles list based off the world positions of tile objects.
     //--------------------------------------------------------------------------------------------
-    private void createGrid()
+    public void createGrid()
     {
         foreach(Transform child in TileParent)
         {
@@ -65,6 +65,7 @@ public class TileContainerScript : MonoBehaviour
             }
         }
     }
+
 
 
     //--------------------------------------------------------------------------------------------

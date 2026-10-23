@@ -19720,7 +19720,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1104326354}
+  m_Mesh: {fileID: 1110306446}
 --- !u!33 &643426718
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -35160,7 +35160,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 692216302}
+  m_Mesh: {fileID: 399408077}
 --- !u!33 &1175415089
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -38521,7 +38521,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1478262221}
+  m_Mesh: {fileID: 463644120}
 --- !u!33 &1269749453
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -49745,7 +49745,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1581946343}
+  m_Mesh: {fileID: 95071937}
 --- !u!33 &1676147568
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -56394,6 +56394,9 @@ MonoBehaviour:
   PopupMenu: {fileID: 0}
   ActionPanal: {fileID: 0}
   Initiative: {fileID: 1188436467}
+  DebugPanel: {fileID: 0}
+  DebugTextParent: {fileID: 0}
+  TextBlock: {fileID: 0}
 --- !u!1 &1934336909
 GameObject:
   m_ObjectHideFlags: 0

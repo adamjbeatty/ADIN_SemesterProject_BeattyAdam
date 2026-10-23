@@ -24,6 +24,10 @@ public class CanvasScript : MonoBehaviour
 
     [SerializeField] Transform Initiative;
 
+    [SerializeField] GameObject DebugPanel;
+    [SerializeField] Transform DebugTextParent;
+    [SerializeField] GameObject TextBlock;
+
 
     public static CanvasScript Instance { get; private set;}
 
@@ -42,6 +46,21 @@ public class CanvasScript : MonoBehaviour
     void Start()
     {
         //InventoryDisplay.SetActive(false);
+    }
+
+    void Update()
+    {
+        if(UnityEngine.InputSystem.Keyboard.current.f1Key.wasPressedThisFrame)
+        {
+            if(DebugPanel.activeSelf)
+            {
+                DebugPanel.SetActive(false);
+            }
+            else
+            {
+                DebugPanel.SetActive(true);
+            }
+        }
     }
 
     public void CombatSetup(UnitController controllerScript, TurnManager turnScript)
@@ -166,5 +185,16 @@ public class CanvasScript : MonoBehaviour
         EquipmentDisplay.SetActive(false);
         PopupMenu.SetActive(false);
         EquipmentDisplay.GetComponent<EquipUI>().ClearUnitSlots();
+    }
+
+
+
+    public void Print(string source, string text)
+    {
+        GameObject newText = Instantiate(TextBlock, new Vector3(0,0,0), Quaternion.identity);
+        newText.transform.SetParent(DebugTextParent);
+        newText.GetComponent<Text>().text = $"{source}|| {text}";
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(DebugPanel.GetComponent<RectTransform>());
     }
 }

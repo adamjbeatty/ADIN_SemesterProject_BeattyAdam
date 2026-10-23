@@ -46,6 +46,7 @@ public class UnitController : MonoBehaviour
     void Start()
     {
         canvas.CombatSetup(this,turnManager);
+        mapManager.createGrid();
         int i = 0;
 
         foreach(Unit unit in GlobalData.Instance.playerUnits)
@@ -53,6 +54,7 @@ public class UnitController : MonoBehaviour
             if(unit.CompareTag("Unit"))
             {
                 unit.transform.position = mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos);
+                canvas.Print(name, mapManager.playerSpawns[i].pos.ToString());
                 friendlyUnits.Add(unit);
                 unit.inBattle = true;
                 unit.RollInitiative();

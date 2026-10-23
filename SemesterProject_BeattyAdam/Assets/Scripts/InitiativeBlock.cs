@@ -14,14 +14,21 @@ public class InitiativeBlock : MonoBehaviour
 
     void Awake()
     {
+        
+    }
+
+    void Start()
+    {
         canvas = FindAnyObjectByType<CanvasScript>();
         booth = FindAnyObjectByType<BoothCam>();
     }
 
 
-
     public void Init(Transform unitTransform, string nameText)
     {
+        canvas = FindAnyObjectByType<CanvasScript>();
+        booth = FindAnyObjectByType<BoothCam>();
+
         unit = unitTransform.GetComponent<Unit>();
 
         image = booth.Photograph(unitTransform);

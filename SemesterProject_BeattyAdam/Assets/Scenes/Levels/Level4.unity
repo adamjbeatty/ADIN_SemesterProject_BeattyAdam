@@ -176,7 +176,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 902673276}
+  m_Mesh: {fileID: 828135638}
 --- !u!33 &946851
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -626,7 +626,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1958678432}
+  m_Mesh: {fileID: 1779793569}
 --- !u!33 &8284084
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -2322,7 +2322,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 2130911835}
+  m_Mesh: {fileID: 724811229}
 --- !u!33 &25738142
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -5240,7 +5240,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1796951810}
+  m_Mesh: {fileID: 1064569982}
 --- !u!33 &92525739
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -6384,7 +6384,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 681865034}
+  m_Mesh: {fileID: 1964258810}
 --- !u!33 &111305797
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -9017,7 +9017,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1870580962}
+  m_Mesh: {fileID: 1146472800}
 --- !u!33 &245093874
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -11197,7 +11197,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 24695313}
+  m_Mesh: {fileID: 999174469}
 --- !u!33 &358015108
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -11788,6 +11788,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1285891801}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: playerStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (1, 6)
@@ -11923,7 +11927,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1608120874}
+  m_Mesh: {fileID: 860650839}
 --- !u!33 &382752069
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -12772,7 +12776,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1583124953}
+  m_Mesh: {fileID: 1582236894}
 --- !u!33 &399528397
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -13528,7 +13532,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 838473182}
+  m_Mesh: {fileID: 985651642}
 --- !u!33 &438192178
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -13884,7 +13888,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1757218241}
+  m_Mesh: {fileID: 821508929}
 --- !u!33 &444233713
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -14827,7 +14831,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1141279187}
+  m_Mesh: {fileID: 1918274025}
 --- !u!33 &478912094
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -16179,7 +16183,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 985651642}
+  m_Mesh: {fileID: 1769389267}
 --- !u!33 &528910630
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -18426,7 +18430,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1964258810}
+  m_Mesh: {fileID: 1536498176}
 --- !u!33 &618223098
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -18876,7 +18880,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1146472800}
+  m_Mesh: {fileID: 1141279187}
 --- !u!33 &624487975
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -19280,6 +19284,10 @@ PrefabInstance:
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: blocked
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: playerStart
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
@@ -21388,7 +21396,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1102559267}
+  m_Mesh: {fileID: 537006382}
 --- !u!33 &687919647
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -22456,7 +22464,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 828135638}
+  m_Mesh: {fileID: 1796951810}
 --- !u!33 &711065513
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -24170,7 +24178,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1536498176}
+  m_Mesh: {fileID: 481550908}
 --- !u!33 &769624177
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -25244,7 +25252,7 @@ PrefabInstance:
       objectReference: {fileID: 1261195594}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: playerStart
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
@@ -25559,7 +25567,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 364482796}
+  m_Mesh: {fileID: 659545458}
 --- !u!33 &824955486
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -26248,7 +26256,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 860650839}
+  m_Mesh: {fileID: 364482796}
 --- !u!33 &835569640
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -28903,7 +28911,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 421906297}
+  m_Mesh: {fileID: 1102559267}
 --- !u!33 &916087687
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -29793,7 +29801,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 724811229}
+  m_Mesh: {fileID: 235180706}
 --- !u!33 &942654777
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -32516,7 +32524,7 @@ PrefabInstance:
       objectReference: {fileID: 306079136}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: playerStart
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
@@ -34471,6 +34479,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1616773504}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: playerStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (1, 1)
@@ -36052,7 +36064,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1779793569}
+  m_Mesh: {fileID: 938196311}
 --- !u!33 &1167066365
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -37727,7 +37739,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1197171730}
+  m_Mesh: {fileID: 540518187}
 --- !u!33 &1245936077
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -41773,7 +41785,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 593041936}
+  m_Mesh: {fileID: 745241099}
 --- !u!33 &1423948038
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -42253,7 +42265,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 821508929}
+  m_Mesh: {fileID: 132004905}
 --- !u!33 &1435825207
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -43791,7 +43803,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 24695313}
+  m_Mesh: {fileID: 1644254391}
 --- !u!33 &1483326330
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -45397,7 +45409,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1557068511}
+  m_Mesh: {fileID: 1508128022}
 --- !u!33 &1530302745
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -47951,7 +47963,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 999174469}
+  m_Mesh: {fileID: 1757218241}
 --- !u!33 &1637422759
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -49019,7 +49031,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1958678432}
+  m_Mesh: {fileID: 2130911835}
 --- !u!33 &1653657568
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -49465,7 +49477,7 @@ PrefabInstance:
       objectReference: {fileID: 12695372}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: playerStart
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
@@ -49970,7 +49982,7 @@ PrefabInstance:
       objectReference: {fileID: 1474636394}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: playerStart
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
@@ -50379,7 +50391,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1220926878}
+  m_Mesh: {fileID: 421906297}
 --- !u!33 &1697583841
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -50735,7 +50747,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 364482796}
+  m_Mesh: {fileID: 1407601267}
 --- !u!33 &1703003553
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -53877,7 +53889,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 235180706}
+  m_Mesh: {fileID: 1641160755}
 --- !u!33 &1804533793
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -54192,6 +54204,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 794262420}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: playerStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (1, 7)
@@ -55227,7 +55243,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1733001389}
+  m_Mesh: {fileID: 447214556}
 --- !u!33 &1844143947
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -56313,7 +56329,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 938196311}
+  m_Mesh: {fileID: 16790306}
 --- !u!33 &1907081252
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -58441,7 +58457,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1229487769}
+  m_Mesh: {fileID: 838473182}
 --- !u!33 &1976330325
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -60133,7 +60149,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1644254391}
+  m_Mesh: {fileID: 1583124953}
 --- !u!33 &2009728392
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -63954,7 +63970,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1918274025}
+  m_Mesh: {fileID: 1499955500}
 --- !u!33 &2124830035
 MeshFilter:
   m_ObjectHideFlags: 10
