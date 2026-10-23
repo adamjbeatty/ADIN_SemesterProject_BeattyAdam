@@ -152,7 +152,8 @@ public class TurnManager : MonoBehaviour
 
         mapManager.ResetNodes();
         CheckEndOfRound();
-    
+
+        print(turnIncrement);
         if(turnOrder[turnIncrement].transform.CompareTag("Unit"))
         {
             bool turnRemaining = false;
@@ -215,12 +216,16 @@ public class TurnManager : MonoBehaviour
 
     public void RemoveFromOrder(Unit deletedUnit)
     {
-        if(turnIncrement >= turnOrder.IndexOf(deletedUnit))
+        print(deletedUnit);
+        if(turnOrder.IndexOf(deletedUnit) >= 0)
         {
-            turnIncrement -= 1;
+            if(turnIncrement >= turnOrder.IndexOf(deletedUnit))
+            {
+                turnIncrement -= 1;
+            }
+            turnOrder.Remove(deletedUnit);
+            RemoveInitiativeBlock(deletedUnit);
         }
-        turnOrder.Remove(deletedUnit);
-        RemoveInitiativeBlock(deletedUnit);
     }
 
     public void AddInitiativeBlock(Transform unit)

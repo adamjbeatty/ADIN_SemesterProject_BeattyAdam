@@ -5772,7 +5772,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 200430777}
+  m_Mesh: {fileID: 372175107}
 --- !u!33 &146212160
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -9772,10 +9772,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1760449100636494064, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
 --- !u!4 &305968870 stripped
 Transform:
@@ -10375,7 +10372,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 1
+  near clip plane: -5
   far clip plane: 1000
   field of view: 60
   orthographic: 1
@@ -18737,7 +18734,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 692216302}
+  m_Mesh: {fileID: 1976436391}
 --- !u!33 &581376229
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -25326,7 +25323,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1104326354}
+  m_Mesh: {fileID: 72998297}
 --- !u!33 &798215692
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -27576,7 +27573,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1282234048}
+  m_Mesh: {fileID: 1429268406}
 --- !u!33 &888651461
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -33549,7 +33546,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 399408077}
+  m_Mesh: {fileID: 751385546}
 --- !u!33 &1064593448
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -34323,10 +34320,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1760449100636494064, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
 --- !u!4 &1096441389 stripped
 Transform:
@@ -35102,7 +35096,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 168825314}
+  m_Mesh: {fileID: 1704582933}
 --- !u!33 &1104087417
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -44200,10 +44194,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1760449100636494064, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
 --- !u!43 &1431100001
 Mesh:
@@ -44808,7 +44799,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 565462619}
+  m_Mesh: {fileID: 387072275}
 --- !u!33 &1456974152
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -53298,7 +53289,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 211098870}
 --- !u!33 &1768385918
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -54544,7 +54535,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2117968507}
 --- !u!33 &1795912340
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -57795,6 +57786,9 @@ MonoBehaviour:
   PopupMenu: {fileID: 0}
   ActionPanal: {fileID: 0}
   Initiative: {fileID: 1188436467}
+  DebugPanel: {fileID: 0}
+  DebugTextParent: {fileID: 0}
+  TextBlock: {fileID: 0}
 --- !u!1001 &1934744907
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -10249,10 +10249,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1760449100636494064, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
 --- !u!4 &305968870 stripped
 Transform:
@@ -10500,7 +10497,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 4
+  orthographic size: -5
   m_Depth: 10
   m_CullingMask:
     serializedVersion: 2
@@ -42203,10 +42200,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1760449100636494064, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
 --- !u!1 &1435825204
 GameObject:
@@ -57954,6 +57948,9 @@ MonoBehaviour:
   PopupMenu: {fileID: 0}
   ActionPanal: {fileID: 0}
   Initiative: {fileID: 1188436467}
+  DebugPanel: {fileID: 0}
+  DebugTextParent: {fileID: 0}
+  TextBlock: {fileID: 0}
 --- !u!1001 &1943141644
 PrefabInstance:
   m_ObjectHideFlags: 0

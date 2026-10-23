@@ -63,7 +63,7 @@ public class CanvasScript : MonoBehaviour
         }
     }
 
-    public void CombatSetup(UnitController controllerScript, TurnManager turnScript)
+    public void CombatSetup()
     {
         Initiative.gameObject.SetActive(true);
         ActionPanal.SetActive(true);
@@ -71,7 +71,10 @@ public class CanvasScript : MonoBehaviour
         BlockAllButtons();
         CloseEquipDisplay();
         CloseInventoryDisplay();
+    }
 
+    public void ConnectButtons(UnitController controllerScript, TurnManager turnScript)
+    {
         moveButton.GetComponent<Button>().onClick.AddListener(controllerScript.Move_Pressed);
         meleeButton.GetComponent<Button>().onClick.AddListener(controllerScript.melee_Pressed);
         shootButton.GetComponent<Button>().onClick.AddListener(controllerScript.Shoot_Pressed);

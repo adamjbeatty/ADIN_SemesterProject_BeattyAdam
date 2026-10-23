@@ -9415,10 +9415,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1760449100636494064, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
 --- !u!4 &305968870 stripped
 Transform:
@@ -9930,7 +9927,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 1
+  near clip plane: -5
   far clip plane: 1000
   field of view: 60
   orthographic: 1
@@ -43253,10 +43250,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1760449100636494064, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
 --- !u!43 &1431100001
 Mesh:

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8676342739103108656}
-  m_Layer: 6
+  m_Layer: 2
   m_Name: PerspInspectPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154,7 +154,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5508342073203211305}
-  m_Layer: 6
+  m_Layer: 2
   m_Name: OrthoInspectPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -241,6 +241,8 @@ MonoBehaviour:
   movementRemaining: 0
   actionsRemaining: 2
   takenTurn: 0
+  canEdit: 0
+  alive: 1
   initiative: 0
   initiativeBlock: {fileID: 0}
   Armor: {fileID: 0}
@@ -249,6 +251,7 @@ MonoBehaviour:
   Accessory1: {fileID: 0}
   Accessory2: {fileID: 0}
   Accessory3: {fileID: 0}
+  twoHanding: 0
   longAttackRange: 0
   shortAttackRange: 0
   longAttackDamage: 0
@@ -301,13 +304,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5961856789233932043, guid: dc00e3d2aa4f01849a61ab705286d6c0, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6154359881715163449, guid: dc00e3d2aa4f01849a61ab705286d6c0, type: 3}
       propertyPath: m_Name
       value: UnitInfo
       objectReference: {fileID: 0}
     - target: {fileID: 6154359881715163449, guid: dc00e3d2aa4f01849a61ab705286d6c0, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154359881715163449, guid: dc00e3d2aa4f01849a61ab705286d6c0, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -373,7 +384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4233158003324489601, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5880659280669143670, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Name
@@ -381,11 +392,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5880659280669143670, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5880659280669143670, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8007488166419804713, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -451,7 +466,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2374616185177125907, guid: d7ff13ddb7ee4456384d2555abdb31f4, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2374616185177125907, guid: d7ff13ddb7ee4456384d2555abdb31f4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

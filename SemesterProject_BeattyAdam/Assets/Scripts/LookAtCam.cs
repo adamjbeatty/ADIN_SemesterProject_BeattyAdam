@@ -11,6 +11,10 @@ public class LookAtCam : MonoBehaviour
     }
     void Update()
     {
+        if(cam == null)
+        {
+            cam = Camera.main.transform;
+        }
         transform.rotation = cam.rotation;
     }
 }

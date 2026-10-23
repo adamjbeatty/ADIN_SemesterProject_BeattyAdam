@@ -29,6 +29,7 @@ public class Unit : MonoBehaviour
     public int actionsRemaining = 2;
     public bool takenTurn;
     public bool canEdit;
+    public bool alive = true;
     public int initiative;
     public Transform initiativeBlock;
     TileContainerScript mapManager;
@@ -52,6 +53,8 @@ public class Unit : MonoBehaviour
     public int LongAttackDamage { get { return longAttackDamage;}}
     [SerializeField] int shortAttackDamage;
     public int ShortAttackDamage { get { return shortAttackDamage;}}
+
+    public static Action<Unit> OnDeath;
 
     public void Restart()
     {
@@ -120,20 +123,33 @@ public class Unit : MonoBehaviour
     //--------------------------------------------------------------------------------------------
     public void ActivateArrow()
     {
-        arrow.GetComponent<MeshRenderer>().enabled = true;
+        //arrow.GetComponent<MeshRenderer>().enabled = true;
+        arrow.gameObject.SetActive(true);
     }
     public void DeactivateArrow()
     {
-        arrow.GetComponent<MeshRenderer>().enabled = false;
+        //arrow.GetComponent<MeshRenderer>().enabled = false;
+        arrow.gameObject.SetActive(false);
     }
 
     public void ShowText()
     {
-        infoText.GetComponentInChildren<TextMeshPro>().enabled = true;
+        //infoText.GetComponentInChildren<TextMeshPro>().enabled = true;
+        infoText.gameObject.SetActive(true);
     }
     public void HideText()
     {
-        infoText.GetComponentInChildren<TextMeshPro>().enabled = false;
+        //infoText.GetComponentInChildren<TextMeshPro>().enabled = false;
+        infoText.gameObject.SetActive(false);
+    }
+
+    public void ShowHealth()
+    {
+        healthBar.gameObject.SetActive(true);
+    }
+    public void HideHealth()
+    {
+        healthBar.gameObject.SetActive(false);
     }
 
 
@@ -159,9 +175,23 @@ public class Unit : MonoBehaviour
         }
         else
         {
-            Destroy(gameObject);
-            return (true, endDamage);
+            if(alive)
+            {
+                alive = false;
+                UnitDeath(this);
+                Destroy(gameObject);
+                return (true, endDamage);
+            }
+            else
+            {
+                return (false, 0);
+            }
         }
+    }
+
+    public static void UnitDeath(Unit unit)
+    {
+        OnDeath?.Invoke(unit); 
     }
 
     public void Heal(int value)
@@ -343,7 +373,6 @@ public class Unit : MonoBehaviour
     
     public void HitAttack(Unit target, int damage, string type)
     {
-        print(type);
         foreach(Equip item in GetEquipment())
         {
             if(item.effects.Count != 0)
@@ -352,7 +381,6 @@ public class Unit : MonoBehaviour
                 {
                     if(effect != null)
                     {
-                        print(effect);
                         effect.HitAttack(this, target, damage, type);
                     }
                 }

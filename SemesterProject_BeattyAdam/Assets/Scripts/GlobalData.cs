@@ -44,4 +44,27 @@ public class GlobalData : MonoBehaviour
         updateInv?.Invoke();
         return replacement;
     }
+
+
+    public void HubSetup()
+    {
+        foreach(Unit unit in GetComponentsInChildren<Unit>())
+        {
+            unit.Restart();
+            unit.inBattle = false;
+            unit.HideText();
+            unit.DeactivateArrow();
+            
+
+        }
+    }
+
+    public void CombatSetup()
+    {
+        CanvasScript.Instance.CombatSetup();
+        foreach(Unit unit in GetComponentsInChildren<Unit>())
+        {
+            unit.inBattle = true;
+        }
+    }
 }

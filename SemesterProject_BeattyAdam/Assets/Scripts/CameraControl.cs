@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using NUnit.Framework.Internal;
 using UnityEngine.Rendering.Universal;
 using Unity.VisualScripting;
+using System.Linq;
 
 public class CameraControl : MonoBehaviour
 {
@@ -25,6 +26,11 @@ public class CameraControl : MonoBehaviour
     Vector3 forward;
     Vector3 right;
     private UnityEngine.Vector3 mousePosition;
+    private Unit inspectedUnit = null;
+
+
+    private List<MeshRenderer> currentlyHidden = new List<MeshRenderer>();
+    private List<MeshRenderer> newHidden = new List<MeshRenderer>();
     
 
 
@@ -132,6 +138,11 @@ public class CameraControl : MonoBehaviour
             }
         }
 
+        if(inspectedUnit != null)
+        {
+            ClearView(inspectedUnit.transform);
+        }
+
 
 
 
@@ -165,7 +176,18 @@ public class CameraControl : MonoBehaviour
                 }
                 else if(target.transform.CompareTag("Unit"))
                 {
-                    target.GetComponentInParent<Unit>().ShowText();
+                    if(target.GetComponentInParent<Unit>().inBattle)
+                    {
+                        target.GetComponentInParent<Unit>().ShowText();
+                        target.GetComponentInParent<Unit>().ShowHealth();
+                    }
+                }
+                else if(target.transform.CompareTag("Enemy"))
+                {
+                    if(target.GetComponentInParent<Unit>().inBattle)
+                    {
+                        target.GetComponentInParent<Unit>().ShowHealth();
+                    }
                 }
             }
             else if(target != null)
@@ -201,6 +223,11 @@ public class CameraControl : MonoBehaviour
         else if(target.CompareTag("Unit"))
         {
             target.GetComponentInParent<Unit>().HideText();
+            target.GetComponentInParent<Unit>().HideHealth();
+        }
+        else if(target.CompareTag("Enemy"))
+        {
+            target.GetComponentInParent<Unit>().HideHealth();
         }
         target = null;
     }
@@ -251,6 +278,7 @@ public class CameraControl : MonoBehaviour
     {
         if(!controlLock)
         {
+            inspectedUnit = null;
             StartCoroutine(CoReset());
         }
     }
@@ -296,6 +324,7 @@ public class CameraControl : MonoBehaviour
             InventoryUI.Instance.PopulateInventory();
         }
         controlLock = false;
+        inspectedUnit = unit;
     }
 
     public void DisplayUnit(Unit unit,bool bypass=false)
@@ -308,5 +337,45 @@ public class CameraControl : MonoBehaviour
 
             StartCoroutine(CoDisplayUnit(unit));
         }
+    }
+
+
+
+    public void ClearView(Transform target)
+    {
+        print("Clearing View");
+        Vector3 direction = target.position - transform.position;
+        float distance = direction.magnitude;
+
+        newHidden.Clear();
+
+        RaycastHit[] hits = Physics.RaycastAll(transform.position, direction.normalized, distance);
+        print("Raycasting");
+
+         foreach (RaycastHit hit in hits)
+        {
+            print(hit);
+            //if (hit.transform == target) {}
+            if (hit.collider.TryGetComponent<MeshRenderer>(out MeshRenderer renderer) && !hit.transform == target)
+            {
+                newHidden.Add(renderer);
+
+                if (renderer.enabled)
+                {
+                    renderer.enabled = false;
+                }
+            }
+        }
+
+        foreach (MeshRenderer oldRenderer in currentlyHidden)
+        {
+            if (!newHidden.Contains(oldRenderer) && oldRenderer != null)
+            {
+                oldRenderer.enabled = true;
+            }
+        }
+
+        currentlyHidden.Clear();
+        currentlyHidden.AddRange(newHidden);
     }
 }

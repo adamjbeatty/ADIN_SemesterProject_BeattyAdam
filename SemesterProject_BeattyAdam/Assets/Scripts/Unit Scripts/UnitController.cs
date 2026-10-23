@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using System;
 using TMPro;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 public class UnitController : MonoBehaviour
 {
@@ -45,7 +46,7 @@ public class UnitController : MonoBehaviour
     }
     void Start()
     {
-        canvas.CombatSetup(this,turnManager);
+        canvas.ConnectButtons(this,turnManager);
         mapManager.createGrid();
         int i = 0;
 
@@ -54,14 +55,13 @@ public class UnitController : MonoBehaviour
             if(unit.CompareTag("Unit"))
             {
                 unit.transform.position = mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos);
-                canvas.Print(name, mapManager.playerSpawns[i].pos.ToString());
                 friendlyUnits.Add(unit);
-                unit.inBattle = true;
                 unit.RollInitiative();
                 unit.Restart();
                 i += 1;
             }
         }
+        
         
 
         foreach(Transform child in transform)
@@ -87,11 +87,15 @@ public class UnitController : MonoBehaviour
     {
         CameraControl.OnClick += Click;
         CameraControl.OnRClick += RClick;
+
+        Unit.OnDeath += UnitKilled;
     }
     private void OnDisable()
     {
         CameraControl.OnClick -= Click;
         CameraControl.OnRClick -= RClick;
+
+        Unit.OnDeath -= UnitKilled;
     }
 
     
@@ -374,33 +378,7 @@ public class UnitController : MonoBehaviour
             var attack_data = target.Damage(damage);
             if(attack_data.killed)
             {
-                mapManager.AllTiles[target.pos].walkable = true;
-                if(target.transform.CompareTag("Enemy"))
-                {
-                    enemyUnits.Remove(target);
-                    turnManager.RemoveFromOrder(target);
-
-                    print($"Remaining enemies: {enemyUnits.Count}");
-
-                    if(enemyUnits.Count <= 0)
-                    {
-                        endText.GetComponent<TextMeshProUGUI>().enabled = true;
-                    } 
-                }
-                else if(target.transform.CompareTag("Unit"))
-                {
-                    UnitSelected = false;
-                    selectedUnit = null;
-
-                    friendlyUnits.Remove(target);
-                    turnManager.RemoveFromOrder(target);
-
-                    if(friendlyUnits.Count <= 0)
-                    {
-                        endText.GetComponent<TextMeshProUGUI>().enabled = true;
-                    } 
-                }
-                
+                //UnitKilled(target);
             }
             attacker.HitAttack(target, attack_data.trueDamage, type);
             attacker.actionsRemaining -= 1;
@@ -417,6 +395,37 @@ public class UnitController : MonoBehaviour
         else
         {
             return false;
+        }
+    }
+
+    public void UnitKilled(Unit unit)
+    {
+        mapManager.AllTiles[unit.pos].walkable = true;
+        if(unit.transform.CompareTag("Enemy"))
+        {
+            enemyUnits.Remove(unit);
+            turnManager.RemoveFromOrder(unit);
+
+            print($"Remaining enemies: {enemyUnits.Count}");
+
+            if(enemyUnits.Count <= 0)
+            {
+                //endText.GetComponent<TextMeshProUGUI>().enabled = true;
+                SceneManager.LoadScene($"Hub");
+            } 
+        }
+        else if(unit.transform.CompareTag("Unit"))
+        {
+            UnitSelected = false;
+            selectedUnit = null;
+
+            friendlyUnits.Remove(unit);
+            turnManager.RemoveFromOrder(unit);
+
+            if(friendlyUnits.Count <= 0)
+            {
+                endText.GetComponent<TextMeshProUGUI>().enabled = true;
+            } 
         }
     }
 

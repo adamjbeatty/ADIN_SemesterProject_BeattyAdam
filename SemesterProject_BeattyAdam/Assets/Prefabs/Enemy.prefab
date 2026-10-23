@@ -123,7 +123,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5613370592431913892}
-  m_Layer: 6
+  m_Layer: 2
   m_Name: PerspInspectPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154,7 +154,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1034119742355213882}
-  m_Layer: 6
+  m_Layer: 2
   m_Name: InspectPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -241,6 +241,7 @@ MonoBehaviour:
   actionsRemaining: 2
   takenTurn: 0
   canEdit: 0
+  alive: 1
   initiative: 0
   initiativeBlock: {fileID: 0}
   Armor: {fileID: 0}
@@ -263,7 +264,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 881776288728176366}
-  m_Layer: 6
+  m_Layer: 2
   m_Name: OrthoInspectPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -339,7 +340,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4233158003324489601, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5880659280669143670, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Name
@@ -347,11 +348,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5880659280669143670, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5880659280669143670, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8007488166419804713, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8007488166419804713, guid: 98cceee540b5380488d7d690edaacadf, type: 3}
       propertyPath: m_TagString
