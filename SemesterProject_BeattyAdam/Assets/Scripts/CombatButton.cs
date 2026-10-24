@@ -11,6 +11,7 @@ public class CombatButton : MonoBehaviour
             unit.inBattle = true;
         }
         int random = Random.Range(1, 5); 
-        SceneManager.LoadScene($"Level{1}");
+        SceneManager.LoadScene($"Level{random}");
+        GlobalData.Instance.CombatSetup();
     }
 }

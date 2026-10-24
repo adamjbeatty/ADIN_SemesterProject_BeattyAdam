@@ -13,6 +13,8 @@ public class GlobalData : MonoBehaviour
     public InventoryUI invUI;
     public EquipUI equipUI;
 
+    [SerializeField] Material allyMat;
+
     public static event Action updateInv;
 
     private void Awake()
@@ -48,14 +50,21 @@ public class GlobalData : MonoBehaviour
 
     public void HubSetup()
     {
+        int i = 0;
         foreach(Unit unit in GetComponentsInChildren<Unit>())
         {
-            unit.Restart();
+            CanvasScript.Instance.HubSetup();
             unit.inBattle = false;
+            unit.canEdit = true;
+            unit.Restart();
             unit.HideText();
             unit.DeactivateArrow();
             
+            unit.transform.GetComponentInChildren<MeshRenderer>().material = allyMat;
+            unit.transform.position = UnitAnchorInstance.Instance.transform.GetChild(i).position;
+            unit.transform.eulerAngles = new Vector3(0, 180, 0);
 
+            i += 1;
         }
     }
 
@@ -65,6 +74,7 @@ public class GlobalData : MonoBehaviour
         foreach(Unit unit in GetComponentsInChildren<Unit>())
         {
             unit.inBattle = true;
+            unit.HideHealth();
         }
     }
 }

@@ -14,7 +14,7 @@ public class Hub : MonoBehaviour
     }
     void Start()
     {
-        
+        GlobalData.Instance.HubSetup();
     }
 
     private void OnEnable()

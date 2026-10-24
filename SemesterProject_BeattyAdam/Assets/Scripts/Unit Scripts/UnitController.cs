@@ -412,6 +412,7 @@ public class UnitController : MonoBehaviour
             {
                 //endText.GetComponent<TextMeshProUGUI>().enabled = true;
                 SceneManager.LoadScene($"Hub");
+                //GlobalData.Instance.HubSetup();
             } 
         }
         else if(unit.transform.CompareTag("Unit"))

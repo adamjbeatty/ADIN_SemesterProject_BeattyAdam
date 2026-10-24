@@ -13248,7 +13248,7 @@ MonoBehaviour:
   moveSpeed: 0
   freeCam: 1
   controlLock: 0
-  mapEdges: {x: 12, y: 7}
+  mapEdges: {x: 12, y: 15}
   target: {fileID: 0}
   mainCamera: {fileID: 330585545}
 --- !u!1001 &331953234
@@ -61177,6 +61177,7 @@ MonoBehaviour:
   currency: 0
   invUI: {fileID: 0}
   equipUI: {fileID: 0}
+  allyMat: {fileID: 0}
 --- !u!4 &1536411617
 Transform:
   m_ObjectHideFlags: 0
@@ -64745,7 +64746,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89bdb8d5a9151154ca765cbfdd46f751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileScript
-  gridSize: {x: 8, y: 8}
+  gridSize: {x: 12, y: 16}
   unityGridSize: 1
   playerSpawns: []
   enemySpawns: []

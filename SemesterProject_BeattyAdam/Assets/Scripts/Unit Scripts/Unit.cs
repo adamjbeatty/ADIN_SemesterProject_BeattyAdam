@@ -73,10 +73,11 @@ public class Unit : MonoBehaviour
             ResetTurn();
         }
 
-        health = startingHealth;
+        SetHealth(startingHealth);
 
         if(inBattle)
         {
+            /*
             if(transform.CompareTag("Unit"))
             {
                 healthBar.gameObject.SetActive(true);
@@ -85,6 +86,7 @@ public class Unit : MonoBehaviour
                 DeactivateArrow();
                 HideText();
             }
+            */
 
             yield return new WaitForEndOfFrame();
 

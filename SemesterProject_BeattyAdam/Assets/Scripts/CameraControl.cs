@@ -36,11 +36,18 @@ public class CameraControl : MonoBehaviour
 
     void Awake()
     {
-        canvas = FindAnyObjectByType<CanvasScript>();
+        
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        canvas = FindAnyObjectByType<CanvasScript>();
+
+        if(transform.GetComponent<Camera>().orthographic)
+        {
+            transform.GetComponent<Camera>().orthographicSize = 4;
+        }
+        
         rotationSpeed = 50.0f;
         scrollSpeed = .2f;
         moveSpeed = 5f;
@@ -66,6 +73,8 @@ public class CameraControl : MonoBehaviour
 
     public static event Action OnClick;
     public static event Action OnRClick;
+    
+    
 
     void Update()
     {

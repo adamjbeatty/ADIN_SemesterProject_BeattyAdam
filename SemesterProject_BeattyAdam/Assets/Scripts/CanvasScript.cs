@@ -66,11 +66,24 @@ public class CanvasScript : MonoBehaviour
     public void CombatSetup()
     {
         Initiative.gameObject.SetActive(true);
+        foreach(Transform child in Initiative.transform)
+        {
+            Destroy(child.gameObject);
+        }
         ActionPanal.SetActive(true);
         combatButton.SetActive(false);
         BlockAllButtons();
         CloseEquipDisplay();
         CloseInventoryDisplay();
+    }
+    public void HubSetup()
+    {
+        BlockAllButtons();
+        CloseEquipDisplay();
+        CloseInventoryDisplay();
+        Initiative.gameObject.SetActive(false);
+        ActionPanal.SetActive(false);
+        combatButton.SetActive(true);
     }
 
     public void ConnectButtons(UnitController controllerScript, TurnManager turnScript)
