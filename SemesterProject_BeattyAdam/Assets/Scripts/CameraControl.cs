@@ -328,6 +328,7 @@ public class CameraControl : MonoBehaviour
 
         canvas.OpenEquipDisplay(unit);
         canvas.OpenInventoryDisplay();
+        canvas.OpenCurrencyDisplay();
         if(InventoryUI.Instance != null)
         {
             InventoryUI.Instance.PopulateInventory();

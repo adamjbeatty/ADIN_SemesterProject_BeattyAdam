@@ -42,7 +42,7 @@ public class GlobalData : MonoBehaviour
 
     public Equip EquipToUnit(Equip item, String slot, Unit unit)
     {
-        Equip replacement = unit.EquipItem(item, slot);
+        Equip replacement = unit.EquipItem(item, slot, true);
         if(replacement != null)
         {
             Inventory.Add(replacement);

@@ -9,7 +9,7 @@ using UnityEngine;
 
 public class Unit : MonoBehaviour
 {
-    [SerializeField] UnitTemplate template;
+    public UnitTemplate template;
     public Vector2Int pos;
     public int health;
     public int startingHealth;
@@ -125,11 +125,13 @@ public class Unit : MonoBehaviour
     //--------------------------------------------------------------------------------------------
     public void ActivateArrow()
     {
+        print("Activating arrow");
         //arrow.GetComponent<MeshRenderer>().enabled = true;
         arrow.gameObject.SetActive(true);
     }
     public void DeactivateArrow()
     {
+        print("Deactivating aroow");
         //arrow.GetComponent<MeshRenderer>().enabled = false;
         arrow.gameObject.SetActive(false);
     }
@@ -230,7 +232,7 @@ public class Unit : MonoBehaviour
     }
 
     //Calling EquipItem(null,"Slot name") functions as removing an item and returning what was removed.
-    public Equip EquipItem(Equip item, String slot)
+    public Equip EquipItem(Equip item, String slot, bool updateDisplay)
     {   
         Equip returnVal = null;
         switch(slot)
@@ -307,7 +309,11 @@ public class Unit : MonoBehaviour
                 break;
         }
 
-        EquipUI.Instance.ShowUnitGear(this);
+        if(updateDisplay)
+        {
+            EquipUI.Instance.ShowUnitGear(this);
+        }
+        
         return returnVal;
         
     }

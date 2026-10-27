@@ -8,7 +8,6 @@ public class ArrowAnimation : MonoBehaviour
     void Start()
     {
         renderer = transform.GetComponent<MeshRenderer>();
-        renderer.enabled = false;
     }
 
     // Update is called once per frame

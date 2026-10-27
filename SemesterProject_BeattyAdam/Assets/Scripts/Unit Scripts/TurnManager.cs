@@ -226,6 +226,11 @@ public class TurnManager : MonoBehaviour
         }
     }
 
+    public void AddToOrder(Unit newUnit)
+    {
+
+    }
+
     public void AddInitiativeBlock(Transform unit)
     {
 

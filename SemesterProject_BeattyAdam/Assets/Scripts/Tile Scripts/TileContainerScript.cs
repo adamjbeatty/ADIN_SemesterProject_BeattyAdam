@@ -57,7 +57,7 @@ public class TileContainerScript : MonoBehaviour
                     {
                         playerSpawns.Add(child.GetComponent<Tile>());
                     }
-                    else if(child.GetComponent<Tile>().playerStart)
+                    else if(child.GetComponent<Tile>().enemyStart)
                     {
                         enemySpawns.Add(child.GetComponent<Tile>());
                     }

@@ -2325,6 +2325,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 473889378}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (11, 6)
@@ -2771,6 +2775,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 506849071}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (0, 5)
@@ -2861,6 +2869,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1289274050}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (3, 7)
@@ -5087,6 +5099,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 939231935}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (6, 2)
@@ -5787,6 +5803,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 675907849}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (11, 3)
@@ -5980,6 +6000,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 981567927}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (11, 1)
@@ -7066,6 +7090,10 @@ PrefabInstance:
       propertyPath: blocked
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (9, 3)
@@ -7156,6 +7184,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1414768000}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (11, 7)
@@ -7602,6 +7634,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 590594193}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (6, 1)
@@ -7870,6 +7906,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1730604084}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (2, 3)
@@ -8140,6 +8180,10 @@ PrefabInstance:
       objectReference: {fileID: 1140096317}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: blocked
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
@@ -9396,6 +9440,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6578281199428189692, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
       propertyPath: speed
       value: 3
@@ -9790,6 +9838,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1964472252}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (7, 2)
@@ -10025,6 +10077,7 @@ MonoBehaviour:
   freeCam: 1
   controlLock: 0
   mapEdges: {x: 12, y: 7}
+  inspectedUnit: {fileID: 0}
   target: {fileID: 0}
   mainCamera: {fileID: 330585545}
 --- !u!1001 &331953234
@@ -10039,6 +10092,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2139792379}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (4, 0)
@@ -10129,6 +10186,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 83100537}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (5, 2)
@@ -11287,6 +11348,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2106938426}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (2, 2)
@@ -11479,6 +11544,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1285891801}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (1, 6)
@@ -12245,6 +12314,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1782892939}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (11, 5)
@@ -16265,6 +16338,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1962799162}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (2, 6)
@@ -16672,6 +16749,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 233113045}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (5, 1)
@@ -19488,6 +19569,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1184375658}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (12, 1)
@@ -19580,6 +19665,10 @@ PrefabInstance:
       objectReference: {fileID: 1977388631}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: blocked
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
@@ -20664,6 +20753,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 355595998}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (12, 5)
@@ -21288,6 +21381,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 36565940}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (4, 7)
@@ -21912,6 +22009,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 599755905}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (4, 1)
@@ -23839,6 +23940,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 853158270}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (5, 6)
@@ -24285,6 +24390,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1238478833}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (3, 1)
@@ -24554,6 +24663,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1261195594}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: playerStart
       value: 1
       objectReference: {fileID: 0}
@@ -24802,6 +24915,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 810092275}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (2, 1)
@@ -26081,6 +26198,10 @@ PrefabInstance:
       propertyPath: blocked
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (8, 4)
@@ -26451,6 +26572,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 579315802}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (2, 5)
@@ -27179,6 +27304,10 @@ PrefabInstance:
       objectReference: {fileID: 1670245104}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: blocked
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
@@ -28873,6 +29002,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 93566181}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (1, 2)
@@ -29141,6 +29274,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 73957515}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (7, 1)
@@ -29587,6 +29724,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2125564642}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (12, 0)
@@ -30571,6 +30712,10 @@ PrefabInstance:
       propertyPath: blocked
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (8, 3)
@@ -30661,6 +30806,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 106799759}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (6, 5)
@@ -30751,6 +30900,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1836071808}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (3, 0)
@@ -30841,6 +30994,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 306079136}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: playerStart
       value: 1
@@ -31530,6 +31687,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 538713919}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (7, 6)
@@ -33044,6 +33205,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1486039385}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (12, 4)
@@ -33312,6 +33477,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 580247097}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (11, 4)
@@ -33580,6 +33749,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1616773504}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (1, 1)
@@ -34026,6 +34199,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2041225130}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (2, 7)
@@ -34691,6 +34868,8 @@ MonoBehaviour:
   allyMat: {fileID: 2100000, guid: 91fd158e2aad95a49a76fc8168e88a9b, type: 2}
   selectedAllyMat: {fileID: 2100000, guid: f54057392d81a09449475ff7289c81d4, type: 2}
   endText: {fileID: 1443566620}
+  enemyTemplate: {fileID: 6578281199428189692, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
+  basicEnemy: {fileID: 11400000, guid: 770d594cc61661b498b7f7c5534bfdb5, type: 2}
   selectedUnit: {fileID: 0}
   UnitSelected: 0
   CanMove: 1
@@ -36067,6 +36246,10 @@ PrefabInstance:
       objectReference: {fileID: 574566482}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: blocked
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
@@ -38829,6 +39012,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1801217756}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (12, 2)
@@ -39635,6 +39822,10 @@ PrefabInstance:
       propertyPath: blocked
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (10, 3)
@@ -39903,6 +40094,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1396830008}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (12, 3)
@@ -42470,6 +42665,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1562809905}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (3, 6)
@@ -42916,6 +43115,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 166791442}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (1, 5)
@@ -43230,6 +43433,10 @@ PrefabInstance:
     - target: {fileID: 6578281199428189692, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6578281199428189692, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7297800008702123256, guid: 4c39adff40a237c4a8a22cbf0b70ca19, type: 3}
       propertyPath: speed
@@ -45518,6 +45725,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 898960381}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (7, 3)
@@ -46548,6 +46759,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 21131203}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (2, 4)
@@ -46638,6 +46853,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1497247802}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (5, 4)
@@ -46728,6 +46947,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 350940393}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (12, 7)
@@ -46818,6 +47041,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 655948581}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (12, 6)
@@ -47086,6 +47313,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2006277945}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (0, 2)
@@ -47888,6 +48119,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1239266426}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (5, 5)
@@ -48650,6 +48885,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1967156709}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (6, 6)
@@ -48740,6 +48979,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 12695372}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: playerStart
       value: 1
@@ -49245,6 +49488,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1474636394}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: playerStart
       value: 1
@@ -50585,6 +50832,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 701838627}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (6, 4)
@@ -50675,6 +50926,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 68118377}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (6, 0)
@@ -51939,6 +52194,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 470414849}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (7, 4)
@@ -52207,6 +52466,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 728505059}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (7, 7)
@@ -53191,6 +53454,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 794262420}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (1, 7)
@@ -53993,6 +54260,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 35947525}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (4, 6)
@@ -56386,12 +56657,17 @@ MonoBehaviour:
   endText: {fileID: 1443566620}
   EquipmentDisplay: {fileID: 0}
   InventoryDisplay: {fileID: 0}
+  RetreivalDisplay: {fileID: 0}
+  SelectionBar: {fileID: 0}
+  statsUI: {fileID: 0}
   PopupMenu: {fileID: 0}
+  CurrencyDisplay: {fileID: 0}
   ActionPanal: {fileID: 0}
   Initiative: {fileID: 1188436467}
   DebugPanel: {fileID: 0}
   DebugTextParent: {fileID: 0}
   TextBlock: {fileID: 0}
+  testLoot: []
 --- !u!1 &1934336909
 GameObject:
   m_ObjectHideFlags: 0
@@ -56760,6 +57036,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 941499189}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (5, 7)
@@ -56850,6 +57130,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1350678035}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (11, 0)
@@ -58364,6 +58648,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1286391965}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (7, 5)
@@ -58810,6 +59098,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1736158796}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (6, 7)
@@ -59256,6 +59548,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1763869641}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (0, 6)
@@ -59763,6 +60059,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 741624867}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (7, 0)
@@ -59853,6 +60153,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1264375150}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (5, 0)
@@ -62535,6 +62839,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 491185999}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (11, 2)
@@ -62625,6 +62933,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1362851391}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (0, 1)
@@ -63071,6 +63383,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 495053887}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (6, 3)
@@ -65119,6 +65435,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1413670320}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (5, 3)
@@ -65870,6 +66190,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 99333107}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (0, 7)
@@ -66198,6 +66522,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2131681211}
+    - target: {fileID: 2253342886717916414, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
+      propertyPath: enemyStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2778826868198952864, guid: 9ef4b624dfb84a34cb55d780fd9ec803, type: 3}
       propertyPath: m_Name
       value: (0, 0)

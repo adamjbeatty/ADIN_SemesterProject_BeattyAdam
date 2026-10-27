@@ -12,12 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85aa8bb7ca180814fabb7905dbfdc007, type: 3}
   m_Name: Default Enemy
   m_EditorClassIdentifier: Assembly-CSharp::UnitTemplate
+  type: 0
   health: 100
   speed: 5
   defense: 0
   damageReduction: 0
   actions: 2
   model: {fileID: 0}
+  loadouts:
+  - gear:
+    - {fileID: 11400000, guid: cf8f5f147fa706147af690d132fd0138, type: 2}
+    - {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+    - {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
   meleeRange: 1.5
   meleeDamage: 35
   LongRange: 0

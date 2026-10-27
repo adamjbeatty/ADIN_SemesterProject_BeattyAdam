@@ -15,6 +15,10 @@ public class UnitController : MonoBehaviour
     [SerializeField] Material selectedAllyMat;
     [SerializeField] Transform endText;
 
+    [SerializeField] GameObject enemyTemplate;
+
+    [SerializeField] UnitTemplate basicEnemy;
+
     public Transform selectedUnit;
     public bool UnitSelected = false;
     public bool CanMove = true;
@@ -66,17 +70,23 @@ public class UnitController : MonoBehaviour
 
         foreach(Transform child in transform)
         {
-            if(child.CompareTag("Unit"))
+            if(child.CompareTag("Unit") && child.gameObject.activeSelf)
             {
                 friendlyUnits.Add(child.GetComponent<Unit>());
                 child.GetComponent<Unit>().HideText();
             }
-            else if(child.CompareTag("Enemy"))
+            else if(child.CompareTag("Enemy") && child.gameObject.activeSelf)
             {
                 enemyUnits.Add(child.GetComponent<Unit>());
             }
 
             child.GetComponent<Unit>().RollInitiative();
+        }
+        foreach(Tile tile in mapManager.enemySpawns)
+        {
+            print(tile);
+            print(basicEnemy);
+            SpawnEnemy(basicEnemy, tile.pos);
         }
 
         turnManager.PopulateTurnOrder(friendlyUnits, enemyUnits);
@@ -247,6 +257,51 @@ public class UnitController : MonoBehaviour
                 print("cant target enemy");
             }
         }
+    }
+
+
+
+
+    public void SpawnEnemy(UnitTemplate template, Vector2Int pos)
+    {
+        GameObject newEnemy = Instantiate(enemyTemplate);
+        newEnemy.transform.SetParent(transform);
+        newEnemy.transform.position = mapManager.GetWorldPositionFromPos(pos);
+        Unit enemyScript = newEnemy.GetComponent<Unit>();
+        enemyScript.inBattle = true;
+        enemyScript.template = template;
+
+        List<Equip> loadout = template.loadouts[UnityEngine.Random.Range(0, template.loadouts.Count)].gear;
+
+        int i = 0;
+        foreach(Equip item in loadout)
+        {
+            switch(i)
+            {
+                case 0:
+                    enemyScript.EquipItem(item,"Armor",false);
+                    break;
+                case 1:
+                    enemyScript.EquipItem(item,"LHand",false);
+                    break;
+                case 2:
+                    enemyScript.EquipItem(item,"RHand",false);
+                    break;
+                case 3:
+                    enemyScript.EquipItem(item,"Accessory1",false);
+                    break;
+                case 4:
+                    enemyScript.EquipItem(item,"Accessory2",false);
+                    break;
+                case 5:
+                    enemyScript.EquipItem(item,"Accessory3",false);
+                    break;
+            }
+        }
+
+        enemyScript.RollInitiative();
+        enemyUnits.Add(enemyScript);
+        enemyScript.Restart();
     }
 
 

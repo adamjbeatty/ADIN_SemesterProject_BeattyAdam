@@ -23,6 +23,7 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] GameObject SelectionBar;
     [SerializeField] StatsUI statsUI;
     [SerializeField] GameObject PopupMenu;
+    [SerializeField] GameObject CurrencyDisplay;
 
     [SerializeField] GameObject ActionPanal;
 
@@ -69,6 +70,8 @@ public class CanvasScript : MonoBehaviour
                 DebugPanel.SetActive(true);
             }
         }
+
+        CurrencyDisplay.GetComponentInChildren<TextMeshProUGUI>().text = $"{GlobalData.Instance.currency:N0}";
     }
 
     public void CombatSetup()
@@ -227,6 +230,15 @@ public class CanvasScript : MonoBehaviour
         PopupMenu.SetActive(false);
     }
 
+    public void OpenCurrencyDisplay()
+    {
+        CurrencyDisplay.SetActive(true);
+    }
+    public void CloseCurrencyDisplay()
+    {
+        CurrencyDisplay.SetActive(false);
+    }
+
     public void OpenEquipDisplay()
     {
         OpenEquipDisplay(null);
@@ -256,6 +268,7 @@ public class CanvasScript : MonoBehaviour
 
     public void CloseAllDisplays()
     {
+        CloseCurrencyDisplay();
         CloseInventoryDisplay();
         CloseEquipDisplay();
         CloseRetrievalDisplay();

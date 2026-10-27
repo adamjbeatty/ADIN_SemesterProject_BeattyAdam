@@ -73,7 +73,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                         switch(slot)
                         {
                             case Slot.Inventory:
-                                GlobalData.Instance.Inventory.Remove(item);
+                                //GlobalData.Instance.Inventory.Remove(item);
                                 if(returnData.Item1 != null)
                                 {
                                     GlobalData.Instance.Inventory.Add(returnData.Item1);
@@ -81,27 +81,27 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                 AddItem(returnData.Item1);
                                 break;
                             case Slot.Armor:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Armor");
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Armor", true);
                                 AddItem(returnData.Item1);
                                 break;
                             case Slot.LHand:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "LHand");
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "LHand", true);
                                 AddItem(returnData.Item1);
                                 break;
                             case Slot.RHand:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "RHand");
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "RHand", true);
                                 AddItem(returnData.Item1);
                                 break;
                             case Slot.Accessory1:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory1");
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory1", true);
                                 AddItem(returnData.Item1);
                                 break;
                             case Slot.Accessory2:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory2");
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory2", true);
                                 AddItem(returnData.Item1);
                                 break;
                             case Slot.Accessory3:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory3");
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory3", true);
                                 AddItem(returnData.Item1);
                                 break;
                             case Slot.Retrieval:
