@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RetrievalUI : MonoBehaviour
+{
+
+    public static RetrievalUI Instance;
+
+    private GlobalData globalData;
+    private CanvasScript canvas;
+    private List<InventorySlot> slots = new List<InventorySlot>();
+    public List<Equip> items = new List<Equip>();
+
+
+
+    void Awake()
+    {
+        Instance = this;
+    }
+    void Start()
+    {
+        globalData = GlobalData.Instance;
+        canvas = CanvasScript.Instance;
+
+        foreach(InventorySlot slot in GetComponentsInChildren<InventorySlot>())
+        {
+            slots.Add(slot);
+        }
+
+        canvas.CloseRetrievalDisplay();
+        
+    }
+
+    public void populateSlots(List<Equip> retrievalList)
+    {
+        items = retrievalList;
+        ClearSlots();
+        int i = 0;
+        foreach(Equip item in items)
+        {
+            slots[i].AddItem(item);
+            i += 1;
+        }
+    }
+
+    public void ClearSlots()
+    {
+        foreach(InventorySlot slot in slots)
+        {
+            slot.ClearSlot();
+        }
+    }
+}

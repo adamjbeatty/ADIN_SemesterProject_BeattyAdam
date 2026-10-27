@@ -1,13 +1,21 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using Unity.Mathematics;
 
-public class InventorySlot : MonoBehaviour
+public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBeginDragHandler
 {
     public Image icon;
     public Equip item;
     public Unit unit;
     public Slot slot;
     public Type type;
+
+    public GameObject draggable;
+    private Image draggableSprite;
+    private Vector2 offset;
+    private bool succesfulDrag;
 
     public Equip testItem;
     
@@ -21,12 +29,120 @@ public class InventorySlot : MonoBehaviour
         stats = FindAnyObjectByType<StatsUI>(FindObjectsInactive.Include);
     }
 
+    public void OnBeginDrag(PointerEventData pointerEvent)
+    {
+        if(unit != null || item != null && !InventoryUI.Instance.viewOnly)
+        {
+            succesfulDrag = true;
+
+            stats.DisplayData(item);
+            icon.enabled = false;
+            initializeDragObject();
+            offset = new Vector2(icon.rectTransform.position.x, icon.rectTransform.position.y) - Mouse.current.position.ReadValue();
+            menu.CloseMenu();
+        }
+        else
+        {
+            succesfulDrag = false;
+        }
+    }
+    public void OnDrag(PointerEventData pointerEvent)
+    {
+        if(succesfulDrag)
+        {
+            draggableSprite.rectTransform.position = Mouse.current.position.ReadValue() + offset;
+        }
+    }
+    public void OnEndDrag(PointerEventData pointerEvent)
+    {
+        if(succesfulDrag)
+        {
+            icon.enabled = true;
+            Destroy(draggableSprite.gameObject);
+            menu.CloseMenu();
+
+            Vector2 point = RectTransformUtility.WorldToScreenPoint(Camera.main, draggableSprite.gameObject.GetComponent<RectTransform>().TransformPoint(draggableSprite.gameObject.GetComponent<RectTransform>().rect.center));
+            foreach(InventorySlot iSlot in FindObjectsByType<InventorySlot>())
+            {
+                if(RectTransformUtility.RectangleContainsScreenPoint(iSlot.gameObject.GetComponent<RectTransform>(), point, Camera.main))
+                {
+                    (Equip, bool) returnData = GlobalData.Instance.EquipToSlot(item,iSlot,EquipUI.Instance.selectedUnit);
+                    
+                    if(returnData.Item2)
+                    {
+                        switch(slot)
+                        {
+                            case Slot.Inventory:
+                                GlobalData.Instance.Inventory.Remove(item);
+                                if(returnData.Item1 != null)
+                                {
+                                    GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                }
+                                AddItem(returnData.Item1);
+                                break;
+                            case Slot.Armor:
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Armor");
+                                AddItem(returnData.Item1);
+                                break;
+                            case Slot.LHand:
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "LHand");
+                                AddItem(returnData.Item1);
+                                break;
+                            case Slot.RHand:
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "RHand");
+                                AddItem(returnData.Item1);
+                                break;
+                            case Slot.Accessory1:
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory1");
+                                AddItem(returnData.Item1);
+                                break;
+                            case Slot.Accessory2:
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory2");
+                                AddItem(returnData.Item1);
+                                break;
+                            case Slot.Accessory3:
+                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory3");
+                                AddItem(returnData.Item1);
+                                break;
+                            case Slot.Retrieval:
+                                RetrievalUI.Instance.items.Remove(item);
+                                if(returnData.Item1 != null)
+                                {
+                                    GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                    InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
+                                }
+                                ClearSlot();
+                                break;
+                        }
+                        InventoryUI.Instance.UpdateSize();
+                    }
+                    return;
+                }
+            }
+        }
+    }
+
+    private void initializeDragObject()
+    {
+        GameObject newObject = Instantiate(draggable, icon.transform.position, quaternion.identity);
+        draggableSprite = newObject.GetComponent<Image>();
+        draggableSprite.sprite = item.sprite;
+        draggableSprite.transform.SetParent(CanvasScript.Instance.transform,false);
+    }
+
     public void AddItem(Equip newItem)
     {
-        item = newItem;
+        if(newItem != null)
+        {
+            item = newItem;
 
-        icon.sprite = item.sprite;
-        icon.enabled = true;
+            icon.sprite = item.sprite;
+            icon.enabled = true;
+        }
+        else
+        {
+            ClearSlot();
+        }
     }
 
     public void ClearSlot()
@@ -49,6 +165,6 @@ public class InventorySlot : MonoBehaviour
         }
     }
 
-    public enum Slot {Inventory, Armor, LHand, RHand, Accessory1, Accessory2, Accessory3};
+    public enum Slot {Inventory, Armor, LHand, RHand, Accessory1, Accessory2, Accessory3, Retrieval};
     public enum Type {Item, Unit};
 }

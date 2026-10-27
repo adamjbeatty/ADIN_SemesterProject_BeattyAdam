@@ -26,7 +26,7 @@ public class CameraControl : MonoBehaviour
     Vector3 forward;
     Vector3 right;
     private UnityEngine.Vector3 mousePosition;
-    private Unit inspectedUnit = null;
+    public Unit inspectedUnit = null;
 
 
     private List<MeshRenderer> currentlyHidden = new List<MeshRenderer>();
@@ -132,12 +132,13 @@ public class CameraControl : MonoBehaviour
             trueZoom = transform.GetComponent<Camera>().orthographicSize;
         }
 
-
+        /*
         if(UnityEngine.InputSystem.Keyboard.current.rKey.isPressed)
         {
             string currentScene = SceneManager.GetActiveScene().name;
 			SceneManager.LoadScene(currentScene);
         }
+        */
 
         if(UnityEngine.InputSystem.Keyboard.current.escapeKey.isPressed)
         {
@@ -275,8 +276,7 @@ public class CameraControl : MonoBehaviour
         controlLock = true;
         transform.SetParent(pivotTarget,true);
 
-        canvas.CloseEquipDisplay();
-        canvas.CloseInventoryDisplay();
+        canvas.CloseAllDisplays();
 
         yield return StartCoroutine(FlyTo(truePos,trueRotation,trueZoom));
         freeCam = true;
@@ -331,6 +331,7 @@ public class CameraControl : MonoBehaviour
         if(InventoryUI.Instance != null)
         {
             InventoryUI.Instance.PopulateInventory();
+            InventoryUI.Instance.UpdateSize();
         }
         controlLock = false;
         inspectedUnit = unit;
@@ -352,19 +353,15 @@ public class CameraControl : MonoBehaviour
 
     public void ClearView(Transform target)
     {
-        print("Clearing View");
         Vector3 direction = target.position - transform.position;
         float distance = direction.magnitude;
 
         newHidden.Clear();
 
         RaycastHit[] hits = Physics.RaycastAll(transform.position, direction.normalized, distance);
-        print("Raycasting");
 
          foreach (RaycastHit hit in hits)
         {
-            print(hit);
-            //if (hit.transform == target) {}
             if (hit.collider.TryGetComponent<MeshRenderer>(out MeshRenderer renderer) && !hit.transform == target)
             {
                 newHidden.Add(renderer);

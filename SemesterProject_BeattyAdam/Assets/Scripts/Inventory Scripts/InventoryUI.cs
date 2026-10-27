@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 public class InventoryUI : MonoBehaviour
 {
@@ -13,17 +14,17 @@ public class InventoryUI : MonoBehaviour
     private GlobalData globalData;
     private CanvasScript canvas;
     private List<InventorySlot> slots = new List<InventorySlot>();
+    
+    [SerializeField] GameObject SlotObject;
 
 
 
     void Awake()
     {
-        //Instance = this;
-        //globalData = GlobalData.Instance;
+        Instance = this;
     }
     void Start()
     {
-        Instance = this;
         globalData = GlobalData.Instance;
         canvas = CanvasScript.Instance;
 
@@ -32,11 +33,10 @@ public class InventoryUI : MonoBehaviour
             slots.Add(slot);
         }
 
-        print(globalData);
         PopulateInventory();
-        print(slots.Count);
 
         canvas.CloseInventoryDisplay();
+        
     }
 
     public void PopulateInventory()
@@ -53,6 +53,65 @@ public class InventoryUI : MonoBehaviour
     public void PopulateRoster()
     {
         
+    }
+
+
+    public void UpdateSize()
+    {
+        bool keepUpdating = true;
+
+        while(keepUpdating)
+        {
+            if(globalData.Inventory.Count > slots.Count - 4)
+            {
+                AddRow();
+            }
+            else if(slots.Count > 16 && globalData.Inventory.Count < slots.Count - 8)
+            {
+                bool EmptyFinalRow = true;
+                foreach(InventorySlot slot in slots.TakeLast(4))
+                {
+                    if(slot.item != null)
+                    {
+                        EmptyFinalRow = false;
+                    }
+                }
+
+                if(EmptyFinalRow)
+                {
+                    RemoveRow(); 
+                }
+                else
+                {
+                    keepUpdating = false;
+                }
+            }
+            else
+            {
+                keepUpdating = false;
+            }
+        }
+    }
+
+    public void AddRow()
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            GameObject slot = Instantiate(SlotObject);
+            InventorySlot slotScript = slot.GetComponent<InventorySlot>();
+            slotScript.ClearSlot();
+            slots.Add(slotScript);
+            slot.transform.SetParent(transform);
+            slot.transform.localScale = new Vector3(1f,1f,1f);
+        }
+    }
+    public void RemoveRow()
+    {
+        foreach(InventorySlot slot in slots.TakeLast(4))
+        {
+            slots.Remove(slot);
+            Destroy(slot.gameObject);
+        }
     }
 
     public InventorySlot FirstOpenSlot()

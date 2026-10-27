@@ -166,8 +166,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
   icon: {fileID: 479146432999859058}
+  item: {fileID: 0}
+  unit: {fileID: 0}
   slot: 0
   type: 0
+  draggable: {fileID: 4520533253995499676, guid: 44c5cc82fc5d05f46bdc349cdc33756a, type: 3}
+  testItem: {fileID: 0}
+  menu: {fileID: 0}
+  stats: {fileID: 0}
 --- !u!114 &1842669787537726279
 MonoBehaviour:
   m_ObjectHideFlags: 0

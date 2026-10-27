@@ -52,7 +52,7 @@ public class UnitController : MonoBehaviour
 
         foreach(Unit unit in GlobalData.Instance.playerUnits)
         {
-            if(unit.CompareTag("Unit"))
+            if(unit.CompareTag("Unit") && unit.gameObject.activeSelf)
             {
                 unit.transform.position = mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos);
                 friendlyUnits.Add(unit);
@@ -411,7 +411,7 @@ public class UnitController : MonoBehaviour
             if(enemyUnits.Count <= 0)
             {
                 //endText.GetComponent<TextMeshProUGUI>().enabled = true;
-                SceneManager.LoadScene($"Hub");
+                GlobalData.Instance.HubSetup();
                 //GlobalData.Instance.HubSetup();
             } 
         }

@@ -181,7 +181,7 @@ public class Unit : MonoBehaviour
             {
                 alive = false;
                 UnitDeath(this);
-                Destroy(gameObject);
+                gameObject.SetActive(false);
                 return (true, endDamage);
             }
             else
@@ -229,7 +229,7 @@ public class Unit : MonoBehaviour
         canEdit = false;
     }
 
-    //Calling EquipItem(null,"anything") functions as removing an item and returning what was removed.
+    //Calling EquipItem(null,"Slot name") functions as removing an item and returning what was removed.
     public Equip EquipItem(Equip item, String slot)
     {   
         Equip returnVal = null;

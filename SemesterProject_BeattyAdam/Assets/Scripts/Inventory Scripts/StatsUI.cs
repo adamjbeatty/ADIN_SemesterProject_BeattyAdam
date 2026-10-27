@@ -34,6 +34,18 @@ public class StatsUI : MonoBehaviour
     [SerializeField] Transform abilitiesLabel;
 
 
+    public void HideData()
+    {
+        DisplayData(null);
+
+        nameText.GetComponent<TextMeshProUGUI>().enabled = false;
+        divider1.GetComponent<TextMeshProUGUI>().enabled = false;
+        descText.GetComponent<TextMeshProUGUI>().enabled = false;
+        divider2.GetComponent<TextMeshProUGUI>().enabled = false;
+        statsLabel.GetComponent<TextMeshProUGUI>().enabled = false;
+        divider3.GetComponent<TextMeshProUGUI>().enabled = false;
+        abilitiesLabel.GetComponent<TextMeshProUGUI>().enabled = false;
+    }
     public void DisplayData(Equip item)
     {
         nameText.GetComponent<TextMeshProUGUI>().enabled = true;
@@ -42,10 +54,14 @@ public class StatsUI : MonoBehaviour
         divider2.GetComponent<TextMeshProUGUI>().enabled = true;
         statsLabel.GetComponent<TextMeshProUGUI>().enabled = true;
 
-        nameText.GetComponent<TextMeshProUGUI>().text = item.itemName;
-        descText.GetComponent<TextMeshProUGUI>().text = item.itemDescription;
 
-        if(item.longRange != 0)
+        if(item != null)
+        {
+            nameText.GetComponent<TextMeshProUGUI>().text = item.itemName;
+            descText.GetComponent<TextMeshProUGUI>().text = item.itemDescription;
+        }
+
+        if(item != null && item.longRange != 0)
         {
             rangedRange.gameObject.SetActive(true);
             rangedRange.setValueFloat(item.longRange);
@@ -55,7 +71,7 @@ public class StatsUI : MonoBehaviour
             rangedRange.resetValue();
             rangedRange.gameObject.SetActive(false);
         }
-        if(item.longDamage != 0)
+        if(item != null && item.longDamage != 0)
         {
             rangedDamage.gameObject.SetActive(true);
             rangedDamage.setValueInt(item.longDamage);
@@ -65,7 +81,7 @@ public class StatsUI : MonoBehaviour
             rangedDamage.resetValue();
             rangedDamage.gameObject.SetActive(false);
         }
-        if(item.meleeRange != 0)
+        if(item != null && item.meleeRange != 0)
         {
             meleeRange.gameObject.SetActive(true);
             meleeRange.setValueFloat(item.meleeRange);
@@ -75,7 +91,7 @@ public class StatsUI : MonoBehaviour
             meleeRange.resetValue();
             meleeRange.gameObject.SetActive(false);
         }
-        if(item.meleeDamage != 0)
+        if(item != null && item.meleeDamage != 0)
         {
             meleeDamage.gameObject.SetActive(true);
             meleeDamage.setValueInt(item.meleeDamage);
@@ -87,7 +103,7 @@ public class StatsUI : MonoBehaviour
         }
 
 
-        if(item.armor != 0 || item.damageReduction != 0)
+        if(item != null && (item.armor != 0 || item.damageReduction != 0))
         {
             armor.gameObject.SetActive(true);
             armor.setValueInt(item.armor);
@@ -105,7 +121,7 @@ public class StatsUI : MonoBehaviour
         }
 
 
-        if(item.healthMod != 0)
+        if(item != null && item.healthMod != 0)
         {
             healthMod.gameObject.SetActive(true);
             healthMod.setValueInt(item.healthMod);
@@ -115,7 +131,7 @@ public class StatsUI : MonoBehaviour
             healthMod.resetValue();
             healthMod.gameObject.SetActive(false);
         }
-        if(item.speedMod != 0)
+        if(item != null && item.speedMod != 0)
         {
             speedMod.gameObject.SetActive(true);
             speedMod.setValueInt(item.speedMod);
@@ -125,7 +141,7 @@ public class StatsUI : MonoBehaviour
             speedMod.resetValue();
             speedMod.gameObject.SetActive(false);
         }
-        if(item.actionMod != 0)
+        if(item != null && item.actionMod != 0)
         {
             actionMod.gameObject.SetActive(true);
             actionMod.setValueInt(item.actionMod);
@@ -141,7 +157,6 @@ public class StatsUI : MonoBehaviour
             LayoutRebuilder.ForceRebuildLayoutImmediate(child);
         }
         LayoutRebuilder.ForceRebuildLayoutImmediate(GetComponent<RectTransform>());
-
     }
 
 }

@@ -49,7 +49,6 @@ public class TurnManager : MonoBehaviour
 
         foreach(Unit unit in turnOrder)
         {
-            print(unit);
             AddInitiativeBlock(unit.transform);
         }
     }
@@ -153,7 +152,6 @@ public class TurnManager : MonoBehaviour
         mapManager.ResetNodes();
         CheckEndOfRound();
 
-        print(turnIncrement);
         if(turnOrder[turnIncrement].transform.CompareTag("Unit"))
         {
             bool turnRemaining = false;

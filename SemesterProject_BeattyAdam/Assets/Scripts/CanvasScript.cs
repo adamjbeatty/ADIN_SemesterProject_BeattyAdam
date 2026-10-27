@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 
 public class CanvasScript : MonoBehaviour
 {
@@ -18,6 +19,9 @@ public class CanvasScript : MonoBehaviour
 
     public GameObject EquipmentDisplay;
     [SerializeField] GameObject InventoryDisplay;
+    [SerializeField] GameObject RetreivalDisplay;
+    [SerializeField] GameObject SelectionBar;
+    [SerializeField] StatsUI statsUI;
     [SerializeField] GameObject PopupMenu;
 
     [SerializeField] GameObject ActionPanal;
@@ -27,6 +31,10 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] GameObject DebugPanel;
     [SerializeField] Transform DebugTextParent;
     [SerializeField] GameObject TextBlock;
+    [SerializeField] List<Equip> testLoot;
+
+
+    private Unit displayedUnit;
 
 
     public static CanvasScript Instance { get; private set;}
@@ -179,10 +187,21 @@ public class CanvasScript : MonoBehaviour
         block.SetParent(Initiative, false);
     }
 
+    public void ShowSelectionBar()
+    {
+        SelectionBar.SetActive(true);
+    }
+    public void HideSelectionBar()
+    {
+        SelectionBar.SetActive(false);
+    }
+
 
     public void OpenInventoryDisplay()
     {
         InventoryDisplay.SetActive(true);
+        ShowSelectionBar();
+        statsUI.HideData();
         //InventoryDisplay.GetComponentInChildren<InventoryUI>().PopulateInventory();
     }
     public void CloseInventoryDisplay()
@@ -190,17 +209,59 @@ public class CanvasScript : MonoBehaviour
         InventoryDisplay.SetActive(false);
     }
 
+
+    public void OpenRetrievalDisplay()
+    {
+        CloseEquipDisplay();
+        RetreivalDisplay.SetActive(true);
+        PopupMenu.SetActive(false);
+
+        if(RetreivalDisplay.GetComponentInChildren<RetrievalUI>().items.Count == 0)
+        {
+            RetreivalDisplay.GetComponentInChildren<RetrievalUI>().populateSlots(testLoot);
+        }
+    }
+    public void CloseRetrievalDisplay()
+    {
+        RetreivalDisplay.SetActive(false);
+        PopupMenu.SetActive(false);
+    }
+
+    public void OpenEquipDisplay()
+    {
+        OpenEquipDisplay(null);
+    }
     public void OpenEquipDisplay(Unit unit)
     {
+        CloseRetrievalDisplay();
         EquipmentDisplay.SetActive(true);
         PopupMenu.SetActive(false);
-        EquipmentDisplay.GetComponent<EquipUI>().ShowUnitGear(unit);
+
+        if(unit != null)
+        {
+            displayedUnit = unit;
+        }
+        if(displayedUnit != null)
+        {
+            EquipmentDisplay.GetComponent<EquipUI>().ShowUnitGear(displayedUnit);
+        }
     }
     public void CloseEquipDisplay()
     {
         EquipmentDisplay.SetActive(false);
         PopupMenu.SetActive(false);
         EquipmentDisplay.GetComponent<EquipUI>().ClearUnitSlots();
+    }
+
+
+    public void CloseAllDisplays()
+    {
+        CloseInventoryDisplay();
+        CloseEquipDisplay();
+        CloseRetrievalDisplay();
+        HideSelectionBar();
+
+        Camera.main.GetComponent<CameraControl>().Reset();
     }
 
 
