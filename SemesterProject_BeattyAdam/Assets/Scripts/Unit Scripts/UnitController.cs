@@ -162,7 +162,19 @@ public class UnitController : MonoBehaviour
     }
     public void RClick()
     {
-        if(camera.target != null)
+        if(camera.inspectedUnit != null)
+        {
+            camera.Reset();
+        }
+        else if(canvas.finalInventory)
+        {
+            canvas.CloseAllDisplays();
+            RetrievalUI.Instance.items = new List<Equip>();
+            RetrievalUI.Instance.ClearSlots();
+
+            GlobalData.Instance.HubSetup();
+        }
+        else if(camera.target != null)
         {
             Transform target = camera.target;
             targetPos = target.position;
@@ -261,7 +273,6 @@ public class UnitController : MonoBehaviour
 
 
 
-
     public void SpawnEnemy(UnitTemplate template, Vector2Int pos)
     {
         GameObject newEnemy = Instantiate(enemyTemplate);
@@ -297,6 +308,8 @@ public class UnitController : MonoBehaviour
                     enemyScript.EquipItem(item,"Accessory3",false);
                     break;
             }
+
+            i++;
         }
 
         enemyScript.RollInitiative();
@@ -458,6 +471,11 @@ public class UnitController : MonoBehaviour
         mapManager.AllTiles[unit.pos].walkable = true;
         if(unit.transform.CompareTag("Enemy"))
         {
+            foreach(Equip item in unit.GetComponent<Unit>().GetEquipment())
+            {
+                RetrievalUI.Instance.items.Add(item);
+            }
+
             enemyUnits.Remove(unit);
             turnManager.RemoveFromOrder(unit);
 
@@ -465,9 +483,19 @@ public class UnitController : MonoBehaviour
 
             if(enemyUnits.Count <= 0)
             {
-                //endText.GetComponent<TextMeshProUGUI>().enabled = true;
-                GlobalData.Instance.HubSetup();
-                //GlobalData.Instance.HubSetup();
+                if(camera.inspectedUnit != null)
+                {
+                    camera.Reset();
+                }
+
+                RetrievalUI.Instance.PopulateSlots();
+                canvas.OpenRetrievalDisplay();
+                canvas.OpenInventoryDisplay();
+                canvas.OpenCurrencyDisplay();
+                InventoryUI.Instance.viewOnly = false;
+                camera.controlLock = true;
+                camera.freeCam = false;
+                canvas.finalInventory = true;
             } 
         }
         else if(unit.transform.CompareTag("Unit"))

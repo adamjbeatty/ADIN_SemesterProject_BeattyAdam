@@ -31,7 +31,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
 
     public void OnBeginDrag(PointerEventData pointerEvent)
     {
-        if(unit != null || item != null && !InventoryUI.Instance.viewOnly)
+        if((unit != null || item != null)/* && !InventoryUI.Instance.viewOnly*/)
         {
             succesfulDrag = true;
 
@@ -43,6 +43,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
         }
         else
         {
+            print("False Dtag");
             succesfulDrag = false;
         }
     }
@@ -57,16 +58,20 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
     {
         if(succesfulDrag)
         {
+            print("Check 1");
             icon.enabled = true;
-            Destroy(draggableSprite.gameObject);
             menu.CloseMenu();
 
-            Vector2 point = RectTransformUtility.WorldToScreenPoint(Camera.main, draggableSprite.gameObject.GetComponent<RectTransform>().TransformPoint(draggableSprite.gameObject.GetComponent<RectTransform>().rect.center));
+            Vector2 point = RectTransformUtility.WorldToScreenPoint(Camera.current, draggableSprite.gameObject.GetComponent<RectTransform>().TransformPoint(draggableSprite.gameObject.GetComponent<RectTransform>().rect.center));
+            Destroy(draggableSprite.gameObject);
+            print(point);
             foreach(InventorySlot iSlot in FindObjectsByType<InventorySlot>())
             {
-                if(RectTransformUtility.RectangleContainsScreenPoint(iSlot.gameObject.GetComponent<RectTransform>(), point, Camera.main))
+                if(RectTransformUtility.RectangleContainsScreenPoint(iSlot.gameObject.GetComponent<RectTransform>(), point, Camera.current))
                 {
+                    print("In Slot");
                     (Equip, bool) returnData = GlobalData.Instance.EquipToSlot(item,iSlot,EquipUI.Instance.selectedUnit);
+                    print(returnData);
                     
                     if(returnData.Item2)
                     {

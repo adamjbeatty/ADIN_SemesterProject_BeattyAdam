@@ -11,6 +11,8 @@ public class GlobalData : MonoBehaviour
     public List<Equip> Inventory;
     public int currency;
 
+    public Camera currentCam;
+
     public InventoryUI invUI;
     public EquipUI equipUI;
 
@@ -59,6 +61,7 @@ public class GlobalData : MonoBehaviour
         Equip replacement = null;
         bool succesful = false;
 
+        print($"Global: {slot}, {item}");
         switch (slot.slot)
         {
             case InventorySlot.Slot.Inventory:

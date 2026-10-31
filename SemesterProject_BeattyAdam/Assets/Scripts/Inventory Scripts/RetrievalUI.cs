@@ -31,15 +31,24 @@ public class RetrievalUI : MonoBehaviour
         
     }
 
-    public void populateSlots(List<Equip> retrievalList)
+    public void PopulateSlots(List<Equip> retrievalList)
     {
         items = retrievalList;
         ClearSlots();
-        int i = 0;
-        foreach(Equip item in items)
+        PopulateSlots();
+    }
+
+    public void PopulateSlots()
+    {
+        ClearSlots();
+        if(items != null && items.Count != 0)
         {
-            slots[i].AddItem(item);
-            i += 1;
+            int i = 0;
+            foreach(Equip item in items)
+            {
+                slots[i].AddItem(item);
+                i += 1;
+            }
         }
     }
 

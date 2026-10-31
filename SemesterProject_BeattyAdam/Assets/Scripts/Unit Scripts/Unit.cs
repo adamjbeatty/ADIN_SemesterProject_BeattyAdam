@@ -149,11 +149,17 @@ public class Unit : MonoBehaviour
 
     public void ShowHealth()
     {
-        healthBar.gameObject.SetActive(true);
+        if(healthBar != null)
+        {
+            healthBar.gameObject.SetActive(true);
+        }
     }
     public void HideHealth()
     {
-        healthBar.gameObject.SetActive(false);
+        if(healthBar != null)
+        {
+            healthBar.gameObject.SetActive(false);
+        }
     }
 
 

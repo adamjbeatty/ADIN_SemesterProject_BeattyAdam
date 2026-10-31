@@ -7,6 +7,9 @@ using System.Collections.Generic;
 
 public class CanvasScript : MonoBehaviour
 {
+    public bool finalInventory = false;
+
+
     [SerializeField] Transform moveButton;
     [SerializeField] Transform meleeButton;
     [SerializeField] Transform shootButton;
@@ -205,7 +208,6 @@ public class CanvasScript : MonoBehaviour
         InventoryDisplay.SetActive(true);
         ShowSelectionBar();
         statsUI.HideData();
-        //InventoryDisplay.GetComponentInChildren<InventoryUI>().PopulateInventory();
     }
     public void CloseInventoryDisplay()
     {
@@ -216,18 +218,19 @@ public class CanvasScript : MonoBehaviour
     public void OpenRetrievalDisplay()
     {
         CloseEquipDisplay();
-        RetreivalDisplay.SetActive(true);
-        PopupMenu.SetActive(false);
-
-        if(RetreivalDisplay.GetComponentInChildren<RetrievalUI>().items.Count == 0)
+        if(RetreivalDisplay != null)
         {
-            RetreivalDisplay.GetComponentInChildren<RetrievalUI>().populateSlots(testLoot);
+            RetreivalDisplay.SetActive(true);
+            PopupMenu.SetActive(false);
         }
     }
     public void CloseRetrievalDisplay()
     {
-        RetreivalDisplay.SetActive(false);
-        PopupMenu.SetActive(false);
+        if(RetreivalDisplay != null)
+        {
+            RetreivalDisplay.SetActive(false);
+            PopupMenu.SetActive(false);
+        }
     }
 
     public void OpenCurrencyDisplay()
@@ -246,23 +249,29 @@ public class CanvasScript : MonoBehaviour
     public void OpenEquipDisplay(Unit unit)
     {
         CloseRetrievalDisplay();
-        EquipmentDisplay.SetActive(true);
-        PopupMenu.SetActive(false);
+        if(EquipmentDisplay != null)
+        {
+            EquipmentDisplay.SetActive(true);
+            PopupMenu.SetActive(false);
 
-        if(unit != null)
-        {
-            displayedUnit = unit;
-        }
-        if(displayedUnit != null)
-        {
-            EquipmentDisplay.GetComponent<EquipUI>().ShowUnitGear(displayedUnit);
+            if(unit != null)
+            {
+                displayedUnit = unit;
+            }
+            if(displayedUnit != null)
+            {
+                EquipmentDisplay.GetComponent<EquipUI>().ShowUnitGear(displayedUnit);
+            }
         }
     }
     public void CloseEquipDisplay()
     {
-        EquipmentDisplay.SetActive(false);
-        PopupMenu.SetActive(false);
-        EquipmentDisplay.GetComponent<EquipUI>().ClearUnitSlots();
+        if(EquipmentDisplay != null)
+        {
+            EquipmentDisplay.SetActive(false);
+            PopupMenu.SetActive(false);
+            EquipmentDisplay.GetComponent<EquipUI>().ClearUnitSlots();
+        }
     }
 
 

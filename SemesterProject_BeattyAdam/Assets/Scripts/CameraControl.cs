@@ -29,6 +29,7 @@ public class CameraControl : MonoBehaviour
     public Unit inspectedUnit = null;
 
 
+
     private List<MeshRenderer> currentlyHidden = new List<MeshRenderer>();
     private List<MeshRenderer> newHidden = new List<MeshRenderer>();
     
@@ -232,12 +233,12 @@ public class CameraControl : MonoBehaviour
         }
         else if(target.CompareTag("Unit"))
         {
-            target.GetComponentInParent<Unit>().HideText();
-            target.GetComponentInParent<Unit>().HideHealth();
+            target.GetComponentInParent<Unit>(true).HideText();
+            target.GetComponentInParent<Unit>(true).HideHealth();
         }
         else if(target.CompareTag("Enemy"))
         {
-            target.GetComponentInParent<Unit>().HideHealth();
+            target.GetComponentInParent<Unit>(true).HideHealth();
         }
         target = null;
     }
