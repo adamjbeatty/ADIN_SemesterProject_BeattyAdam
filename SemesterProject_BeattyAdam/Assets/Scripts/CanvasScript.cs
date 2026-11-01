@@ -45,6 +45,7 @@ public class CanvasScript : MonoBehaviour
 
     private void Awake()
     {
+
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -52,6 +53,7 @@ public class CanvasScript : MonoBehaviour
         }
 
         Instance = this;
+
         DontDestroyOnLoad(gameObject);
     }
 
@@ -89,6 +91,8 @@ public class CanvasScript : MonoBehaviour
         BlockAllButtons();
         CloseEquipDisplay();
         CloseInventoryDisplay();
+        HideSelectionBar();
+        CloseCurrencyDisplay();
     }
     public void HubSetup()
     {

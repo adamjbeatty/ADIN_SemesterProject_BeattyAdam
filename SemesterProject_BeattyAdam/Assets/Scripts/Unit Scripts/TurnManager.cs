@@ -214,7 +214,6 @@ public class TurnManager : MonoBehaviour
 
     public void RemoveFromOrder(Unit deletedUnit)
     {
-        print(deletedUnit);
         if(turnOrder.IndexOf(deletedUnit) >= 0)
         {
             if(turnIncrement >= turnOrder.IndexOf(deletedUnit))

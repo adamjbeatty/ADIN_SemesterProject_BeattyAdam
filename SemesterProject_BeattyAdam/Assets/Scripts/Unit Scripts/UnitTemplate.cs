@@ -12,6 +12,7 @@ public class UnitTemplate : ScriptableObject
     public int defense;
     public int damageReduction;
     public int actions;
+    public int value;
 
     public GameObject model;
 

@@ -125,13 +125,11 @@ public class Unit : MonoBehaviour
     //--------------------------------------------------------------------------------------------
     public void ActivateArrow()
     {
-        print("Activating arrow");
         //arrow.GetComponent<MeshRenderer>().enabled = true;
         arrow.gameObject.SetActive(true);
     }
     public void DeactivateArrow()
     {
-        print("Deactivating aroow");
         //arrow.GetComponent<MeshRenderer>().enabled = false;
         arrow.gameObject.SetActive(false);
     }

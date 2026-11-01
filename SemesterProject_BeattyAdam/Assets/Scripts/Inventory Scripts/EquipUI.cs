@@ -18,13 +18,20 @@ public class EquipUI : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
 
-        canvas = FindAnyObjectByType<CanvasScript>();
+        
     }
 
     void Start()
     {
+        canvas = FindAnyObjectByType<CanvasScript>();
         populateSlots();
     }
 

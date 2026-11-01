@@ -15,6 +15,12 @@ public class RetrievalUI : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
     }
     void Start()
@@ -46,7 +52,10 @@ public class RetrievalUI : MonoBehaviour
             int i = 0;
             foreach(Equip item in items)
             {
-                slots[i].AddItem(item);
+                if(slots.Count > i)
+                {
+                    slots[i].AddItem(item);
+                }
                 i += 1;
             }
         }

@@ -36,9 +36,22 @@ public class UnitController : MonoBehaviour
     EnemyAI enemyAI;
     CanvasScript canvas;
     CameraControl camera;
+    RetrievalUI retrieval;
     EquipUI equipUI;
 
     void Awake()
+    {
+        /*
+        enemyAI = FindAnyObjectByType<EnemyAI>();
+        turnManager = FindAnyObjectByType<TurnManager>();
+        mapManager = FindAnyObjectByType<TileContainerScript>();
+        pathfinder = FindAnyObjectByType<Pathfinding>();
+        canvas = CanvasScript.Instance;
+        camera = FindAnyObjectByType<CameraControl>();
+        equipUI = FindAnyObjectByType<EquipUI>();
+        */
+    }
+    void Start()
     {
         enemyAI = FindAnyObjectByType<EnemyAI>();
         turnManager = FindAnyObjectByType<TurnManager>();
@@ -47,22 +60,30 @@ public class UnitController : MonoBehaviour
         canvas = CanvasScript.Instance;
         camera = FindAnyObjectByType<CameraControl>();
         equipUI = FindAnyObjectByType<EquipUI>();
-    }
-    void Start()
-    {
+        retrieval = FindAnyObjectByType<RetrievalUI>(FindObjectsInactive.Include);
+
+
+
         canvas.ConnectButtons(this,turnManager);
         mapManager.createGrid();
         int i = 0;
 
+        CanvasScript.Instance.Print(this.name,"Pre-Loop");
+        CanvasScript.Instance.Print(this.name,GlobalData.Instance.playerUnits.Count.ToString());
         foreach(Unit unit in GlobalData.Instance.playerUnits)
         {
             if(unit.CompareTag("Unit") && unit.gameObject.activeSelf)
             {
                 unit.transform.position = mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos);
+                CanvasScript.Instance.Print(this.name, $":: {unit.name} --> {mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos)}");
                 friendlyUnits.Add(unit);
                 unit.RollInitiative();
                 unit.Restart();
                 i += 1;
+            }
+            else
+            {
+                CanvasScript.Instance.Print(this.name,"Place Failed");
             }
         }
         
@@ -84,8 +105,6 @@ public class UnitController : MonoBehaviour
         }
         foreach(Tile tile in mapManager.enemySpawns)
         {
-            print(tile);
-            print(basicEnemy);
             SpawnEnemy(basicEnemy, tile.pos);
         }
 
@@ -169,9 +188,9 @@ public class UnitController : MonoBehaviour
         else if(canvas.finalInventory)
         {
             canvas.CloseAllDisplays();
-            RetrievalUI.Instance.items = new List<Equip>();
-            RetrievalUI.Instance.ClearSlots();
-
+            canvas.finalInventory = false;
+            retrieval.items = new List<Equip>();
+            retrieval.ClearSlots();
             GlobalData.Instance.HubSetup();
         }
         else if(camera.target != null)
@@ -471,15 +490,17 @@ public class UnitController : MonoBehaviour
         mapManager.AllTiles[unit.pos].walkable = true;
         if(unit.transform.CompareTag("Enemy"))
         {
+            GlobalData.Instance.reward += unit.GetComponent<Unit>().template.value;
             foreach(Equip item in unit.GetComponent<Unit>().GetEquipment())
             {
-                RetrievalUI.Instance.items.Add(item);
+                if(UnityEngine.Random.Range(1,4) == 3)
+                {
+                    retrieval.items.Add(item);
+                }
             }
 
             enemyUnits.Remove(unit);
             turnManager.RemoveFromOrder(unit);
-
-            print($"Remaining enemies: {enemyUnits.Count}");
 
             if(enemyUnits.Count <= 0)
             {
@@ -488,7 +509,9 @@ public class UnitController : MonoBehaviour
                     camera.Reset();
                 }
 
-                RetrievalUI.Instance.PopulateSlots();
+                GlobalData.Instance.currency += GlobalData.Instance.reward;
+                GlobalData.Instance.reward = 0;
+                retrieval.PopulateSlots();
                 canvas.OpenRetrievalDisplay();
                 canvas.OpenInventoryDisplay();
                 canvas.OpenCurrencyDisplay();

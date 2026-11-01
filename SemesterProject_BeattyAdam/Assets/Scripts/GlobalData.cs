@@ -10,6 +10,7 @@ public class GlobalData : MonoBehaviour
     public List<Unit> playerUnits;
     public List<Equip> Inventory;
     public int currency;
+    public int reward;
 
     public Camera currentCam;
 
@@ -22,6 +23,7 @@ public class GlobalData : MonoBehaviour
 
     private void Awake()
     {
+
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -29,6 +31,7 @@ public class GlobalData : MonoBehaviour
         }
 
         Instance = this;
+
         DontDestroyOnLoad(gameObject);
 
         invUI = FindAnyObjectByType<InventoryUI>(FindObjectsInactive.Include);
@@ -61,7 +64,6 @@ public class GlobalData : MonoBehaviour
         Equip replacement = null;
         bool succesful = false;
 
-        print($"Global: {slot}, {item}");
         switch (slot.slot)
         {
             case InventorySlot.Slot.Inventory:
@@ -123,6 +125,7 @@ public class GlobalData : MonoBehaviour
     public void HubSetup()
     {
         SceneManager.LoadScene("Hub");
+        CanvasScript.Instance.CloseAllDisplays();
 
         List<Vector3> anchors = new List<Vector3>()
         {
@@ -143,7 +146,6 @@ public class GlobalData : MonoBehaviour
             
             unit.transform.GetComponentInChildren<MeshRenderer>().material = allyMat;
             unit.transform.position = anchors[i];
-            print(anchors[i]);
             unit.transform.eulerAngles = new Vector3(0, 180, 0);
 
             i += 1;

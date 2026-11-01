@@ -21,6 +21,12 @@ public class InventoryUI : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
     }
     void Start()
@@ -42,6 +48,7 @@ public class InventoryUI : MonoBehaviour
     public void PopulateInventory()
     {
         ClearSlots();
+        UpdateSize();
         int i = 0;
         foreach(Equip item in GlobalData.Instance.Inventory)
         {

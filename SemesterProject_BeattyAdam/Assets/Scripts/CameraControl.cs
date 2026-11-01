@@ -42,7 +42,7 @@ public class CameraControl : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        canvas = FindAnyObjectByType<CanvasScript>();
+        canvas = CanvasScript.Instance;
 
         if(transform.GetComponent<Camera>().orthographic)
         {
