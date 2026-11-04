@@ -17,7 +17,9 @@ public class GlobalData : MonoBehaviour
     public InventoryUI invUI;
     public EquipUI equipUI;
 
-    [SerializeField] Material allyMat;
+    public Material allyMat;
+    public Material selectedMat;
+    public Material enemyMat;
 
     public static event Action updateInv;
 
@@ -144,7 +146,7 @@ public class GlobalData : MonoBehaviour
             unit.HideText();
             unit.DeactivateArrow();
             
-            unit.transform.GetComponentInChildren<MeshRenderer>().material = allyMat;
+            unit.transform.GetComponentInChildren<SkinnedMeshRenderer>().material = allyMat;
             unit.transform.position = anchors[i];
             unit.transform.eulerAngles = new Vector3(0, 180, 0);
 

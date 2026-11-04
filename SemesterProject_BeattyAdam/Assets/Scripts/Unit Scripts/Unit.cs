@@ -56,6 +56,8 @@ public class Unit : MonoBehaviour
 
     public static Action<Unit> OnDeath;
 
+    public Animator animator;
+
     public void Restart()
     {
         StartCoroutine(Init());
@@ -63,6 +65,7 @@ public class Unit : MonoBehaviour
     void Start()
     {
         StartCoroutine(Init());
+        animator = GetComponentInChildren<Animator>();
     }
 
     private IEnumerator Init()

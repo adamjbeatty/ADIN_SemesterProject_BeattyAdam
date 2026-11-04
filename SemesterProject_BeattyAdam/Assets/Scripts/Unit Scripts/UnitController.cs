@@ -171,6 +171,8 @@ public class UnitController : MonoBehaviour
             }
             else if(target.CompareTag("Unit"))
             {
+                print(target);
+                print(target.parent);
                 ClickOnUnit(target.parent);
             }
             else if(target.CompareTag("Enemy"))
@@ -236,11 +238,11 @@ public class UnitController : MonoBehaviour
         {
             if(UnitSelected)
             {
-                selectedUnit.GetComponentInChildren<MeshRenderer>().material = allyMat;
+                selectedUnit.GetComponentInChildren<SkinnedMeshRenderer>().material = GlobalData.Instance.allyMat;
             }
             mapManager.ResetNodes();
             selectedUnit = unit;
-            selectedUnit.GetComponentInChildren<MeshRenderer>().material = selectedAllyMat;
+            selectedUnit.GetComponentInChildren<SkinnedMeshRenderer>().material = GlobalData.Instance.selectedMat;
             UnitSelected = true;
                          
             if(unit.GetComponent<Unit>().takenTurn || !turnManager.playerTurn)
@@ -345,6 +347,7 @@ public class UnitController : MonoBehaviour
     public void RecalculatePath(bool resetPath, Transform unit, int? speed = null)
     {
         moveDone = false;
+        unit.GetComponent<Unit>().animator.SetBool("Walking",true);
         Vector2Int pos = new Vector2Int();
 
         if(resetPath)
@@ -388,6 +391,7 @@ public class UnitController : MonoBehaviour
         mapManager.BlockNode(unit.GetComponent<Unit>().pos);
         mapManager.ResetNodes();
         moveDone = true;
+        unit.GetComponent<Unit>().animator.SetBool("Walking",false);
 
         if(unit.CompareTag("Unit"))
         {
