@@ -127,7 +127,7 @@ public class GlobalData : MonoBehaviour
     public void HubSetup()
     {
         SceneManager.LoadScene("Hub");
-        CanvasScript.Instance.CloseAllDisplays();
+        CanvasScript.Instance.CloseAllDisplays(false);
 
         List<Vector3> anchors = new List<Vector3>()
         {

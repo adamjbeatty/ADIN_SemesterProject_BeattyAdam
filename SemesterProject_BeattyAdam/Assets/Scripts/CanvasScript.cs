@@ -59,7 +59,8 @@ public class CanvasScript : MonoBehaviour
 
     void Start()
     {
-        //InventoryDisplay.SetActive(false);
+        CloseCurrencyDisplay();
+        HideSelectionBar();
     }
 
     void Update()
@@ -279,7 +280,7 @@ public class CanvasScript : MonoBehaviour
     }
 
 
-    public void CloseAllDisplays()
+    public void CloseAllDisplays(bool reset)
     {
         CloseCurrencyDisplay();
         CloseInventoryDisplay();
@@ -287,7 +288,10 @@ public class CanvasScript : MonoBehaviour
         CloseRetrievalDisplay();
         HideSelectionBar();
 
-        Camera.main.GetComponent<CameraControl>().Reset();
+        if(reset)
+        {
+            Camera.main.GetComponent<CameraControl>().Reset();
+        }
     }
 
 

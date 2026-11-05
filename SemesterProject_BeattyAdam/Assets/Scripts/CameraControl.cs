@@ -277,7 +277,7 @@ public class CameraControl : MonoBehaviour
         controlLock = true;
         transform.SetParent(pivotTarget,true);
 
-        canvas.CloseAllDisplays();
+        canvas.CloseAllDisplays(false);
 
         yield return StartCoroutine(FlyTo(truePos,trueRotation,trueZoom));
         freeCam = true;

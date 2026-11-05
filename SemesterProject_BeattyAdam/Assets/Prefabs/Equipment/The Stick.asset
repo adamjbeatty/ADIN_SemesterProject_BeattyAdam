@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: The Stick
   itemDescription: Ultimate Debugger
   slot: 1
+  type: 0
   handCount: 1
   sprite: {fileID: 0}
   model: {fileID: 0}

@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Spear
   itemDescription: Pointy stick
   slot: 1
+  type: 1
   handCount: 2
   sprite: {fileID: -999988690, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
   model: {fileID: 0}

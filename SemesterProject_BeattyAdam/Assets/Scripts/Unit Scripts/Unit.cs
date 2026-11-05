@@ -120,6 +120,11 @@ public class Unit : MonoBehaviour
         }
     }
 
+    public void AssignAnimatorValue(string name, bool value)
+    {
+        GetComponentInChildren<Animator>().SetBool(name, value);
+    }
+
   
 
     //--------------------------------------------------------------------------------------------
@@ -273,6 +278,21 @@ public class Unit : MonoBehaviour
                     {
                         twoHanding = false;
                     }
+                    if(item.type == Equip.Type.Gun)
+                    {
+                        AssignAnimatorValue("LGun", true);
+                        AssignAnimatorValue("LShield", false);
+                    }
+                    else if(item.type == Equip.Type.Shield)
+                    {
+                        AssignAnimatorValue("LGun", false);
+                        AssignAnimatorValue("LShield", true);
+                    }
+                    else
+                    {
+                        AssignAnimatorValue("LGun", false);
+                        AssignAnimatorValue("LShield", false);
+                    }
                 }
                 break;
             case "RHand":
@@ -299,6 +319,21 @@ public class Unit : MonoBehaviour
                     else
                     {
                         twoHanding = false;
+                    }
+                    if(item.type == Equip.Type.Gun)
+                    {
+                        AssignAnimatorValue("RGun", true);
+                        AssignAnimatorValue("RShield", false);
+                    }
+                    else if(item.type == Equip.Type.Shield)
+                    {
+                        AssignAnimatorValue("RGun", false);
+                        AssignAnimatorValue("RShield", true);
+                    }
+                    else
+                    {
+                        AssignAnimatorValue("RGun", false);
+                        AssignAnimatorValue("RShield", false);
                     }
                 }
                 break;

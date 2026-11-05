@@ -136,6 +136,7 @@ public class UnitController : MonoBehaviour
     //--------------------------------------------------------------------------------------------
     public void Click()
     {
+        print(camera.target);
         if(camera.target != null)
         {
             Transform target = camera.target;
@@ -151,6 +152,7 @@ public class UnitController : MonoBehaviour
                     {
                         ClickOnUnit(friendly.transform);
                         empty = false;
+                        return;
                     }
                 }
                 if(empty)
@@ -161,12 +163,14 @@ public class UnitController : MonoBehaviour
                         {
                             ClickOnEnemy(enemy.transform);
                             empty = false;
+                            return;
                         }
                     }
                 }
                 if(empty)
                 {
                     ClickOnTile(target.parent);
+                    return;
                 }
             }
             else if(target.CompareTag("Unit"))
@@ -174,10 +178,12 @@ public class UnitController : MonoBehaviour
                 print(target);
                 print(target.parent);
                 ClickOnUnit(target.parent);
+                return;
             }
             else if(target.CompareTag("Enemy"))
             {
                 ClickOnEnemy(target.parent);
+                return;
             }
         }
     }
@@ -189,7 +195,7 @@ public class UnitController : MonoBehaviour
         }
         else if(canvas.finalInventory)
         {
-            canvas.CloseAllDisplays();
+            canvas.CloseAllDisplays(false);
             canvas.finalInventory = false;
             retrieval.items = new List<Equip>();
             retrieval.ClearSlots();
@@ -347,7 +353,7 @@ public class UnitController : MonoBehaviour
     public void RecalculatePath(bool resetPath, Transform unit, int? speed = null)
     {
         moveDone = false;
-        unit.GetComponent<Unit>().animator.SetBool("Walking",true);
+        unit.GetComponent<Unit>().AssignAnimatorValue("Walking",true);
         Vector2Int pos = new Vector2Int();
 
         if(resetPath)
@@ -391,7 +397,7 @@ public class UnitController : MonoBehaviour
         mapManager.BlockNode(unit.GetComponent<Unit>().pos);
         mapManager.ResetNodes();
         moveDone = true;
-        unit.GetComponent<Unit>().animator.SetBool("Walking",false);
+        unit.GetComponent<Unit>().AssignAnimatorValue("Walking",false);
 
         if(unit.CompareTag("Unit"))
         {

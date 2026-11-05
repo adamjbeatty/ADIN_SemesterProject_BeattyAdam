@@ -8,6 +8,7 @@ public class Equip : ScriptableObject
     public string itemName;
     public string itemDescription;
     public Slot slot;
+    public Type type;
     public int handCount;
 
     public Sprite sprite;
@@ -28,5 +29,6 @@ public class Equip : ScriptableObject
     public List<Effect> effects;
 
     public enum Slot {Armor, Held, Accessory}
+    public enum Type {Gun, Melee, Shield}
 }
 

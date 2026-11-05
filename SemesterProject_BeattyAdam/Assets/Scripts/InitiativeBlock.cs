@@ -9,6 +9,7 @@ public class InitiativeBlock : MonoBehaviour
     [SerializeField] Transform raw;
     [SerializeField] Transform text;
     private Texture2D image;
+    public Image border;
     CanvasScript canvas;
     BoothCam booth;
 
@@ -21,6 +22,12 @@ public class InitiativeBlock : MonoBehaviour
     {
         canvas = FindAnyObjectByType<CanvasScript>();
         booth = FindAnyObjectByType<BoothCam>();
+    }
+
+    public void Color(Color32 newColor)
+    {
+        GetComponent<UnityEngine.UI.Image>().color = newColor;
+        border.color = newColor;
     }
 
 

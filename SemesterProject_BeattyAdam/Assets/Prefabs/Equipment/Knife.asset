@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Knife
   itemDescription: Pointy.
   slot: 1
+  type: 1
   handCount: 1
   sprite: {fileID: -826475022, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
   model: {fileID: 0}

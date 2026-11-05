@@ -71,7 +71,7 @@ public class TurnManager : MonoBehaviour
             canvas.BlockTurnButton();
             StartCoroutine(BeginEnemyTurn(turnOrder[turnIncrement]));
         }
-        turnOrder[0].initiativeBlock.GetComponent<UnityEngine.UI.Image>().color = new Color32(224,144,46,255);
+        turnOrder[0].initiativeBlock.GetComponent<InitiativeBlock>().Color(new Color32(224,144,46,255));
     }
 
     void resetTurns()
@@ -189,9 +189,9 @@ public class TurnManager : MonoBehaviour
 
         foreach(Unit unit in turnOrder)
         {
-            unit.initiativeBlock.GetComponent<UnityEngine.UI.Image>().color = new Color32(229,229,229,255);
+            unit.initiativeBlock.GetComponent<InitiativeBlock>().Color(new Color32(124,219,241,255));
         }
-        turnOrder[turnIncrement].initiativeBlock.GetComponent<UnityEngine.UI.Image>().color = new Color32(224,144,46,255);
+        turnOrder[turnIncrement].initiativeBlock.GetComponent<InitiativeBlock>().Color(new Color32(224,144,46,255));
 
     }
 
