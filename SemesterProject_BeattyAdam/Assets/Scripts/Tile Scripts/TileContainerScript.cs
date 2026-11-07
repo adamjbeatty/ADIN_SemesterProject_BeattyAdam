@@ -294,7 +294,10 @@ public class TileContainerScript : MonoBehaviour
                 }
                 if(unitTarget != null)
                 {
-                    unitTarget.HideText();
+                    if(unitTarget.CompareTag("Unit"))
+                    {
+                        unitTarget.HideText();
+                    }
                 }
             }
         }

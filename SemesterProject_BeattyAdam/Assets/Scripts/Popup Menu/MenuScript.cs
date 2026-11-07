@@ -16,6 +16,7 @@ public class MenuScript : MonoBehaviour
     public GameObject handButtons;
     public GameObject accButtons;
     public GameObject unequip;
+    public GameObject collect;
     public GameObject destroyButton;
     public GameObject relieveButton;
     public GameObject ConfirmButton;
@@ -70,8 +71,14 @@ public class MenuScript : MonoBehaviour
                     break;
             }
         }
+        else if(slot.slot == InventorySlot.Slot.Retrieval)
+        {
+            destroyButton.SetActive(true);
+            collect.SetActive(true);
+        }
         else
         {
+            destroyButton.SetActive(true);
             unequip.SetActive(true);
         }
 
@@ -107,6 +114,7 @@ public class MenuScript : MonoBehaviour
         handButtons.SetActive(false);
         accButtons.SetActive(false);
         unequip.SetActive(false);
+        collect.SetActive(false);
         destroyButton.SetActive(false);
         relieveButton.SetActive(false);
         ConfirmButton.SetActive(false);

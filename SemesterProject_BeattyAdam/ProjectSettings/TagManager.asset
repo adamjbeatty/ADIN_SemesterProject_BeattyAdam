@@ -9,6 +9,7 @@ TagManager:
   - Enemy
   - ScalableHP
   - InvSlot
+  - Bone
   layers:
   - Default
   - TransparentFX

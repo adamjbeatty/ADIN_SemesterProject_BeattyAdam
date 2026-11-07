@@ -22,6 +22,11 @@ public class Unit : MonoBehaviour
     [SerializeField] Transform arrow;
     [SerializeField] Transform infoText;
     [SerializeField] Transform orthoDisplayPoint;
+    [SerializeField] Transform LHandAnchor;
+    [SerializeField] Transform RHandAnchor;
+    [SerializeField] Transform LShieldAnchor;
+    [SerializeField] Transform RShieldAnchor;
+    [SerializeField] Material itemMat;
     public Transform OrthoDisplayPoint { get { return orthoDisplayPoint;}}
     [SerializeField] Transform perspDisplayPoint;
     public Transform PerspDisplayPoint { get { return perspDisplayPoint;}}
@@ -258,26 +263,52 @@ public class Unit : MonoBehaviour
                 LHand = item;
                 if(item != null)
                 {
-                    if(twoHanding && RHand != null)
+                    if(twoHanding && RHand != null || item.handCount == 2 && RHand != null)
                     {
-                        GlobalData.Instance.Inventory.Add(RHand);
-                        InventoryUI.Instance.FirstOpenSlot().AddItem(RHand);
+                        Equip RHandItem = EquipItem(null,"RHand",true);
+                        GlobalData.Instance.Inventory.Add(RHandItem);
+                        InventoryUI.Instance.FirstOpenSlot().AddItem(RHandItem);
                         RHand = null;
-                    }
+                    }/*
                     else if(item.handCount == 2 && RHand != null)
                     {
                         GlobalData.Instance.Inventory.Add(RHand);
                         InventoryUI.Instance.FirstOpenSlot().AddItem(RHand);
                         RHand = null;
-                    }
+                    }*/
                     if(item.handCount == 2)
                     {
                         twoHanding = true;
+
+                        for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
+                        {
+                            Destroy(RHandAnchor.GetChild(i).gameObject);
+                        }
+                        for (int i = RShieldAnchor.childCount - 1; i >= 0; i--)
+                        {
+                            Destroy(RShieldAnchor.GetChild(i).gameObject);
+                        }
+
+                        AssignAnimatorValue("RGun", false);
+                        AssignAnimatorValue("RShield", false);
+
                     }
                     else
                     {
                         twoHanding = false;
                     }
+
+                    //Clear any current models
+                    for (int i = LHandAnchor.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(LHandAnchor.GetChild(i).gameObject);
+                    }
+                    for (int i = LShieldAnchor.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(LShieldAnchor.GetChild(i).gameObject);
+                    }
+
+                    //Assign animator properties and new model if there is one
                     if(item.type == Equip.Type.Gun)
                     {
                         AssignAnimatorValue("LGun", true);
@@ -287,39 +318,105 @@ public class Unit : MonoBehaviour
                     {
                         AssignAnimatorValue("LGun", false);
                         AssignAnimatorValue("LShield", true);
+
                     }
                     else
                     {
                         AssignAnimatorValue("LGun", false);
                         AssignAnimatorValue("LShield", false);
                     }
+                    if(item.model != null)
+                    {
+                        GameObject model = null;
+                        if(item.type == Equip.Type.Gun || item.type == Equip.Type.Melee)
+                        {
+                            model = Instantiate(item.model, LHandAnchor);
+                            model.transform.position = LHandAnchor.position;
+                            model.transform.rotation = LHandAnchor.rotation;
+                            foreach(MeshRenderer child in model.GetComponentsInChildren<MeshRenderer>())
+                            {
+                                child.material = itemMat;
+                            }
+                        }
+                        else if (item.type == Equip.Type.Shield)
+                        {
+                            model = Instantiate(item.model, LShieldAnchor);
+                            model.transform.position = LShieldAnchor.position;
+                            model.transform.rotation = LShieldAnchor.rotation;
+                            foreach(MeshRenderer child in model.GetComponentsInChildren<MeshRenderer>())
+                            {
+                                child.material = itemMat;
+                            }
+                        }
+                    }
                 }
+                else
+                {
+                    AssignAnimatorValue("RGun", false);
+                    AssignAnimatorValue("RShield", false);
+
+                    for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(RHandAnchor.GetChild(i).gameObject);
+                    }
+                    for (int i = RShieldAnchor.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(RShieldAnchor.GetChild(i).gameObject);
+                    }
+                }
+
                 break;
             case "RHand":
                 returnVal = RHand;
                 RHand = item;
                 if(item != null)
                 {
-                    if(twoHanding && LHand != null)
+                    if(twoHanding && LHand != null || item.handCount == 2 && LHand != null)
                     {
-                        GlobalData.Instance.Inventory.Add(LHand);
-                        InventoryUI.Instance.FirstOpenSlot().AddItem(LHand);
+                        Equip LHandItem = EquipItem(null,"LHand",true);
+                        GlobalData.Instance.Inventory.Add(LHandItem);
+                        InventoryUI.Instance.FirstOpenSlot().AddItem(LHandItem);
                         LHand = null;
-                    }
+                    }/*
                     else if(item.handCount == 2 && LHand != null)
                     {
                         GlobalData.Instance.Inventory.Add(LHand);
                         InventoryUI.Instance.FirstOpenSlot().AddItem(LHand);
                         LHand = null;
-                    }
+                    }*/
                     if(item.handCount == 2)
                     {
                         twoHanding = true;
+
+                        for (int i = LHandAnchor.childCount - 1; i >= 0; i--)
+                        {
+                            Destroy(LHandAnchor.GetChild(i).gameObject);
+                        }
+                        for (int i = LShieldAnchor.childCount - 1; i >= 0; i--)
+                        {
+                            Destroy(LShieldAnchor.GetChild(i).gameObject);
+                        }
+
+                        AssignAnimatorValue("LGun", false);
+                        AssignAnimatorValue("LShield", false);
                     }
                     else
                     {
                         twoHanding = false;
                     }
+
+
+                    //Clear any current models
+                    for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(RHandAnchor.GetChild(i).gameObject);
+                    }
+                    for (int i = RShieldAnchor.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(RShieldAnchor.GetChild(i).gameObject);
+                    }
+
+
                     if(item.type == Equip.Type.Gun)
                     {
                         AssignAnimatorValue("RGun", true);
@@ -335,7 +432,47 @@ public class Unit : MonoBehaviour
                         AssignAnimatorValue("RGun", false);
                         AssignAnimatorValue("RShield", false);
                     }
+                    if(item.model != null)
+                    {
+                        GameObject model = null;
+                        if(item.type == Equip.Type.Gun || item.type == Equip.Type.Melee)
+                        {
+                            model = Instantiate(item.model, RHandAnchor);
+                            model.transform.position = RHandAnchor.position;
+                            model.transform.rotation = RHandAnchor.rotation;
+                            foreach(MeshRenderer child in model.GetComponentsInChildren<MeshRenderer>())
+                            {
+                                child.material = itemMat;
+                            }
+                        }
+                        else if (item.type == Equip.Type.Shield)
+                        {
+                            model = Instantiate(item.model, RShieldAnchor);
+                            model.transform.position = RShieldAnchor.position;
+                            model.transform.rotation = RShieldAnchor.rotation;
+                            foreach(MeshRenderer child in model.GetComponentsInChildren<MeshRenderer>())
+                            {
+                                child.material = itemMat;
+                            }
+                        }
+                    }
                 }
+                else
+                {
+                    AssignAnimatorValue("RGun", false);
+                    AssignAnimatorValue("RShield", false);
+
+                    for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(RHandAnchor.GetChild(i).gameObject);
+                    }
+                    for (int i = RShieldAnchor.childCount - 1; i >= 0; i--)
+                    {
+                        Destroy(RShieldAnchor.GetChild(i).gameObject);
+                    }
+                }
+
+
                 break;
             case "Accessory1":
                 returnVal = Accessory1;

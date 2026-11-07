@@ -15,10 +15,10 @@ MonoBehaviour:
   itemName: The Stick
   itemDescription: Ultimate Debugger
   slot: 1
-  type: 0
+  type: 1
   handCount: 1
   sprite: {fileID: 0}
-  model: {fileID: 0}
+  model: {fileID: 2598041889400407814, guid: e39e26c00570bcc4a883077c0efc00bf, type: 3}
   damageReduction: 0
   armor: 0
   healthMod: 100

@@ -115,6 +115,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                 break;
                         }
                         InventoryUI.Instance.UpdateSize();
+                        break;
                     }
                     return;
                 }

@@ -15,11 +15,12 @@ MonoBehaviour:
   itemName: Shotgun
   itemDescription: Close ranged powerhouse
   slot: 1
+  type: 0
   handCount: 2
   sprite: {fileID: 1429582244, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
-  model: {fileID: 0}
-  defenseValue: 0
+  model: {fileID: 2598041889400407814, guid: 8d0ec27534d3fdc4aa793d4bb961eb79, type: 3}
   damageReduction: 0
+  armor: 0
   healthMod: 0
   longRange: 2.5
   meleeRange: 0
