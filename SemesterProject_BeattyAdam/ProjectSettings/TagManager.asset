@@ -10,6 +10,7 @@ TagManager:
   - ScalableHP
   - InvSlot
   - Bone
+  - Equip
   layers:
   - Default
   - TransparentFX

@@ -24,8 +24,20 @@ public class Unit : MonoBehaviour
     [SerializeField] Transform orthoDisplayPoint;
     [SerializeField] Transform LHandAnchor;
     [SerializeField] Transform RHandAnchor;
-    [SerializeField] Transform LShieldAnchor;
-    [SerializeField] Transform RShieldAnchor;
+    [SerializeField] Transform LForearmAnchor;
+    [SerializeField] Transform RForearmAnchor;
+    [SerializeField] Transform LUpperArmAnchor;
+    [SerializeField] Transform RUpperArmAnchor;
+    [SerializeField] Transform LFootAnchor;
+    [SerializeField] Transform RFootAnchor;
+    [SerializeField] Transform LShinAnchor;
+    [SerializeField] Transform RShinAnchor;
+    [SerializeField] Transform LThighAnchor;
+    [SerializeField] Transform RThighAnchor;
+    [SerializeField] Transform StomachAnchor;
+    [SerializeField] Transform ChestAnchor;
+    [SerializeField] Transform HeadAnchor;
+    [SerializeField] GameObject Armature;
     [SerializeField] Material itemMat;
     public Transform OrthoDisplayPoint { get { return orthoDisplayPoint;}}
     [SerializeField] Transform perspDisplayPoint;
@@ -280,14 +292,14 @@ public class Unit : MonoBehaviour
                     {
                         twoHanding = true;
 
-                        for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
+                        /*for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
                         {
                             Destroy(RHandAnchor.GetChild(i).gameObject);
                         }
                         for (int i = RShieldAnchor.childCount - 1; i >= 0; i--)
                         {
                             Destroy(RShieldAnchor.GetChild(i).gameObject);
-                        }
+                        }*/
 
                         AssignAnimatorValue("RGun", false);
                         AssignAnimatorValue("RShield", false);
@@ -299,14 +311,14 @@ public class Unit : MonoBehaviour
                     }
 
                     //Clear any current models
-                    for (int i = LHandAnchor.childCount - 1; i >= 0; i--)
+                    /*for (int i = LHandAnchor.childCount - 1; i >= 0; i--)
                     {
                         Destroy(LHandAnchor.GetChild(i).gameObject);
                     }
                     for (int i = LShieldAnchor.childCount - 1; i >= 0; i--)
                     {
                         Destroy(LShieldAnchor.GetChild(i).gameObject);
-                    }
+                    }*/
 
                     //Assign animator properties and new model if there is one
                     if(item.type == Equip.Type.Gun)
@@ -325,7 +337,7 @@ public class Unit : MonoBehaviour
                         AssignAnimatorValue("LGun", false);
                         AssignAnimatorValue("LShield", false);
                     }
-                    if(item.model != null)
+                    /*if(item.model != null)
                     {
                         GameObject model = null;
                         if(item.type == Equip.Type.Gun || item.type == Equip.Type.Melee)
@@ -348,21 +360,21 @@ public class Unit : MonoBehaviour
                                 child.material = itemMat;
                             }
                         }
-                    }
+                    }*/
                 }
                 else
                 {
                     AssignAnimatorValue("RGun", false);
                     AssignAnimatorValue("RShield", false);
 
-                    for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
+                    /*for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
                     {
                         Destroy(RHandAnchor.GetChild(i).gameObject);
                     }
                     for (int i = RShieldAnchor.childCount - 1; i >= 0; i--)
                     {
                         Destroy(RShieldAnchor.GetChild(i).gameObject);
-                    }
+                    }*/
                 }
 
                 break;
@@ -377,17 +389,11 @@ public class Unit : MonoBehaviour
                         GlobalData.Instance.Inventory.Add(LHandItem);
                         InventoryUI.Instance.FirstOpenSlot().AddItem(LHandItem);
                         LHand = null;
-                    }/*
-                    else if(item.handCount == 2 && LHand != null)
-                    {
-                        GlobalData.Instance.Inventory.Add(LHand);
-                        InventoryUI.Instance.FirstOpenSlot().AddItem(LHand);
-                        LHand = null;
-                    }*/
+                    }
                     if(item.handCount == 2)
                     {
                         twoHanding = true;
-
+                        /*
                         for (int i = LHandAnchor.childCount - 1; i >= 0; i--)
                         {
                             Destroy(LHandAnchor.GetChild(i).gameObject);
@@ -396,7 +402,7 @@ public class Unit : MonoBehaviour
                         {
                             Destroy(LShieldAnchor.GetChild(i).gameObject);
                         }
-
+                        */
                         AssignAnimatorValue("LGun", false);
                         AssignAnimatorValue("LShield", false);
                     }
@@ -407,6 +413,7 @@ public class Unit : MonoBehaviour
 
 
                     //Clear any current models
+                    /*
                     for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
                     {
                         Destroy(RHandAnchor.GetChild(i).gameObject);
@@ -414,7 +421,7 @@ public class Unit : MonoBehaviour
                     for (int i = RShieldAnchor.childCount - 1; i >= 0; i--)
                     {
                         Destroy(RShieldAnchor.GetChild(i).gameObject);
-                    }
+                    }*/
 
 
                     if(item.type == Equip.Type.Gun)
@@ -432,6 +439,7 @@ public class Unit : MonoBehaviour
                         AssignAnimatorValue("RGun", false);
                         AssignAnimatorValue("RShield", false);
                     }
+                    /*
                     if(item.model != null)
                     {
                         GameObject model = null;
@@ -456,12 +464,14 @@ public class Unit : MonoBehaviour
                             }
                         }
                     }
+                    */
                 }
                 else
                 {
                     AssignAnimatorValue("RGun", false);
                     AssignAnimatorValue("RShield", false);
 
+                    /*
                     for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
                     {
                         Destroy(RHandAnchor.GetChild(i).gameObject);
@@ -470,6 +480,7 @@ public class Unit : MonoBehaviour
                     {
                         Destroy(RShieldAnchor.GetChild(i).gameObject);
                     }
+                    */
                 }
 
 
@@ -493,8 +504,151 @@ public class Unit : MonoBehaviour
             EquipUI.Instance.ShowUnitGear(this);
         }
         
+        ResetModels();
         return returnVal;
         
+    }
+
+    public void ResetModels()
+    {
+        foreach(Transform Object in Armature.GetComponentsInChildren<Transform>())
+        {
+            if(!Object.CompareTag("Bone"))
+            {
+                Destroy(Object.gameObject);
+            }
+        }
+        if(LHand != null)
+        {
+            AttachModel(LHand.models, "Left");
+        }
+        if(RHand != null)
+        {
+            AttachModel(RHand.models, "Right");
+        }
+        if(Armor != null)
+        {
+            AttachModel(Armor.models);
+        }
+        if(Accessory1 != null)
+        {
+            AttachModel(Accessory1.models);
+        }
+        if(Accessory2 != null)
+        {
+            AttachModel(Accessory2.models);
+        }
+        if(Accessory3 != null)
+        {
+            AttachModel(Accessory3.models);
+        }
+    }
+
+    public void AttachModel(List<GameObject> models, string bearing = null)
+    {
+        foreach(GameObject model in models)
+        {
+            print(model);
+            EquipModelData.AttachPoint anchor = model.GetComponent<EquipModelData>().snapPoint;
+
+            if(anchor == EquipModelData.AttachPoint.Hand || anchor == EquipModelData.AttachPoint.Forearm || anchor ==  EquipModelData.AttachPoint.UpperArm)
+            {
+                switch(anchor)
+                {
+                    case EquipModelData.AttachPoint.Hand:
+                        if(bearing == "Left")
+                        {
+                            anchor = EquipModelData.AttachPoint.LHand;
+                        }
+                        else if(bearing == "Right")
+                        {
+                            anchor = EquipModelData.AttachPoint.RHand;
+                        }
+                        break;
+                    
+                    case EquipModelData.AttachPoint.Forearm:
+                        if(bearing == "Left")
+                        {
+                            anchor = EquipModelData.AttachPoint.LForearm;
+                        }
+                        else if(bearing == "Right")
+                        {
+                            anchor = EquipModelData.AttachPoint.RForearm;
+                        }
+                        break;
+                    
+                    case EquipModelData.AttachPoint.UpperArm:
+                        if(bearing == "Left")
+                        {
+                            anchor = EquipModelData.AttachPoint.LUpperArm;
+                        }
+                        else if(bearing == "Right")
+                        {
+                            anchor = EquipModelData.AttachPoint.RUpperArm;
+                        }
+                        break;
+                }
+            }
+
+            
+
+            Transform transAnchor = null;
+            switch(anchor)
+            {
+                case EquipModelData.AttachPoint.Chest:
+                    transAnchor = ChestAnchor;
+                    break;
+                case EquipModelData.AttachPoint.Stomach:
+                    transAnchor = StomachAnchor;
+                    break;
+                case EquipModelData.AttachPoint.Head:
+                    transAnchor = HeadAnchor;
+                    break;
+                case EquipModelData.AttachPoint.LFoot:
+                    transAnchor = LFootAnchor;
+                    break;
+                case EquipModelData.AttachPoint.LShin:
+                    transAnchor = LShinAnchor;
+                    break;
+                case EquipModelData.AttachPoint.LThigh:
+                    transAnchor = LThighAnchor;
+                    break;
+                case EquipModelData.AttachPoint.LHand:
+                    transAnchor = LHandAnchor;
+                    break;
+                case EquipModelData.AttachPoint.LForearm:
+                    transAnchor = LForearmAnchor;
+                    break;
+                case EquipModelData.AttachPoint.LUpperArm:
+                    transAnchor = LUpperArmAnchor;
+                    break;
+                case EquipModelData.AttachPoint.RFoot:
+                    transAnchor = RFootAnchor;
+                    break;
+                case EquipModelData.AttachPoint.RShin:
+                    transAnchor = RShinAnchor;
+                    break;
+                case EquipModelData.AttachPoint.RThigh:
+                    transAnchor = RThighAnchor;
+                    break;
+                case EquipModelData.AttachPoint.RHand:
+                    transAnchor = RHandAnchor;
+                    break;
+                case EquipModelData.AttachPoint.RForearm:
+                    transAnchor = RForearmAnchor;
+                    break;
+                case EquipModelData.AttachPoint.RUpperArm:
+                    transAnchor = RUpperArmAnchor;
+                    break;
+            }
+
+            GameObject newModel = Instantiate(model, transAnchor);
+            newModel.transform.SetPositionAndRotation(transAnchor.position, transAnchor.rotation);
+            foreach(MeshRenderer child in newModel.GetComponentsInChildren<MeshRenderer>())
+            {
+                child.material = itemMat;
+            }
+        }
     }
 
     public void UpdateStats()

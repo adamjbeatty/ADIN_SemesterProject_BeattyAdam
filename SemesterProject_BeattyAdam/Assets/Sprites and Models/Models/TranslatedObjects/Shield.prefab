@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 895523750482384291}
+  - component: {fileID: 237721007562201696}
   m_Layer: 0
   m_Name: Shield
   m_TagString: Untagged
@@ -32,6 +33,19 @@ Transform:
   - {fileID: 215619068183631596}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &237721007562201696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2598041889400407814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3886318336b674a82c0ec0bce9508c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipModelData
+  snapPoint: 1
 --- !u!1001 &393133797335347463
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42,27 +56,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1c611daf62d13be4cb0b96b737ff7168, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.74999994
+      value: 0.65
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1c611daf62d13be4cb0b96b737ff7168, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.74999994
+      value: 0.65
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1c611daf62d13be4cb0b96b737ff7168, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.74999994
+      value: 0.65
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1c611daf62d13be4cb0b96b737ff7168, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.00044
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1c611daf62d13be4cb0b96b737ff7168, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.00029
+      value: 0.0017
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1c611daf62d13be4cb0b96b737ff7168, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.01464
+      value: -0.01292
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1c611daf62d13be4cb0b96b737ff7168, type: 3}
       propertyPath: m_LocalRotation.w

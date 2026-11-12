@@ -12,7 +12,7 @@ public class Equip : ScriptableObject
     public int handCount;
 
     public Sprite sprite;
-    public GameObject model;
+    public List<GameObject> models;
     
     #region stat modifiers
     public float damageReduction;

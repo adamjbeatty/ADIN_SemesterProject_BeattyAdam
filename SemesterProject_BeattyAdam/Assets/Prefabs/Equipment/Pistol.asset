@@ -18,7 +18,8 @@ MonoBehaviour:
   type: 0
   handCount: 1
   sprite: {fileID: 1309232192, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
-  model: {fileID: 2598041889400407814, guid: 79f2277c6fd44054abfb39efdebe9d5b, type: 3}
+  models:
+  - {fileID: 2598041889400407814, guid: 79f2277c6fd44054abfb39efdebe9d5b, type: 3}
   damageReduction: 0
   armor: 0
   healthMod: 0

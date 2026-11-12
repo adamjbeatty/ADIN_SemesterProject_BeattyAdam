@@ -15,9 +15,11 @@ MonoBehaviour:
   itemName: Simple Vest
   itemDescription: A decent layer of protection.
   slot: 0
+  type: 0
   handCount: 0
   sprite: {fileID: 566865836, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
-  model: {fileID: 0}
+  models:
+  - {fileID: 2598041889400407814, guid: b37dd2348cce4bc4fa7fb4f55b240628, type: 3}
   damageReduction: 0.15
   armor: 0
   healthMod: 25

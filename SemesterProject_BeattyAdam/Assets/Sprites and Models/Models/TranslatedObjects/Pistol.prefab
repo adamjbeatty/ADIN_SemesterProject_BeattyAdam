@@ -9,9 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 895523750482384291}
+  - component: {fileID: 8448384077343128361}
   m_Layer: 0
   m_Name: Pistol
-  m_TagString: Untagged
+  m_TagString: Equip
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25,13 +26,26 @@ Transform:
   m_GameObject: {fileID: 2598041889400407814}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.51198, y: 0.5, z: -1.56071}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 945345601555145316}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8448384077343128361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2598041889400407814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3886318336b674a82c0ec0bce9508c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipModelData
+  snapPoint: 0
 --- !u!1001 &762291057673192847
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42,15 +56,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 892b3e63784f399478d953f621388eb0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.00015
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 892b3e63784f399478d953f621388eb0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.00123
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 892b3e63784f399478d953f621388eb0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.02
+      value: -0.02042
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 892b3e63784f399478d953f621388eb0, type: 3}
       propertyPath: m_LocalRotation.w
