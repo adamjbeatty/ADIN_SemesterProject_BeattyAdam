@@ -40,24 +40,21 @@ public class GlobalData : MonoBehaviour
         equipUI = FindAnyObjectByType<EquipUI>(FindObjectsInactive.Include);
     }
 
-    void Start()
+    void Update()
     {
-
+        if(UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if(Time.timeScale != 0)
+            {
+                CanvasScript.Instance.OpenPauseMenu();
+            }
+            else
+            {
+                CanvasScript.Instance.ClosePauseMenu();
+            }
+        }
     }
 
-    /*
-        Ideal Inventory logic:
-
-        First check if item can even go into slot, if yes precede as normal, if not halt action.
-
-        Moving item from inventory slot to inventory slot -> swap the slots data and dont update Inv list
-        Moving item from inventory to external slot    ->    Swap the data between both slots, remove the original item and add the returned item to inv list
-        Moving item from external slot to inventory    ->    If empty slot, add item to that slot and add item to inv list. If full slot, check if items can go into external slot, if yes
-                                                             swap slots, add new item and remove returned item from inv list, if no, add item to first slot and add item to inv list
-        Moving item between external slots        ->         Swap slot data, inv list remains unchanged
-
-        After exchanging slot data and updating inventory list, perform any nescesarry funtions such as checking for an empty end loot page or updating unit stats and model.
-    */
 
     public Equip EquipToUnit(Equip item, String slot, Unit unit)
     {

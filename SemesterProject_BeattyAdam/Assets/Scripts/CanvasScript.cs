@@ -27,6 +27,9 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] StatsUI statsUI;
     [SerializeField] GameObject PopupMenu;
     [SerializeField] GameObject CurrencyDisplay;
+    [SerializeField] GameObject PauseMenu;
+    [SerializeField] GameObject PMMain;
+    [SerializeField] GameObject PMSettings;
 
     [SerializeField] GameObject ActionPanal;
 
@@ -39,6 +42,7 @@ public class CanvasScript : MonoBehaviour
 
 
     private Unit displayedUnit;
+    private float pausedTimeScale;
 
 
     public static CanvasScript Instance { get; private set;}
@@ -65,7 +69,7 @@ public class CanvasScript : MonoBehaviour
 
     void Update()
     {
-        if(UnityEngine.InputSystem.Keyboard.current.f1Key.wasPressedThisFrame)
+        if(UnityEngine.InputSystem.Keyboard.current.f3Key.wasPressedThisFrame)
         {
             if(DebugPanel.activeSelf)
             {
@@ -292,6 +296,40 @@ public class CanvasScript : MonoBehaviour
         {
             Camera.main.GetComponent<CameraControl>().Reset();
         }
+    }
+
+
+    public void OpenPauseMenu()
+    {
+        pausedTimeScale = Time.timeScale;
+        Time.timeScale = 0;
+
+        PauseMenu.SetActive(true);
+        SwapPMMain();
+    }
+
+    public void ClosePauseMenu()
+    {
+        Time.timeScale = pausedTimeScale;
+
+        PauseMenu.SetActive(false);
+    }
+
+    public void SwitchMenu(GameObject menu)
+    {
+        PMMain.SetActive(false);
+        PMSettings.SetActive(false);
+
+        menu.SetActive(true);
+    }
+
+    public void SwapPMMain()
+    {
+        SwitchMenu(PMMain);
+    }
+    public void SwapPMSettings()
+    {
+        SwitchMenu(PMSettings);
     }
 
 

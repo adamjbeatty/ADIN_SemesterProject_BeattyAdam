@@ -13,6 +13,7 @@ using System.Linq;
 public class CameraControl : MonoBehaviour
 {
     public Transform pivotTarget; //point that the camera rotates around
+    public Transform vertPivot;
     public float rotationSpeed;
     public float scrollSpeed;
     public float moveSpeed;
@@ -82,16 +83,25 @@ public class CameraControl : MonoBehaviour
         if(freeCam && !controlLock && pivotTarget != null)
         {
             //rotate camera left
-            if(UnityEngine.InputSystem.Keyboard.current.eKey.isPressed)
+            if(UnityEngine.InputSystem.Keyboard.current.eKey.isPressed || UnityEngine.InputSystem.Keyboard.current.rightArrowKey.isPressed)
             {
-                //transform.RotateAround(pivotTarget.position, Vector3.up, rotationSpeed * Time.deltaTime * -1);
                 pivotTarget.transform.Rotate(-rotationSpeed * Vector3.up * Time.deltaTime);
             }
             //rotate camera right
-            else if(UnityEngine.InputSystem.Keyboard.current.qKey.isPressed)
+            else if(UnityEngine.InputSystem.Keyboard.current.qKey.isPressed || UnityEngine.InputSystem.Keyboard.current.leftArrowKey.isPressed) 
             {
-                //transform.RotateAround(pivotTarget.position, Vector3.up, rotationSpeed * Time.deltaTime);
                 pivotTarget.transform.Rotate(rotationSpeed * Vector3.up * Time.deltaTime);
+            }
+            print(vertPivot.rotation.eulerAngles.x);
+            if((UnityEngine.InputSystem.Keyboard.current.rKey.isPressed || UnityEngine.InputSystem.Keyboard.current.upArrowKey.isPressed) && (vertPivot.rotation.eulerAngles.x > 335f || vertPivot.rotation.eulerAngles.x < 34f))
+            {
+                vertPivot.transform.Rotate(rotationSpeed * new Vector3(1f,0f,0f) * Time.deltaTime);
+                vertPivot.transform.Rotate(-rotationSpeed * new Vector3(0f,0f,1f) * Time.deltaTime);
+            }
+            else if((UnityEngine.InputSystem.Keyboard.current.fKey.isPressed || UnityEngine.InputSystem.Keyboard.current.downArrowKey.isPressed) && (vertPivot.rotation.eulerAngles.x > 345f || vertPivot.rotation.eulerAngles.x < 44f))
+            {
+                vertPivot.transform.Rotate(-rotationSpeed * new Vector3(1f,0f,0f) * Time.deltaTime);
+                vertPivot.transform.Rotate(rotationSpeed * new Vector3(0f,0f,1f) * Time.deltaTime);
             }
 
             if(UnityEngine.InputSystem.Keyboard.current.wKey.isPressed)
@@ -112,8 +122,15 @@ public class CameraControl : MonoBehaviour
             }
 
             Vector3 clampedPos = pivotTarget.position;
+            //Vector3 clampedRot = vertPivot.rotation.eulerAngles;
             clampedPos.x = Mathf.Clamp(pivotTarget.position.x, -0.5f, mapEdges.x);
             clampedPos.z = Mathf.Clamp(pivotTarget.position.z, -0.5f, mapEdges.y);
+
+            //clampedRot.x = Mathf.Clamp(vertPivot.rotation.eulerAngles.x, -15.418f, 34.319f);
+            //clampedRot.y = Mathf.Clamp(vertPivot.rotation.eulerAngles.y, -1.649f, -13.302f);
+            //clampedRot.z = Mathf.Clamp(vertPivot.rotation.eulerAngles.z, 16.006f, -43.107f);
+
+            //vertPivot.transform.rotation = Quaternion.Euler(clampedRot);
             pivotTarget.position = clampedPos;
             truePos = transform.position;
             trueRotation = transform.rotation;
