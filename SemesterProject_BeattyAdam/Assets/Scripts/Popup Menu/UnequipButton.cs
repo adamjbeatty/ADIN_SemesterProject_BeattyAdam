@@ -32,6 +32,7 @@ public class UnequipButton : MenuButtonScript
         Equip returnItem = globaldata.EquipToUnit(null, slotToClear, EquipUI.Instance.selectedUnit);
 
         InventoryUI.Instance.FirstOpenSlot().AddItem(returnItem);
+        globaldata.Inventory.Add(returnItem);
 
         menu.CloseMenu();
     }

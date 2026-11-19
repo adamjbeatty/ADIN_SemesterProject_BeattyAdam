@@ -12,6 +12,13 @@ public class MenuScript : MonoBehaviour
     public Unit selectedUnit;
     public string confirmType;
 
+    public InventorySlot LHand;
+    public InventorySlot RHand;
+    public InventorySlot Armor;
+    public InventorySlot Accessory1;
+    public InventorySlot Accessory2;
+    public InventorySlot Accessory3;
+
     public GameObject armorEquip;
     public GameObject handButtons;
     public GameObject accButtons;

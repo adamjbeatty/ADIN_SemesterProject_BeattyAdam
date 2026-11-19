@@ -73,10 +73,12 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                         switch(slot)
                         {
                             case Slot.Inventory:
-                                //GlobalData.Instance.Inventory.Remove(item);
+                                GlobalData.Instance.Inventory.Remove(item);
+                                print($"removing: {item}");
                                 if(returnData.Item1 != null)
                                 {
                                     GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                    print($"adding: {returnData.Item1}");
                                 }
                                 AddItem(returnData.Item1);
                                 break;
@@ -109,6 +111,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                 if(returnData.Item1 != null)
                                 {
                                     GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                    print($"adding: {returnData.Item1}");
                                     InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
                                 }
                                 ClearSlot();

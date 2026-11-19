@@ -5,15 +5,24 @@ public class RightEquipButton : MenuButtonScript
     public override void OnClick()
     {
 
-        Equip returnItem = globaldata.EquipToUnit(menu.selectedSlot.item,"RHand",EquipUI.Instance.selectedUnit);
+        Equip item = menu.selectedSlot.item;
+        (Equip, bool) returnData = globaldata.EquipToSlot(item,menu.RHand ,EquipUI.Instance.selectedUnit);
 
-        if(returnItem != null)
+        if(returnData.Item2)
         {
-            menu.selectedSlot.AddItem(returnItem);
-        }
-        else
-        {
-            menu.selectedSlot.ClearSlot();
+            globaldata.Inventory.Remove(menu.selectedSlot.item);
+            print($"Removing: {menu.selectedSlot.item}");
+            
+            if(returnData.Item1 != null)
+            {
+                menu.selectedSlot.AddItem(returnData.Item1);
+                globaldata.Inventory.Add(returnData.Item1);
+                print($"Adding: {returnData.Item1}");
+            }
+            else
+            {
+                menu.selectedSlot.ClearSlot();
+            }
         }
         menu.CloseMenu();
     }

@@ -4,15 +4,23 @@ public class Acc3EquipButton : MenuButtonScript
 {
     public override void OnClick()
     {
-        Equip returnItem = globaldata.EquipToUnit(menu.selectedSlot.item,"Accessory3",EquipUI.Instance.selectedUnit);
+        (Equip, bool) returnData = globaldata.EquipToSlot(menu.selectedSlot.item, menu.Accessory3 ,EquipUI.Instance.selectedUnit);
 
-        if(returnItem != null)
+        if(returnData.Item2)
         {
-            menu.selectedSlot.AddItem(returnItem);
-        }
-        else
-        {
-            menu.selectedSlot.ClearSlot();
+            globaldata.Inventory.Remove(menu.selectedSlot.item);
+            print($"Removing: {menu.selectedSlot.item}");
+
+            if(returnData.Item1 != null)
+            {
+                menu.selectedSlot.AddItem(returnData.Item1);
+                globaldata.Inventory.Add(returnData.Item1);
+                print($"Adding: {returnData.Item1}");
+            }
+            else
+            {
+                menu.selectedSlot.ClearSlot();
+            }
         }
         menu.CloseMenu();
     }

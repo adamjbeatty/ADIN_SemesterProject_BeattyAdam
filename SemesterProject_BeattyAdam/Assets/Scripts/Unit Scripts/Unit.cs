@@ -277,10 +277,14 @@ public class Unit : MonoBehaviour
                 {
                     if(twoHanding && RHand != null || item.handCount == 2 && RHand != null)
                     {
-                        Equip RHandItem = EquipItem(null,"RHand",true);
-                        GlobalData.Instance.Inventory.Add(RHandItem);
-                        InventoryUI.Instance.FirstOpenSlot().AddItem(RHandItem);
-                        RHand = null;
+                        if(item != RHand)
+                        {
+                            Equip RHandItem = EquipItem(null,"RHand",true);
+                            GlobalData.Instance.Inventory.Add(RHandItem);
+                            print($"Adding {RHandItem}");
+                            InventoryUI.Instance.FirstOpenSlot().AddItem(RHandItem);
+                            RHand = null;
+                        }
                     }/*
                     else if(item.handCount == 2 && RHand != null)
                     {
@@ -301,8 +305,8 @@ public class Unit : MonoBehaviour
                             Destroy(RShieldAnchor.GetChild(i).gameObject);
                         }*/
 
-                        AssignAnimatorValue("RGun", false);
-                        AssignAnimatorValue("RShield", false);
+                        //AssignAnimatorValue("RGun", false);
+                        //AssignAnimatorValue("RShield", false);
 
                     }
                     else
@@ -323,19 +327,19 @@ public class Unit : MonoBehaviour
                     //Assign animator properties and new model if there is one
                     if(item.type == Equip.Type.Gun)
                     {
-                        AssignAnimatorValue("LGun", true);
-                        AssignAnimatorValue("LShield", false);
+                        //AssignAnimatorValue("LGun", true);
+                        //AssignAnimatorValue("LShield", false);
                     }
                     else if(item.type == Equip.Type.Shield)
                     {
-                        AssignAnimatorValue("LGun", false);
-                        AssignAnimatorValue("LShield", true);
+                        //AssignAnimatorValue("LGun", false);
+                        //AssignAnimatorValue("LShield", true);
 
                     }
                     else
                     {
-                        AssignAnimatorValue("LGun", false);
-                        AssignAnimatorValue("LShield", false);
+                        //AssignAnimatorValue("LGun", false);
+                        //AssignAnimatorValue("LShield", false);
                     }
                     /*if(item.model != null)
                     {
@@ -364,8 +368,8 @@ public class Unit : MonoBehaviour
                 }
                 else
                 {
-                    AssignAnimatorValue("RGun", false);
-                    AssignAnimatorValue("RShield", false);
+                    //AssignAnimatorValue("RGun", false);
+                    //AssignAnimatorValue("RShield", false);
 
                     /*for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
                     {
@@ -385,10 +389,14 @@ public class Unit : MonoBehaviour
                 {
                     if(twoHanding && LHand != null || item.handCount == 2 && LHand != null)
                     {
+                        if(item != LHand)
+                        {
                         Equip LHandItem = EquipItem(null,"LHand",true);
                         GlobalData.Instance.Inventory.Add(LHandItem);
+                        print($"Adding {LHandItem}");
                         InventoryUI.Instance.FirstOpenSlot().AddItem(LHandItem);
                         LHand = null;
+                        }
                     }
                     if(item.handCount == 2)
                     {
@@ -403,8 +411,8 @@ public class Unit : MonoBehaviour
                             Destroy(LShieldAnchor.GetChild(i).gameObject);
                         }
                         */
-                        AssignAnimatorValue("LGun", false);
-                        AssignAnimatorValue("LShield", false);
+                        //AssignAnimatorValue("LGun", false);
+                        //AssignAnimatorValue("LShield", false);
                     }
                     else
                     {
@@ -426,18 +434,18 @@ public class Unit : MonoBehaviour
 
                     if(item.type == Equip.Type.Gun)
                     {
-                        AssignAnimatorValue("RGun", true);
-                        AssignAnimatorValue("RShield", false);
+                        //AssignAnimatorValue("RGun", true);
+                        //AssignAnimatorValue("RShield", false);
                     }
                     else if(item.type == Equip.Type.Shield)
                     {
-                        AssignAnimatorValue("RGun", false);
-                        AssignAnimatorValue("RShield", true);
+                        //AssignAnimatorValue("RGun", false);
+                        //AssignAnimatorValue("RShield", true);
                     }
                     else
                     {
-                        AssignAnimatorValue("RGun", false);
-                        AssignAnimatorValue("RShield", false);
+                        //AssignAnimatorValue("RGun", false);
+                        //AssignAnimatorValue("RShield", false);
                     }
                     /*
                     if(item.model != null)
@@ -468,8 +476,8 @@ public class Unit : MonoBehaviour
                 }
                 else
                 {
-                    AssignAnimatorValue("RGun", false);
-                    AssignAnimatorValue("RShield", false);
+                    //AssignAnimatorValue("RGun", false);
+                    //AssignAnimatorValue("RShield", false);
 
                     /*
                     for (int i = RHandAnchor.childCount - 1; i >= 0; i--)
@@ -511,6 +519,7 @@ public class Unit : MonoBehaviour
 
     public void ResetModels()
     {
+        print("Reseting");
         foreach(Transform Object in Armature.GetComponentsInChildren<Transform>())
         {
             if(!Object.CompareTag("Bone"))
@@ -542,14 +551,66 @@ public class Unit : MonoBehaviour
         {
             AttachModel(Accessory3.models);
         }
+
+        print("Check");
+        if(LHand != null)
+        {
+            print(LHand);
+            if(LHand.type == Equip.Type.Gun)
+            {
+                AssignAnimatorValue("LGun", true);
+                AssignAnimatorValue("LShield", false);
+            }
+            else if(LHand.type == Equip.Type.Melee)
+            {
+                AssignAnimatorValue("LGun", false);
+                AssignAnimatorValue("LShield", false);
+            }
+            else if(LHand.type == Equip.Type.Shield)
+            {
+                AssignAnimatorValue("LGun", false);
+                AssignAnimatorValue("LShield", true);
+            }
+        }
+        else
+        {
+            print("Null");
+            AssignAnimatorValue("LGun", false);
+            AssignAnimatorValue("LShield", false);
+        }
+
+        if(RHand != null)
+        {
+            if(RHand.type == Equip.Type.Gun)
+            {
+                AssignAnimatorValue("RGun", true);
+                AssignAnimatorValue("RShield", false);
+            }
+            else if(RHand.type == Equip.Type.Melee)
+            {
+                AssignAnimatorValue("RGun", false);
+                AssignAnimatorValue("RShield", false);
+            }
+            else if(RHand.type == Equip.Type.Shield)
+            {
+                AssignAnimatorValue("RGun", false);
+                AssignAnimatorValue("RShield", true);
+            }
+        }
+        else
+        {
+            AssignAnimatorValue("RGun", false);
+            AssignAnimatorValue("RShield", false);
+        }
     }
 
     public void AttachModel(List<GameObject> models, string bearing = null)
     {
         foreach(GameObject model in models)
         {
-            print(model);
             EquipModelData.AttachPoint anchor = model.GetComponent<EquipModelData>().snapPoint;
+
+            bool invert = false;
 
             if(anchor == EquipModelData.AttachPoint.Hand || anchor == EquipModelData.AttachPoint.Forearm || anchor ==  EquipModelData.AttachPoint.UpperArm)
             {
@@ -562,6 +623,7 @@ public class Unit : MonoBehaviour
                         }
                         else if(bearing == "Right")
                         {
+                            invert = true;
                             anchor = EquipModelData.AttachPoint.RHand;
                         }
                         break;
@@ -573,6 +635,7 @@ public class Unit : MonoBehaviour
                         }
                         else if(bearing == "Right")
                         {
+                            invert = true;
                             anchor = EquipModelData.AttachPoint.RForearm;
                         }
                         break;
@@ -584,13 +647,14 @@ public class Unit : MonoBehaviour
                         }
                         else if(bearing == "Right")
                         {
+                            invert = true;
                             anchor = EquipModelData.AttachPoint.RUpperArm;
                         }
                         break;
                 }
             }
 
-            
+    
 
             Transform transAnchor = null;
             switch(anchor)
@@ -644,11 +708,19 @@ public class Unit : MonoBehaviour
 
             GameObject newModel = Instantiate(model, transAnchor);
             newModel.transform.SetPositionAndRotation(transAnchor.position, transAnchor.rotation);
+            if(invert)
+            {
+                Vector3 invertedScale = newModel.transform.localScale;
+                invertedScale.x *= -1;
+                newModel.transform.localScale = invertedScale;
+            }
             foreach(MeshRenderer child in newModel.GetComponentsInChildren<MeshRenderer>())
             {
                 child.material = itemMat;
             }
         }
+
+        
     }
 
     public void UpdateStats()
