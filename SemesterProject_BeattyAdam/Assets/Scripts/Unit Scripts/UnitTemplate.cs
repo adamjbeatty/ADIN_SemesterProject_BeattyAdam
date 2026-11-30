@@ -7,6 +7,7 @@ public class UnitTemplate : ScriptableObject
     public enum Type {Basic, Support, Tank, Elite};
     public Type type;
 
+    public int templateID;
     public int health;
     public int speed;
     public int defense;

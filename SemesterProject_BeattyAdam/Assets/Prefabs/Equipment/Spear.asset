@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Spear
   itemDescription: Pointy stick
+  itemID: 11
   slot: 1
   type: 1
   handCount: 2

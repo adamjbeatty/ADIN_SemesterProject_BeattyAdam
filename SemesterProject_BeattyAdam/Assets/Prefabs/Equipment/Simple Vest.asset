@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Simple Vest
   itemDescription: A decent layer of protection.
+  itemID: 9
   slot: 0
   type: 0
   handCount: 0

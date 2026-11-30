@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Sword
   itemDescription: A simple two handed blade.
+  itemID: 12
   slot: 1
   type: 1
   handCount: 2

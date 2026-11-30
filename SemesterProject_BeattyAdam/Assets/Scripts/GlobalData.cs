@@ -2,10 +2,16 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
+using UnityEditor.Overlays;
 
 public class GlobalData : MonoBehaviour
 {
     public static GlobalData Instance { get; private set;}
+
+    //Important boolean to tell scripts to allow the load function to handle initialization instead of auto generating objects.
+    //EX: levels automatically generate enemy units and their loadouts but we dont want that to happen when loading a gamestate.
+    public bool loadingData;
 
     public List<Unit> playerUnits;
     public List<Equip> Inventory;
@@ -20,6 +26,9 @@ public class GlobalData : MonoBehaviour
     public Material allyMat;
     public Material selectedMat;
     public Material enemyMat;
+
+    [SerializeField] List<Equip> allItems;
+    private Dictionary<int, Equip> itemIDDict;
 
     public static event Action updateInv;
 
@@ -40,6 +49,16 @@ public class GlobalData : MonoBehaviour
         equipUI = FindAnyObjectByType<EquipUI>(FindObjectsInactive.Include);
     }
 
+    void Start()
+    {
+        itemIDDict = new Dictionary<int, Equip>();
+
+        foreach(Equip item in allItems)
+        {
+            itemIDDict.Add(item.itemID,item);
+        }
+    }
+
     void Update()
     {
         if(UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -53,6 +72,248 @@ public class GlobalData : MonoBehaviour
                 CanvasScript.Instance.ClosePauseMenu();
             }
         }
+    }
+
+
+    public void ResetGame()
+    {
+        CanvasScript.Instance.ClosePauseMenu();
+        foreach(GameObject obj in FindObjectsByType<GameObject>(FindObjectsInactive.Include))
+        {
+            Destroy(obj);
+        }
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.Save();
+        SceneManager.LoadScene("Hub");
+    }
+
+    public void SaveGame()
+    {
+        SaveData newSave = new SaveData();
+
+        List<int> inventoryIDs = new List<int>();
+
+        foreach(Equip item in Inventory)
+        {
+            inventoryIDs.Add(item.itemID);
+        }
+
+        newSave.inventory = inventoryIDs;
+        newSave.scene = SceneManager.GetActiveScene().name;
+        newSave.money = currency;
+        //vvv Unused Currently vvv
+        newSave.currentStage = 0;
+
+        newSave.enemyCount = 0;
+        newSave.enemyGear = new OuterGearWrapper();
+        newSave.enemyGear.units = new List<InnerGearWrapper>();
+        newSave.enemyPositions = new List<Vector2Int>();
+        newSave.enemyTemplates = new List<int>();
+
+        newSave.playerCount = 0;
+        newSave.playerGear = new OuterGearWrapper();
+        newSave.playerGear.units = new List<InnerGearWrapper>();
+        newSave.playerPositions = new List<Vector2Int>();
+        newSave.playerTemplates = new List<int>();
+
+        //Check if game is currently in a combat scene
+        if(newSave.scene != "Hub")
+        {
+            foreach(Unit enemy in FindAnyObjectByType<UnitController>().enemyUnits)
+            {
+                newSave.enemyCount += 1;
+
+                InnerGearWrapper savedGear = new InnerGearWrapper();
+                savedGear.items = new List<int>() {-1,-1,-1,-1,-1,-1};
+
+                if(enemy.Armor != null)
+                {
+                    savedGear.items[0] = enemy.Armor.itemID;
+                }
+                if(enemy.LHand != null)
+                {
+                    savedGear.items[1] = enemy.LHand.itemID;
+                }
+                if(enemy.RHand != null)
+                {
+                    savedGear.items[2] = enemy.RHand.itemID;
+                }
+                if(enemy.Accessory1 != null)
+                {
+                    savedGear.items[3] = enemy.Accessory1.itemID;
+                }
+                if(enemy.Accessory2 != null)
+                {
+                    savedGear.items[4] = enemy.Accessory2.itemID;
+                }
+                if(enemy.Accessory3 != null)
+                {
+                    savedGear.items[5] = enemy.Accessory3.itemID;
+                }
+
+                newSave.enemyGear.units.Add(savedGear);
+                newSave.enemyPositions.Add(enemy.pos);
+                newSave.enemyTemplates.Add(enemy.template.templateID);
+            }
+        }
+
+        foreach(Unit player in playerUnits)
+        {
+            newSave.playerCount += 1;
+
+            InnerGearWrapper savedGear = new InnerGearWrapper();
+            savedGear.items = new List<int>() {-1,-1,-1,-1,-1,-1};
+
+            if(player.Armor != null)
+            {
+                savedGear.items[0] = player.Armor.itemID;
+            }
+            if(player.LHand != null)
+            {
+                savedGear.items[1] = player.LHand.itemID;
+            }
+            if(player.RHand != null)
+            {
+                savedGear.items[2] = player.RHand.itemID;
+            }
+            if(player.Accessory1 != null)
+            {
+                savedGear.items[3] = player.Accessory1.itemID;
+            }
+            if(player.Accessory2 != null)
+            {
+                savedGear.items[4] = player.Accessory2.itemID;
+            }
+            if(player.Accessory3 != null)
+            {
+                savedGear.items[5] = player.Accessory3.itemID;
+            }
+
+            newSave.playerGear.units.Add(savedGear);
+            newSave.playerPositions.Add(player.pos);
+            newSave.playerTemplates.Add(player.template.templateID);
+        }
+
+
+        string json = JsonUtility.ToJson(newSave);
+        PlayerPrefs.SetString("saveData", json);
+        PlayerPrefs.Save();
+
+        string value = PlayerPrefs.GetString("saveData");
+    }
+
+    public void LoadGame()
+    {
+        SaveData loadedData;
+
+        if(PlayerPrefs.HasKey("saveData"))
+        {
+            loadedData = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString("saveData"));
+            loadingData = true;
+        }
+        else
+        {
+            return;
+        }
+
+        print(PlayerPrefs.GetString("saveData"));
+
+        SceneManager.LoadScene("Hub");
+
+        for (int i = 0; i < 4; i++)
+        {
+            print(i);
+            Unit curUnit = playerUnits[i];
+            curUnit.gameObject.SetActive(false);
+
+            if(loadedData.playerCount > i)
+            {
+                curUnit.gameObject.SetActive(true);
+
+                int j = 0;
+                print(loadedData.playerGear.units[i].items);
+                foreach(int itemID in loadedData.playerGear.units[i].items)
+                {
+                    Equip toEquip = null;
+                    if(itemID != -1)
+                    {
+                        toEquip = IDtoItem(itemID);
+                    }
+
+                    switch(j)
+                    {
+                        case 0:
+                            print("Check Armor");
+                            curUnit.EquipItem(toEquip,"Armor",false);
+                            break;
+                        case 1:
+                            print("Check LHand");
+                            curUnit.EquipItem(toEquip,"LHand",false);
+                            break;
+                        case 2:
+                            print("Check RHand");
+                            curUnit.EquipItem(toEquip,"RHand",false);
+                            break;
+                        case 3:
+                            print("Check Accessory1");
+                            curUnit.EquipItem(toEquip,"Accessory1",false);
+                            break;
+                        case 4:
+                            print("Check Accessory2");
+                            curUnit.EquipItem(toEquip,"Accessory2",false);
+                            break;
+                        case 5:
+                            print("Check Accessory3");
+                            curUnit.EquipItem(toEquip,"Accessory3",false);
+                            break;
+                    }
+
+                    j += 1;
+                }
+            }
+        }
+
+        List<Equip> newInv = new List<Equip>();
+
+        foreach(int itemID in loadedData.inventory)
+        {
+            newInv.Add(IDtoItem(itemID));
+        }
+        Inventory = newInv;
+
+        currency = loadedData.money;
+
+
+        
+        loadingData = false;
+    }
+
+    public void CloseGame()
+    {
+        if(SceneManager.GetActiveScene().name == "Hub")
+        {
+            SaveGame();
+        }
+
+        //#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        //#else
+            //Application.Quit();
+        //#endif
+    }
+
+
+
+    public Equip IDtoItem(int ID)
+    {
+        print(itemIDDict);
+        if(itemIDDict.ContainsKey(ID))
+        {
+            print(itemIDDict[ID]);
+            return itemIDDict[ID];    
+        }
+        print("failed to return");
+        return null;
     }
 
 

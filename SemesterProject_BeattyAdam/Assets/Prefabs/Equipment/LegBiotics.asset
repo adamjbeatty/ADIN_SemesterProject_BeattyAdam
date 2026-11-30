@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Leg Biotics
   itemDescription: A partial exoskeleton boosting the wielders movements and providing
     a slight boost in vitality.
+  itemID: 4
   slot: 2
   type: 0
   handCount: 0

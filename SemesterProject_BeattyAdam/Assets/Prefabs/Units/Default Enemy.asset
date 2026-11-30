@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Default Enemy
   m_EditorClassIdentifier: Assembly-CSharp::UnitTemplate
   type: 0
+  templateID: 1
   health: 100
   speed: 5
   defense: 0

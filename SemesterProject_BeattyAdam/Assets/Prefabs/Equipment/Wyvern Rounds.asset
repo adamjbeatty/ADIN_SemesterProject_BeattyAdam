@@ -15,12 +15,14 @@ MonoBehaviour:
   itemName: Incendiary Rounds
   itemDescription: Ammunition which detonates into flame on impact. Deals a small
     amount of extra true damage.
+  itemID: 13
   slot: 2
+  type: 0
   handCount: 0
   sprite: {fileID: -1369767310, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
-  model: {fileID: 0}
-  defenseValue: 0
+  models: []
   damageReduction: 0
+  armor: 0
   healthMod: 0
   longRange: 0
   meleeRange: 0

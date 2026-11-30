@@ -14,12 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Grenade
   itemDescription: Sphere of explosiveness.
+  itemID: 2
   slot: 2
+  type: 0
   handCount: 0
   sprite: {fileID: -727545879, guid: fc28f9fc6cef40b418b8a1c4ca17876a, type: 3}
-  model: {fileID: 0}
-  defenseValue: 0
+  models: []
   damageReduction: 0
+  armor: 0
   healthMod: 0
   longRange: 0
   meleeRange: 0

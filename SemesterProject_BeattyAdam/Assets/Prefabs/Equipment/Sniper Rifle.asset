@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Sniper Rifle
   itemDescription: A very high power but unwieldy gun. Reduces the users ability
     to act while providing unmatched ranged power.
+  itemID: 10
   slot: 1
   type: 0
   handCount: 2

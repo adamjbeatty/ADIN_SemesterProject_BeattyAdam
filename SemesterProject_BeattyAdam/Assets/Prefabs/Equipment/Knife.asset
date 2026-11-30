@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Knife
   itemDescription: Pointy.
+  itemID: 3
   slot: 1
   type: 1
   handCount: 1

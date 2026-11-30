@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Shield
   itemDescription: Good for partially blocking attacks.
+  itemID: 7
   slot: 1
   type: 2
   handCount: 1

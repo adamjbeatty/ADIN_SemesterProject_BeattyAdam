@@ -7,6 +7,7 @@ public class Equip : ScriptableObject
 {
     public string itemName;
     public string itemDescription;
+    public int itemID;
     public Slot slot;
     public Type type;
     public int handCount;

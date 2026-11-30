@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equip
   itemName: Rifle
   itemDescription: Simple assault rifle, mass produced for war.
+  itemID: 6
   slot: 1
   type: 0
   handCount: 2

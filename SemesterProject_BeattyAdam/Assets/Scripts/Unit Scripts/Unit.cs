@@ -281,7 +281,6 @@ public class Unit : MonoBehaviour
                         {
                             Equip RHandItem = EquipItem(null,"RHand",true);
                             GlobalData.Instance.Inventory.Add(RHandItem);
-                            print($"Adding {RHandItem}");
                             InventoryUI.Instance.FirstOpenSlot().AddItem(RHandItem);
                             RHand = null;
                         }
@@ -393,7 +392,6 @@ public class Unit : MonoBehaviour
                         {
                         Equip LHandItem = EquipItem(null,"LHand",true);
                         GlobalData.Instance.Inventory.Add(LHandItem);
-                        print($"Adding {LHandItem}");
                         InventoryUI.Instance.FirstOpenSlot().AddItem(LHandItem);
                         LHand = null;
                         }
@@ -519,7 +517,6 @@ public class Unit : MonoBehaviour
 
     public void ResetModels()
     {
-        print("Reseting");
         foreach(Transform Object in Armature.GetComponentsInChildren<Transform>())
         {
             if(!Object.CompareTag("Bone"))
@@ -552,10 +549,8 @@ public class Unit : MonoBehaviour
             AttachModel(Accessory3.models);
         }
 
-        print("Check");
         if(LHand != null)
         {
-            print(LHand);
             if(LHand.type == Equip.Type.Gun)
             {
                 AssignAnimatorValue("LGun", true);
@@ -574,7 +569,6 @@ public class Unit : MonoBehaviour
         }
         else
         {
-            print("Null");
             AssignAnimatorValue("LGun", false);
             AssignAnimatorValue("LShield", false);
         }
@@ -626,6 +620,10 @@ public class Unit : MonoBehaviour
                             invert = true;
                             anchor = EquipModelData.AttachPoint.RHand;
                         }
+                        else
+                        {
+                            anchor = EquipModelData.AttachPoint.LUpperArm;
+                        }
                         break;
                     
                     case EquipModelData.AttachPoint.Forearm:
@@ -638,6 +636,10 @@ public class Unit : MonoBehaviour
                             invert = true;
                             anchor = EquipModelData.AttachPoint.RForearm;
                         }
+                        else
+                        {
+                            anchor = EquipModelData.AttachPoint.LUpperArm;
+                        }
                         break;
                     
                     case EquipModelData.AttachPoint.UpperArm:
@@ -649,6 +651,10 @@ public class Unit : MonoBehaviour
                         {
                             invert = true;
                             anchor = EquipModelData.AttachPoint.RUpperArm;
+                        }
+                        else
+                        {
+                            anchor = EquipModelData.AttachPoint.LUpperArm;
                         }
                         break;
                 }
@@ -707,6 +713,8 @@ public class Unit : MonoBehaviour
             }
 
             GameObject newModel = Instantiate(model, transAnchor);
+            print(model);
+            print(anchor);
             newModel.transform.SetPositionAndRotation(transAnchor.position, transAnchor.rotation);
             if(invert)
             {
