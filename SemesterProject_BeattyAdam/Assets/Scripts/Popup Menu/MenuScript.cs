@@ -46,13 +46,10 @@ public class MenuScript : MonoBehaviour
 
         if(item == null)
         {
-            selectedUnit = unit;
-
             relieveButton.SetActive(true);
         }
         else
         {
-            selectedUnit = unit;
             
             destroyButton.SetActive(true);
 
@@ -65,27 +62,30 @@ public class MenuScript : MonoBehaviour
 
         if(slot.slot == InventorySlot.Slot.Inventory)
         {
-            switch(item.slot)
+            if(EquipUI.Instance.selectedUnit != null)
             {
-                case Equip.Slot.Armor:
-                    armorEquip.SetActive(true);
-                    break;
-                case Equip.Slot.Held:
-                    handButtons.SetActive(true);
-                    break;
-                case Equip.Slot.Accessory:
-                    accButtons.SetActive(true);
-                    break;
+                switch(item.slot)
+                {
+                    case Equip.Slot.Armor:
+                        armorEquip.SetActive(true);
+                        break;
+                    case Equip.Slot.Held:
+                        handButtons.SetActive(true);
+                        break;
+                    case Equip.Slot.Accessory:
+                        accButtons.SetActive(true);
+                        break;
+                }
             }
         }
         else if(slot.slot == InventorySlot.Slot.Retrieval)
         {
-            destroyButton.SetActive(true);
+            //destroyButton.SetActive(true);
             collect.SetActive(true);
         }
         else
         {
-            destroyButton.SetActive(true);
+            //destroyButton.SetActive(true);
             unequip.SetActive(true);
         }
 

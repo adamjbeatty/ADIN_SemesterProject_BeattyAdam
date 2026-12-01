@@ -33,6 +33,7 @@ public class EquipUI : MonoBehaviour
     {
         canvas = FindAnyObjectByType<CanvasScript>();
         populateSlots();
+        canvas.CloseEquipDisplay();
     }
 
     public void populateSlots()

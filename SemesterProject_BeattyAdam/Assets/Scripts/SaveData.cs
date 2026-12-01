@@ -11,11 +11,13 @@ public class SaveData
     public List<int> playerTemplates;
     public OuterGearWrapper playerGear;
     public List<Vector2Int> playerPositions;
+    public List<int> playerInitiatives;
 
     public int enemyCount;
     public List<int> enemyTemplates;
     public OuterGearWrapper enemyGear;
     public List<Vector2Int> enemyPositions;
+    public List<int> enemyInitiatives;
 
     public List<int> inventory;
     public int money;

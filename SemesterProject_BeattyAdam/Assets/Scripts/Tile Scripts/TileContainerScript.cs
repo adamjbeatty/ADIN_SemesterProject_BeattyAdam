@@ -236,7 +236,7 @@ public class TileContainerScript : MonoBehaviour
     //    Update handles detecting ambient mouse position for raising and lowering tiles 
     //    and giving info on hovered units.
     //--------------------------------------------------------------------------------------------
-
+    /*
     public Camera mainCamera;
     public Transform tileTarget; //last or currently hovered tile depending on context
     public Unit unitTarget;
@@ -315,4 +315,5 @@ public class TileContainerScript : MonoBehaviour
             }
         }
     }
+    */
 }

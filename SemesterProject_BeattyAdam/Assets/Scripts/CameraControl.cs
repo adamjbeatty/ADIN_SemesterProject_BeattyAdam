@@ -14,6 +14,7 @@ public class CameraControl : MonoBehaviour
 {
     public Transform pivotTarget; //point that the camera rotates around
     public Transform vertPivot;
+    public Camera overlayCamera;
     public float rotationSpeed;
     public float scrollSpeed;
     public float moveSpeed;
@@ -92,16 +93,15 @@ public class CameraControl : MonoBehaviour
             {
                 pivotTarget.transform.Rotate(rotationSpeed * Vector3.up * Time.deltaTime);
             }
-            print(vertPivot.rotation.eulerAngles.x);
             if((UnityEngine.InputSystem.Keyboard.current.rKey.isPressed || UnityEngine.InputSystem.Keyboard.current.upArrowKey.isPressed) && (vertPivot.rotation.eulerAngles.x > 335f || vertPivot.rotation.eulerAngles.x < 34f))
             {
-                vertPivot.transform.Rotate(rotationSpeed * new Vector3(1f,0f,0f) * Time.deltaTime);
-                vertPivot.transform.Rotate(-rotationSpeed * new Vector3(0f,0f,1f) * Time.deltaTime);
+                vertPivot.transform.Rotate(rotationSpeed * 0.5f * new Vector3(1f,0f,0f) * Time.deltaTime);
+                vertPivot.transform.Rotate(-rotationSpeed * 0.5f * new Vector3(0f,0f,1f) * Time.deltaTime);
             }
             else if((UnityEngine.InputSystem.Keyboard.current.fKey.isPressed || UnityEngine.InputSystem.Keyboard.current.downArrowKey.isPressed) && (vertPivot.rotation.eulerAngles.x > 345f || vertPivot.rotation.eulerAngles.x < 44f))
             {
-                vertPivot.transform.Rotate(-rotationSpeed * new Vector3(1f,0f,0f) * Time.deltaTime);
-                vertPivot.transform.Rotate(rotationSpeed * new Vector3(0f,0f,1f) * Time.deltaTime);
+                vertPivot.transform.Rotate(-rotationSpeed * 0.5f * new Vector3(1f,0f,0f) * Time.deltaTime);
+                vertPivot.transform.Rotate(rotationSpeed * 0.5f * new Vector3(0f,0f,1f) * Time.deltaTime);
             }
 
             if(UnityEngine.InputSystem.Keyboard.current.wKey.isPressed)
@@ -140,13 +140,16 @@ public class CameraControl : MonoBehaviour
             if(scroll.y > 0f)
             {
                 transform.GetComponent<Camera>().orthographicSize -= scrollSpeed;
+                overlayCamera.orthographicSize -= scrollSpeed;
             }
             else if(scroll.y < 0f)
             {
                 transform.GetComponent<Camera>().orthographicSize += scrollSpeed;
+                overlayCamera.orthographicSize += scrollSpeed;
             }
 
             transform.GetComponent<Camera>().orthographicSize = Mathf.Clamp(transform.GetComponent<Camera>().orthographicSize,.5f,8f);
+            overlayCamera.orthographicSize = Mathf.Clamp(transform.GetComponent<Camera>().orthographicSize,.5f,8f);
             trueZoom = transform.GetComponent<Camera>().orthographicSize;
         }
 
@@ -215,6 +218,7 @@ public class CameraControl : MonoBehaviour
                     if(target.GetComponentInParent<Unit>().inBattle)
                     {
                         target.GetComponentInParent<Unit>().ShowHealth();
+                        target.GetComponentInParent<Unit>().ShowText();
                     }
                 }
             }
@@ -240,6 +244,7 @@ public class CameraControl : MonoBehaviour
             OnRClick?.Invoke();
         }
         
+        //print(target);
     }
 
     private void DeHover(Transform target)
@@ -255,6 +260,7 @@ public class CameraControl : MonoBehaviour
         }
         else if(target.CompareTag("Enemy"))
         {
+            target.GetComponentInParent<Unit>(true).HideText();
             target.GetComponentInParent<Unit>(true).HideHealth();
         }
         target = null;

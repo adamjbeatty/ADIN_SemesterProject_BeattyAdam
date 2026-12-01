@@ -7,9 +7,13 @@ using System;
 using TMPro;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UnitController : MonoBehaviour
 {
+    public bool skipAutoGeneration;
+    public SaveData loadedData;
+
     [SerializeField] float movementSpeed;
     [SerializeField] Material allyMat;
     [SerializeField] Material selectedAllyMat;
@@ -17,7 +21,7 @@ public class UnitController : MonoBehaviour
 
     [SerializeField] GameObject enemyTemplate;
 
-    [SerializeField] UnitTemplate basicEnemy;
+    public UnitTemplate basicEnemy;
 
     public Transform selectedUnit;
     public bool UnitSelected = false;
@@ -50,7 +54,17 @@ public class UnitController : MonoBehaviour
         camera = FindAnyObjectByType<CameraControl>();
         equipUI = FindAnyObjectByType<EquipUI>();
         */
+
+        skipAutoGeneration = false;
+        print(GlobalData.Instance.levelGenerationData);
+        if(GlobalData.Instance.levelGenerationData != null)
+        {
+            skipAutoGeneration = true;
+            loadedData = GlobalData.Instance.levelGenerationData;
+            GlobalData.Instance.levelGenerationData = null;
+        }
     }
+
     void Start()
     {
         enemyAI = FindAnyObjectByType<EnemyAI>();
@@ -66,50 +80,86 @@ public class UnitController : MonoBehaviour
 
         canvas.ConnectButtons(this,turnManager);
         mapManager.createGrid();
-        int i = 0;
 
-        CanvasScript.Instance.Print(this.name,"Pre-Loop");
-        CanvasScript.Instance.Print(this.name,GlobalData.Instance.playerUnits.Count.ToString());
-        foreach(Unit unit in GlobalData.Instance.playerUnits)
+        print(skipAutoGeneration);
+        if(skipAutoGeneration == false)
         {
-            if(unit.CompareTag("Unit") && unit.gameObject.activeSelf)
+            int i = 0;
+
+            CanvasScript.Instance.Print(this.name,"Pre-Loop");
+            CanvasScript.Instance.Print(this.name,GlobalData.Instance.playerUnits.Count.ToString());
+            foreach(Unit unit in GlobalData.Instance.playerUnits)
             {
-                unit.transform.position = mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos);
-                CanvasScript.Instance.Print(this.name, $":: {unit.name} --> {mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos)}");
-                friendlyUnits.Add(unit);
-                unit.RollInitiative();
-                unit.Restart();
+                if(unit.CompareTag("Unit") && unit.gameObject.activeSelf)
+                {
+                    unit.transform.position = mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos);
+                    CanvasScript.Instance.Print(this.name, $":: {unit.name} --> {mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos)}");
+                    friendlyUnits.Add(unit);
+                    unit.RollInitiative();
+                    unit.Restart();
+                    i += 1;
+                }
+                else
+                {
+                    CanvasScript.Instance.Print(this.name,"Place Failed");
+                }
+            }
+            
+            
+
+            foreach(Transform child in transform)
+            {
+                if(child.CompareTag("Unit") && child.gameObject.activeSelf)
+                {
+                    //friendlyUnits.Add(child.GetComponent<Unit>());
+                    child.GetComponent<Unit>().HideText();
+                }
+                else if(child.CompareTag("Enemy") && child.gameObject.activeSelf)
+                {
+                    enemyUnits.Add(child.GetComponent<Unit>());
+                }
+
+                child.GetComponent<Unit>().RollInitiative();
+            }
+            foreach(Tile tile in mapManager.enemySpawns)
+            {
+                SpawnEnemy(basicEnemy, tile.pos);
+            }
+
+        }
+        else
+        {
+            int i = 0;
+            foreach(Unit player in GlobalData.Instance.playerUnits)
+            {
+                player.transform.position = mapManager.GetWorldPositionFromPos(loadedData.playerPositions[i]);
+                friendlyUnits.Add(player);
+                player.initiative = loadedData.playerInitiatives[i];
+                player.Restart();
+                player.HideText();
+
                 i += 1;
             }
-            else
+            for(i = 0;i < loadedData.enemyCount; i++)
             {
-                CanvasScript.Instance.Print(this.name,"Place Failed");
+                SpawnEnemy(basicEnemy, loadedData.enemyPositions[i], loadedData.enemyGear.units[i].items, loadedData.enemyInitiatives[i]);
             }
         }
-        
-        
 
-        foreach(Transform child in transform)
-        {
-            if(child.CompareTag("Unit") && child.gameObject.activeSelf)
-            {
-                friendlyUnits.Add(child.GetComponent<Unit>());
-                child.GetComponent<Unit>().HideText();
-            }
-            else if(child.CompareTag("Enemy") && child.gameObject.activeSelf)
-            {
-                enemyUnits.Add(child.GetComponent<Unit>());
-            }
 
-            child.GetComponent<Unit>().RollInitiative();
-        }
-        foreach(Tile tile in mapManager.enemySpawns)
-        {
-            SpawnEnemy(basicEnemy, tile.pos);
-        }
+
 
         turnManager.PopulateTurnOrder(friendlyUnits, enemyUnits);
         turnManager.BeginCombat();
+
+        StartCoroutine(SaveOnStart());
+    }
+
+    private IEnumerator SaveOnStart()
+    {
+        yield return new WaitForEndOfFrame();
+
+        GlobalData.Instance.SaveGame();
     }
 
     private void OnEnable()
@@ -136,7 +186,6 @@ public class UnitController : MonoBehaviour
     //--------------------------------------------------------------------------------------------
     public void Click()
     {
-        print(camera.target);
         if(camera.target != null)
         {
             Transform target = camera.target;
@@ -196,10 +245,10 @@ public class UnitController : MonoBehaviour
         else if(canvas.finalInventory)
         {
             canvas.CloseAllDisplays(false);
-            canvas.finalInventory = false;
-            retrieval.items = new List<Equip>();
-            retrieval.ClearSlots();
-            GlobalData.Instance.HubSetup();
+            //canvas.finalInventory = false;
+            //retrieval.items = new List<Equip>();
+            //retrieval.ClearSlots();
+            //GlobalData.Instance.HubSetup();
         }
         else if(camera.target != null)
         {
@@ -250,14 +299,26 @@ public class UnitController : MonoBehaviour
             selectedUnit = unit;
             selectedUnit.GetComponentInChildren<SkinnedMeshRenderer>().material = GlobalData.Instance.selectedMat;
             UnitSelected = true;
-                         
-            if(unit.GetComponent<Unit>().takenTurn || !turnManager.playerTurn)
+
+            if(unit.GetComponent<Unit>().takenTurn || !turnManager.playerTurn || selectedUnit.GetComponent<Unit>() != turnManager.turnOrder[turnManager.turnIncrement])
             {
                 canvas.BlockAllButtons();
+                canvas.BlockTurnButton();
             }
             else
             {
                 canvas.UnblockAllButtons();
+                canvas.UnblockTurnButton();
+
+                if(unit.GetComponent<Unit>().actionsRemaining == 0)
+                {
+                    canvas.BlockMeleeButton();
+                    canvas.BlockShootButton();
+                }
+                if(unit.GetComponent<Unit>().actionsRemaining == 0 && unit.GetComponent<Unit>().movementRemaining == 0)
+                {
+                    canvas.BlockMoveButton();
+                }
             }
                             
         }
@@ -300,8 +361,10 @@ public class UnitController : MonoBehaviour
 
 
 
-    public void SpawnEnemy(UnitTemplate template, Vector2Int pos)
+    public void SpawnEnemy(UnitTemplate template, Vector2Int pos, List<int> gearByID = null, int initiative = -1)
     {
+        print("Spawning enemy");
+
         GameObject newEnemy = Instantiate(enemyTemplate);
         newEnemy.transform.SetParent(transform);
         newEnemy.transform.position = mapManager.GetWorldPositionFromPos(pos);
@@ -309,7 +372,56 @@ public class UnitController : MonoBehaviour
         enemyScript.inBattle = true;
         enemyScript.template = template;
 
-        List<Equip> loadout = template.loadouts[UnityEngine.Random.Range(0, template.loadouts.Count)].gear;
+        List<Equip> loadout = new List<Equip>();;
+        if(gearByID == null)
+        {
+            loadout = template.loadouts[UnityEngine.Random.Range(0, template.loadouts.Count)].gear;
+        }
+        else
+        {
+            //int j = 0;
+            foreach(int itemID in gearByID)
+            {
+                Equip toEquip = null;
+                if(itemID != -1)
+                {
+                    toEquip = GlobalData.Instance.IDtoItem(itemID);
+                }
+
+                loadout.Add(toEquip);
+                /*
+                switch(j)
+                {
+                    case 0:
+                        print("Check Armor");
+                        enemyScript.EquipItem(toEquip,"Armor",false);
+                        break;
+                    case 1:
+                        print("Check LHand");
+                        enemyScript.EquipItem(toEquip,"LHand",false);
+                        break;
+                    case 2:
+                        print("Check RHand");
+                        enemyScript.EquipItem(toEquip,"RHand",false);
+                        break;
+                    case 3:
+                        print("Check Accessory1");
+                        enemyScript.EquipItem(toEquip,"Accessory1",false);
+                        break;
+                    case 4:
+                        print("Check Accessory2");
+                        enemyScript.EquipItem(toEquip,"Accessory2",false);
+                        break;
+                    case 5:
+                        print("Check Accessory3");
+                        enemyScript.EquipItem(toEquip,"Accessory3",false);
+                        break;
+                }
+                j += 1;
+                */
+            }
+            
+        }
 
         int i = 0;
         foreach(Equip item in loadout)
@@ -338,8 +450,17 @@ public class UnitController : MonoBehaviour
 
             i++;
         }
+        
 
-        enemyScript.RollInitiative();
+        if(initiative == -1)
+        {
+            enemyScript.RollInitiative();
+        }
+        else
+        {
+            enemyScript.initiative = initiative;
+        }
+
         enemyUnits.Add(enemyScript);
         enemyScript.Restart();
     }
@@ -519,6 +640,10 @@ public class UnitController : MonoBehaviour
                     camera.Reset();
                 }
 
+                selectedUnit = null;
+                UnitSelected = false;
+                EquipUI.Instance.selectedUnit = null;
+                CanvasScript.Instance.EquipDisplayButton.GetComponent<Button>().interactable = false;
                 GlobalData.Instance.currency += GlobalData.Instance.reward;
                 GlobalData.Instance.reward = 0;
                 retrieval.PopulateSlots();
@@ -552,21 +677,50 @@ public class UnitController : MonoBehaviour
     //    The followng functions are triggered by UI command buttons being pressed
     //    and execute the appropriate code to give them functionality.
     //--------------------------------------------------------------------------------------------
+    public void Turn_Pressed()
+    {
+        if(turnManager.playerTurn && UnitSelected && turnManager.activeUnit == null)
+        {
+            turnManager.beginPlayerTurn();
+        }
+        //else if(CanMove && turnManager.activeUnit != null)
+        //{
+            turnManager.endTurn();
+        //}
+    }
+
     public void Move_Pressed()
     {
         mapManager.ResetNodes();
         if(CanMove && turnManager.activeUnit != null)
         {
-            if(turnManager.activeUnit.GetComponent<Unit>().movementRemaining > 0)
+            Unit unit = turnManager.activeUnit.GetComponent<Unit>();
+            
+            if(unit.actionsRemaining > 0 && unit.movementRemaining == 0)
+            {
+                unit.actionsRemaining -= 1;
+                unit.movementRemaining = unit.speed;
+            }
+            if(unit.movementRemaining > 0)
             {
                 state = "move";
-                pathfinder.BFS(turnManager.activeUnit.GetComponent<Unit>().pos,turnManager.activeUnit.GetComponent<Unit>().movementRemaining,true);
+                pathfinder.BFS(unit.pos,unit.movementRemaining,true);
             }
         }
         else if(CanMove && UnitSelected && !selectedUnit.GetComponent<Unit>().takenTurn)
         {
-            state = "move";
-            pathfinder.BFS(selectedUnit.GetComponent<Unit>().pos,selectedUnit.GetComponent<Unit>().movementRemaining,true);
+            Unit unit = selectedUnit.GetComponent<Unit>();
+
+            if(unit.actionsRemaining > 0 && unit.movementRemaining == 0)
+            {
+                unit.actionsRemaining -= 1;
+                unit.movementRemaining = unit.speed;
+            }
+            if(unit.movementRemaining > 0)
+            {
+                state = "move";
+                pathfinder.BFS(unit.pos,unit.movementRemaining,true);
+            }
         }
     }
 
@@ -586,6 +740,40 @@ public class UnitController : MonoBehaviour
         {
             mapManager.MarkTilesInRange(selectedUnit.GetComponent<Unit>().pos,selectedUnit.GetComponent<Unit>().LongAttackRange);
             state = "shoot";
+        }
+    }
+
+    public void EditUnitPressed()
+    {
+        if(CanMove && turnManager.activeUnit != null)
+        {
+            Unit activeUnit = turnManager.activeUnit.GetComponent<Unit>();
+
+            if(!activeUnit.canEdit && activeUnit.actionsRemaining > 0)
+            {
+                activeUnit.actionsRemaining -= 1;
+                activeUnit.canEdit = true;
+            }
+            
+            if(camera.inspectedUnit == null)
+            {
+                camera.DisplayUnit(activeUnit);
+            }
+        }
+        else if(CanMove && UnitSelected && !selectedUnit.GetComponent<Unit>().takenTurn)
+        {
+            Unit activeUnit = selectedUnit.GetComponent<Unit>();
+
+            if(!activeUnit.canEdit && activeUnit.actionsRemaining > 0)
+            {
+                activeUnit.actionsRemaining -= 1;
+                activeUnit.canEdit = true;
+            }
+            
+            if(camera.inspectedUnit == null)
+            {
+                camera.DisplayUnit(activeUnit);
+            }
         }
     }
 

@@ -2,8 +2,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using UnityEngine.SceneManagement;
-using Unity.VisualScripting;
-using UnityEditor.Overlays;
 
 public class GlobalData : MonoBehaviour
 {
@@ -11,7 +9,8 @@ public class GlobalData : MonoBehaviour
 
     //Important boolean to tell scripts to allow the load function to handle initialization instead of auto generating objects.
     //EX: levels automatically generate enemy units and their loadouts but we dont want that to happen when loading a gamestate.
-    public bool loadingData;
+    public bool loading;
+    public SaveData levelGenerationData;
 
     public List<Unit> playerUnits;
     public List<Equip> Inventory;
@@ -57,19 +56,29 @@ public class GlobalData : MonoBehaviour
         {
             itemIDDict.Add(item.itemID,item);
         }
+
+        levelGenerationData = null;
+
+        if(PlayerPrefs.HasKey("saveData"))
+        {
+            LoadGame();
+        }
     }
 
     void Update()
     {
         if(UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if(Time.timeScale != 0)
+            if(FindAnyObjectByType<CameraControl>().freeCam)
             {
-                CanvasScript.Instance.OpenPauseMenu();
-            }
-            else
-            {
-                CanvasScript.Instance.ClosePauseMenu();
+                if(Time.timeScale != 0)
+                {
+                    CanvasScript.Instance.OpenPauseMenu();
+                }
+                else
+                {
+                    CanvasScript.Instance.ClosePauseMenu();
+                }
             }
         }
     }
@@ -109,12 +118,14 @@ public class GlobalData : MonoBehaviour
         newSave.enemyGear.units = new List<InnerGearWrapper>();
         newSave.enemyPositions = new List<Vector2Int>();
         newSave.enemyTemplates = new List<int>();
+        newSave.enemyInitiatives = new List<int>();
 
         newSave.playerCount = 0;
         newSave.playerGear = new OuterGearWrapper();
         newSave.playerGear.units = new List<InnerGearWrapper>();
         newSave.playerPositions = new List<Vector2Int>();
         newSave.playerTemplates = new List<int>();
+        newSave.playerInitiatives = new List<int>();
 
         //Check if game is currently in a combat scene
         if(newSave.scene != "Hub")
@@ -154,6 +165,7 @@ public class GlobalData : MonoBehaviour
                 newSave.enemyGear.units.Add(savedGear);
                 newSave.enemyPositions.Add(enemy.pos);
                 newSave.enemyTemplates.Add(enemy.template.templateID);
+                newSave.enemyInitiatives.Add(enemy.initiative);
             }
         }
 
@@ -192,6 +204,7 @@ public class GlobalData : MonoBehaviour
             newSave.playerGear.units.Add(savedGear);
             newSave.playerPositions.Add(player.pos);
             newSave.playerTemplates.Add(player.template.templateID);
+            newSave.playerInitiatives.Add(player.initiative);
         }
 
 
@@ -204,34 +217,39 @@ public class GlobalData : MonoBehaviour
 
     public void LoadGame()
     {
+        LoadingScreenScript.Instance.Show();
+        CanvasScript.Instance.CloseAllDisplays(false);
+        
+
         SaveData loadedData;
 
         if(PlayerPrefs.HasKey("saveData"))
         {
             loadedData = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString("saveData"));
-            loadingData = true;
+            loading = true;
         }
         else
         {
             return;
         }
 
-        print(PlayerPrefs.GetString("saveData"));
+        //print(PlayerPrefs.GetString("saveData"));
 
         SceneManager.LoadScene("Hub");
 
         for (int i = 0; i < 4; i++)
         {
-            print(i);
+            //print(i);
             Unit curUnit = playerUnits[i];
             curUnit.gameObject.SetActive(false);
 
             if(loadedData.playerCount > i)
             {
                 curUnit.gameObject.SetActive(true);
+                curUnit.GetComponentInChildren<SkinnedMeshRenderer>().material = allyMat;
 
                 int j = 0;
-                print(loadedData.playerGear.units[i].items);
+                //print(loadedData.playerGear.units[i].items);
                 foreach(int itemID in loadedData.playerGear.units[i].items)
                 {
                     Equip toEquip = null;
@@ -243,27 +261,27 @@ public class GlobalData : MonoBehaviour
                     switch(j)
                     {
                         case 0:
-                            print("Check Armor");
+                            //print("Check Armor");
                             curUnit.EquipItem(toEquip,"Armor",false);
                             break;
                         case 1:
-                            print("Check LHand");
+                            //print("Check LHand");
                             curUnit.EquipItem(toEquip,"LHand",false);
                             break;
                         case 2:
-                            print("Check RHand");
+                            //print("Check RHand");
                             curUnit.EquipItem(toEquip,"RHand",false);
                             break;
                         case 3:
-                            print("Check Accessory1");
+                            //print("Check Accessory1");
                             curUnit.EquipItem(toEquip,"Accessory1",false);
                             break;
                         case 4:
-                            print("Check Accessory2");
+                            //print("Check Accessory2");
                             curUnit.EquipItem(toEquip,"Accessory2",false);
                             break;
                         case 5:
-                            print("Check Accessory3");
+                            //print("Check Accessory3");
                             curUnit.EquipItem(toEquip,"Accessory3",false);
                             break;
                     }
@@ -284,8 +302,45 @@ public class GlobalData : MonoBehaviour
         currency = loadedData.money;
 
 
+        if(loadedData.scene != "Hub")
+        {
+            CanvasScript.Instance.CombatSetup();
+            levelGenerationData = loadedData;
+            SceneManager.LoadScene(loadedData.scene);
+            /*
+            UnitController unitController = FindAnyObjectByType<UnitController>();
+            TurnManager turnManager = FindAnyObjectByType<TurnManager>();
+            TileContainerScript mapManager = FindAnyObjectByType<TileContainerScript>();
+
+            unitController.skipAutoGeneration = true;
+            mapManager.createGrid();
+
+            int i = 0;
+            foreach(Unit player in playerUnits)
+            {
+                player.transform.position = mapManager.GetWorldPositionFromPos(loadedData.playerPositions[i]);
+                unitController.friendlyUnits.Add(player);
+                player.initiative = loadedData.playerInitiatives[i];
+                player.Restart();
+                player.HideText();
+
+                i += 1;
+            }
+            for(i = 0;i < loadedData.enemyCount; i++)
+            {
+                unitController.SpawnEnemy(unitController.basicEnemy, loadedData.enemyPositions[i], loadedData.enemyGear.units[i].items, loadedData.enemyInitiatives[i]);
+            }
+
+            
+            turnManager.PopulateTurnOrder(unitController.friendlyUnits,unitController.enemyUnits);
+            turnManager.BeginCombat();
+            */
+        }
+
+
         
-        loadingData = false;
+        loading = false;
+        LoadingScreenScript.Instance.Hide();
     }
 
     public void CloseGame()
@@ -295,21 +350,21 @@ public class GlobalData : MonoBehaviour
             SaveGame();
         }
 
-        //#if UNITY_EDITOR
+        #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
-        //#else
-            //Application.Quit();
-        //#endif
+        #else
+            Application.Quit();
+        #endif
     }
 
 
 
     public Equip IDtoItem(int ID)
     {
-        print(itemIDDict);
+        //print(itemIDDict);
         if(itemIDDict.ContainsKey(ID))
         {
-            print(itemIDDict[ID]);
+            //print(itemIDDict[ID]);
             return itemIDDict[ID];    
         }
         print("failed to return");
@@ -332,7 +387,7 @@ public class GlobalData : MonoBehaviour
         return replacement;
     }
 
-    public (Equip replacement, bool succesful) EquipToSlot(Equip item, InventorySlot slot, Unit unit)
+    public (Equip replacement, bool succesful) EquipToSlot(Equip item, InventorySlot slot, Unit unit = null)
     {
         Equip replacement = null;
         bool succesful = false;
@@ -407,10 +462,10 @@ public class GlobalData : MonoBehaviour
 
         List<Vector3> anchors = new List<Vector3>()
         {
-          new Vector3(-2f, 1.2f, -1.5f),  
-          new Vector3(-.75f,1.2f,-2f),
-          new Vector3(.75f,1.2f,-2),
-          new Vector3(2f,1.2f,-1.5f)
+          new Vector3(-2f, 1.5f, -1.5f),  
+          new Vector3(-.75f,1.5f,-2f),
+          new Vector3(.75f,1.5f,-2),
+          new Vector3(2f,1.5f,-1.5f)
         };
         int i = 0;
         foreach(Unit unit in GetComponentsInChildren<Unit>())

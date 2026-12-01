@@ -66,7 +66,20 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
             {
                 if(RectTransformUtility.RectangleContainsScreenPoint(iSlot.gameObject.GetComponent<RectTransform>(), point, Camera.current))
                 {
-                    (Equip, bool) returnData = GlobalData.Instance.EquipToSlot(item,iSlot,EquipUI.Instance.selectedUnit);
+                    print(item);
+                    print(iSlot);
+                    print(EquipUI.Instance);
+
+                    (Equip, bool) returnData;
+
+                    if(EquipUI.Instance.selectedUnit != null)
+                    {
+                        returnData = GlobalData.Instance.EquipToSlot(item,iSlot,EquipUI.Instance.selectedUnit);
+                    }
+                    else
+                    {
+                        returnData = GlobalData.Instance.EquipToSlot(item,iSlot);
+                    }
                     
                     if(returnData.Item2)
                     {

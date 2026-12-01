@@ -7,6 +7,6 @@ public class CombatButton : MonoBehaviour
     public void OnClick()
     {
         int random = Random.Range(1, 5); 
-        GlobalData.Instance.CombatSetup($"Level{1}");
+        GlobalData.Instance.CombatSetup($"Level{random}");
     }
 }

@@ -16,7 +16,7 @@ public class TurnManager : MonoBehaviour
     //Determines if any friendly unit is currently taking their turn
     public bool turnActive = false;
     public List<Unit> turnOrder = new List<Unit>();
-    private int turnIncrement = 0;
+    public int turnIncrement = 0;
 
     [SerializeField] GameObject initiativeBlock;
 
@@ -47,6 +47,8 @@ public class TurnManager : MonoBehaviour
 
         turnOrder.Sort((u1, u2) => u1.initiative.CompareTo(u2.initiative));
 
+        CanvasScript.Instance.ClearInitiative();
+
         foreach(Unit unit in turnOrder)
         {
             AddInitiativeBlock(unit.transform);
@@ -63,6 +65,7 @@ public class TurnManager : MonoBehaviour
             canvas.SetTurnText("Player Turn");
             canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
             canvas.BlockTurnButton();
+            turnOrder[0].ActivateArrow();
         }
         else
         {
@@ -101,7 +104,7 @@ public class TurnManager : MonoBehaviour
     public void beginPlayerTurn()
     {
         canvas.SetDirectionText("Use all actions or click 'end turn'");
-        canvas.UnblockTurnButton();
+        //canvas.UnblockTurnButton();
 
         if(unitController.UnitSelected && playerTurn)
         {
@@ -134,7 +137,6 @@ public class TurnManager : MonoBehaviour
     public void endTurn()
     {
         canvas.BlockAllButtons();
-        canvas.BlockTurnButton();
         turnIncrement += 1;
 
 
@@ -162,12 +164,15 @@ public class TurnManager : MonoBehaviour
                     turnRemaining = true;
                 }
             }
+
+            turnOrder[turnIncrement].ActivateArrow();
             if(turnRemaining)
             {
                 playerTurn = true;
                 canvas.SetTurnText("Player Turn");
                 canvas.SetDirectionText("Perform an action with a unit to begin it's turn");
 
+                /*
                 if(unitController.selectedUnit != null)
                 {
                     if(!unitController.selectedUnit.GetComponent<Unit>().takenTurn)
@@ -175,6 +180,7 @@ public class TurnManager : MonoBehaviour
                         canvas.UnblockAllButtons();
                     }
                 }
+                */
             }
             else
             {

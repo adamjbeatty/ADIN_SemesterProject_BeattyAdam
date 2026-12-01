@@ -6,6 +6,7 @@ using Unity.Burst.Intrinsics;
 using Unity.VisualScripting;
 //using UnityEditor.UI;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Unit : MonoBehaviour
 {
@@ -19,6 +20,9 @@ public class Unit : MonoBehaviour
     private int armor;
     public bool inBattle;
     [SerializeField] Transform healthBar;
+    [SerializeField] Transform healthBarLayoutGroup;
+    [SerializeField] TextMeshProUGUI healthText;
+    [SerializeField] GameObject healthSegment;
     [SerializeField] Transform arrow;
     [SerializeField] Transform infoText;
     [SerializeField] Transform orthoDisplayPoint;
@@ -39,6 +43,9 @@ public class Unit : MonoBehaviour
     [SerializeField] Transform HeadAnchor;
     [SerializeField] GameObject Armature;
     [SerializeField] Material itemMat;
+
+    [SerializeField] GameObject damageNumber;
+
     public Transform OrthoDisplayPoint { get { return orthoDisplayPoint;}}
     [SerializeField] Transform perspDisplayPoint;
     public Transform PerspDisplayPoint { get { return perspDisplayPoint;}}
@@ -81,6 +88,8 @@ public class Unit : MonoBehaviour
     }
     void Start()
     {
+        HideHealth();
+        HideText();
         StartCoroutine(Init());
         animator = GetComponentInChildren<Animator>();
     }
@@ -88,6 +97,7 @@ public class Unit : MonoBehaviour
     private IEnumerator Init()
     {
         UpdateStats();
+        buildHealthBar();
         if(transform.CompareTag("Enemy"))
         {
             ResetTurn();
@@ -119,7 +129,7 @@ public class Unit : MonoBehaviour
 
             mapManager.BlockNode(pos);
 
-            healthBar.GetComponentInChildren<TextMeshPro>().text = health.ToString();
+            healthText.text = health.ToString();
         }
     }
     void Update()
@@ -132,9 +142,21 @@ public class Unit : MonoBehaviour
             }
             else
             {
-                infoText.GetComponentInChildren<TextMeshPro>().text = "Has taken turn this round.";
+                infoText.GetComponentInChildren<TextMeshPro>().text = "This unit has already taken it's turn";
             }
         }
+        else
+        {
+            if(!takenTurn)
+            {
+                infoText.GetComponentInChildren<TextMeshPro>().text = $"Movement: {movementRemaining}";
+            }
+            else
+            {
+                infoText.GetComponentInChildren<TextMeshPro>().text = "This unit has already taken it's turn";
+            }
+        }
+    
     }
 
     public void AssignAnimatorValue(string name, bool value)
@@ -200,6 +222,12 @@ public class Unit : MonoBehaviour
             endDamage -= armor;
             endDamage = (int)(endDamage * (1 - damageReduction));
         }
+
+        Vector3 offset = UnityEngine.Random.insideUnitSphere * 0.5f;
+
+        GameObject damageDisplay = Instantiate(damageNumber);
+        damageDisplay.transform.position = HeadAnchor.transform.position + offset;
+        damageDisplay.GetComponent<TMP_Text>().text = endDamage.ToString();
         
         if((health - endDamage) > 0)
         {
@@ -242,21 +270,70 @@ public class Unit : MonoBehaviour
     public void SetHealth(int value)
     {
         health = value;
-        healthBar.GetComponentInChildren<TextMeshPro>().text = value.ToString();
-        SpriteRenderer[] rendererArray = healthBar.GetComponentsInChildren<SpriteRenderer>();
-        foreach(SpriteRenderer Rend in rendererArray)
+
+        if(health > startingHealth)
         {
-            if(Rend.gameObject.CompareTag("ScalableHP"))
+            health = startingHealth;
+            buildHealthBar();
+        }
+
+        healthText.text = health.ToString();
+        //SpriteRenderer[] rendererArray = healthBar.GetComponentsInChildren<SpriteRenderer>();
+        int i = 0;
+        foreach(Transform segment in healthBarLayoutGroup)
+        {
+            if (i > 0)
             {
-                Rend.size = new UnityEngine.Vector2((float)(0.96 * ((float)health / startingHealth)),Rend.size.y);
+                segment.GetComponent<Image>().color = new Color32(0,0,0,255);
+            }
+            i += 1;
+        }
+        for(i = 0; i < (((health - 1) / 25) + 1); i++)
+        {
+            healthBarLayoutGroup.GetChild(i + 1).GetComponent<Image>().color = new Color32(224,41,41,255);
+        }
+    }
+
+    public void buildHealthBar()
+    {
+        List<GameObject> deletedObjects = new List<GameObject>();
+        foreach(Transform child in healthBarLayoutGroup)
+        {
+            if(child.CompareTag("HealthSegment"))
+            {
+                deletedObjects.Add(child.gameObject);
+                Destroy(child.gameObject);
             }
         }
+        foreach(GameObject obj in deletedObjects)
+        {
+            obj.transform.SetParent(null);
+        }
+
+        int maxHP = 0;
+
+        if(startingHealth > health)
+        {
+            maxHP = startingHealth;
+        }
+        else
+        {
+            maxHP = health;
+        }
+
+        for(int i = 0; i < (((maxHP - 1) / 25) + 1); i++)
+        {
+            GameObject newSegment = Instantiate(healthSegment);
+            newSegment.transform.SetParent(healthBarLayoutGroup,false);
+        }
+
+        healthText.text = template.health.ToString();
     }
 
     public void ResetTurn()
     {
         actionsRemaining = actions;
-        movementRemaining = speed;
+        movementRemaining = 0;
         canEdit = false;
     }
 
@@ -511,6 +588,7 @@ public class Unit : MonoBehaviour
         }
         
         ResetModels();
+        UpdateStats();
         return returnVal;
         
     }
@@ -713,8 +791,6 @@ public class Unit : MonoBehaviour
             }
 
             GameObject newModel = Instantiate(model, transAnchor);
-            print(model);
-            print(anchor);
             newModel.transform.SetPositionAndRotation(transAnchor.position, transAnchor.rotation);
             if(invert)
             {
@@ -733,6 +809,7 @@ public class Unit : MonoBehaviour
 
     public void UpdateStats()
     {
+        print("Updating Stats");
         startingHealth = template.health;
         speed = template.speed;
         armor = template.damageReduction;
@@ -788,6 +865,11 @@ public class Unit : MonoBehaviour
         {
             longAttackRange = template.LongRange;
             longAttackDamage += template.longDamage;
+        }
+
+        if(health > startingHealth)
+        {
+            SetHealth(health);
         }
     }
 

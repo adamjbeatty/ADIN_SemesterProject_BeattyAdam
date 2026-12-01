@@ -4,6 +4,7 @@ using TMPro;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class CanvasScript : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] Transform moveButton;
     [SerializeField] Transform meleeButton;
     [SerializeField] Transform shootButton;
+    [SerializeField] Transform editUnitButton;
     [SerializeField] Transform turnButton;
     [SerializeField] GameObject combatButton;
 
@@ -31,6 +33,9 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] GameObject PMMain;
     [SerializeField] GameObject PMSettings;
 
+    [SerializeField] GameObject saveButton;
+    [SerializeField] GameObject loadButton;
+
     [SerializeField] GameObject ActionPanal;
 
     [SerializeField] Transform Initiative;
@@ -40,8 +45,10 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] GameObject TextBlock;
     [SerializeField] List<Equip> testLoot;
 
+    public GameObject EquipDisplayButton;
 
-    private Unit displayedUnit;
+
+    public Unit displayedUnit;
     private float pausedTimeScale;
 
 
@@ -87,17 +94,18 @@ public class CanvasScript : MonoBehaviour
     public void CombatSetup()
     {
         Initiative.gameObject.SetActive(true);
-        foreach(Transform child in Initiative.transform)
-        {
-            Destroy(child.gameObject);
-        }
+        ClearInitiative();
+
         ActionPanal.SetActive(true);
         combatButton.SetActive(false);
         BlockAllButtons();
+        BlockTurnButton();
         CloseEquipDisplay();
         CloseInventoryDisplay();
         HideSelectionBar();
         CloseCurrencyDisplay();
+
+        EquipDisplayButton.GetComponent<Button>().interactable = true;
     }
     public void HubSetup()
     {
@@ -107,6 +115,17 @@ public class CanvasScript : MonoBehaviour
         Initiative.gameObject.SetActive(false);
         ActionPanal.SetActive(false);
         combatButton.SetActive(true);
+
+        EquipDisplayButton.GetComponent<Button>().interactable = true;
+    }
+
+
+    public void ClearInitiative()
+    {
+        foreach(Transform child in Initiative.transform)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     public void ConnectButtons(UnitController controllerScript, TurnManager turnScript)
@@ -114,7 +133,8 @@ public class CanvasScript : MonoBehaviour
         moveButton.GetComponent<Button>().onClick.AddListener(controllerScript.Move_Pressed);
         meleeButton.GetComponent<Button>().onClick.AddListener(controllerScript.melee_Pressed);
         shootButton.GetComponent<Button>().onClick.AddListener(controllerScript.Shoot_Pressed);
-        turnButton.GetComponent<Button>().onClick.AddListener(turnScript.endTurn);
+        turnButton.GetComponent<Button>().onClick.AddListener(controllerScript.Turn_Pressed);
+        editUnitButton.GetComponent<Button>().onClick.AddListener(controllerScript.EditUnitPressed);
     }
 
 
@@ -124,23 +144,29 @@ public class CanvasScript : MonoBehaviour
         moveButton.GetComponent<Button>().interactable = false;
         meleeButton.GetComponent<Button>().interactable = false;
         shootButton.GetComponent<Button>().interactable = false;
+        turnButton.GetComponent<Button>().interactable = false;
+        editUnitButton.GetComponent<Button>().interactable = false;
     }
     public void BlockMoveButton()
     {
-        shootButton.GetComponent<Button>().interactable = false;
+        moveButton.GetComponent<Button>().interactable = false;
     }
     public void BlockMeleeButton()
     {
-        shootButton.GetComponent<Button>().interactable = false;
+        meleeButton.GetComponent<Button>().interactable = false;
     }
     public void BlockShootButton()
     {
         shootButton.GetComponent<Button>().interactable = false;
     }
+    public void BlockEditButton()
+    {
+        editUnitButton.GetComponent<Button>().interactable = false;
+    }
     public void BlockTurnButton()
     {
-        shootButton.GetComponent<Button>().interactable = false;
-        turnButton.gameObject.SetActive(false);
+        turnButton.GetComponent<Button>().interactable = false;
+        //turnButton.gameObject.SetActive(false);
     }
 
 
@@ -152,23 +178,29 @@ public class CanvasScript : MonoBehaviour
         moveButton.GetComponent<Button>().interactable = true;
         meleeButton.GetComponent<Button>().interactable = true;
         shootButton.GetComponent<Button>().interactable = true;
+        turnButton.GetComponent<Button>().interactable = true;
+        editUnitButton.GetComponent<Button>().interactable = true;
     }
     public void UnblockMoveButton()
     {
-        shootButton.GetComponent<Button>().interactable = true;
+        moveButton.GetComponent<Button>().interactable = true;
     }
     public void UnblockMeleeButton()
     {
-        shootButton.GetComponent<Button>().interactable = true;
+        meleeButton.GetComponent<Button>().interactable = true;
     }
     public void UnblockShootButton()
     {
         shootButton.GetComponent<Button>().interactable = true;
     }
+    public void UnblockEditButton()
+    {
+        editUnitButton.GetComponent<Button>().interactable = true;
+    }
     public void UnblockTurnButton()
     {
-        shootButton.GetComponent<Button>().interactable = true;
-        turnButton.gameObject.SetActive(true);
+        turnButton.GetComponent<Button>().interactable = true;
+        //turnButton.gameObject.SetActive(true);
     }
 
 
@@ -296,8 +328,20 @@ public class CanvasScript : MonoBehaviour
         {
             Camera.main.GetComponent<CameraControl>().Reset();
         }
+
+        if(finalInventory)
+        {
+            finalInventory = false;
+            RetrievalUI.Instance.items = new List<Equip>();
+            RetrievalUI.Instance.ClearSlots();
+            GlobalData.Instance.HubSetup();
+        }
     }
 
+    public void EnableLoad()
+    {
+        loadButton.GetComponent<Button>().interactable = true;
+    }
 
     public void OpenPauseMenu()
     {
@@ -306,6 +350,24 @@ public class CanvasScript : MonoBehaviour
 
         PauseMenu.SetActive(true);
         SwapPMMain();
+
+        if(SceneManager.GetActiveScene().name == "Hub")
+        {
+            saveButton.GetComponent<Button>().interactable = true;
+        }
+        else
+        {
+            saveButton.GetComponent<Button>().interactable = false;       
+        }
+
+        if(PlayerPrefs.HasKey("saveData"))
+        {
+            loadButton.GetComponent<Button>().interactable = true;
+        }
+        else
+        {
+            loadButton.GetComponent<Button>().interactable = false;       
+        }
     }
 
     public void ClosePauseMenu()
