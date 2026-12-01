@@ -91,9 +91,9 @@ public class GlobalData : MonoBehaviour
         {
             Destroy(obj);
         }
-        PlayerPrefs.DeleteAll();
-        PlayerPrefs.Save();
-        SceneManager.LoadScene("Hub");
+        //PlayerPrefs.DeleteAll();
+        //PlayerPrefs.Save();
+        LoadingScreenScript.Instance.LoadScene("MainMenu");
     }
 
     public void SaveGame()
@@ -217,7 +217,6 @@ public class GlobalData : MonoBehaviour
 
     public void LoadGame()
     {
-        LoadingScreenScript.Instance.Show();
         CanvasScript.Instance.CloseAllDisplays(false);
         
 
@@ -235,7 +234,7 @@ public class GlobalData : MonoBehaviour
 
         //print(PlayerPrefs.GetString("saveData"));
 
-        SceneManager.LoadScene("Hub");
+        LoadingScreenScript.Instance.LoadScene("Hub");
 
         for (int i = 0; i < 4; i++)
         {
@@ -306,7 +305,7 @@ public class GlobalData : MonoBehaviour
         {
             CanvasScript.Instance.CombatSetup();
             levelGenerationData = loadedData;
-            SceneManager.LoadScene(loadedData.scene);
+            LoadingScreenScript.Instance.LoadScene(loadedData.scene);
             /*
             UnitController unitController = FindAnyObjectByType<UnitController>();
             TurnManager turnManager = FindAnyObjectByType<TurnManager>();
@@ -340,7 +339,6 @@ public class GlobalData : MonoBehaviour
 
         
         loading = false;
-        LoadingScreenScript.Instance.Hide();
     }
 
     public void CloseGame()
@@ -457,7 +455,7 @@ public class GlobalData : MonoBehaviour
 
     public void HubSetup()
     {
-        SceneManager.LoadScene("Hub");
+        LoadingScreenScript.Instance.LoadScene("Hub");
         CanvasScript.Instance.CloseAllDisplays(false);
 
         List<Vector3> anchors = new List<Vector3>()
@@ -494,6 +492,6 @@ public class GlobalData : MonoBehaviour
             unit.HideHealth();
         }
 
-        SceneManager.LoadScene(sceneName);
+        LoadingScreenScript.Instance.LoadScene(sceneName);
     }
 }

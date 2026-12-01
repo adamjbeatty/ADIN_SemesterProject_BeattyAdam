@@ -118,7 +118,7 @@ public class Unit : MonoBehaviour
             }
             */
 
-            yield return new WaitForEndOfFrame();
+            //yield return new WaitForEndOfFrame();
 
             mapManager = FindAnyObjectByType<TileContainerScript>();
             int x = (int)transform.position.x;
@@ -130,6 +130,7 @@ public class Unit : MonoBehaviour
             mapManager.BlockNode(pos);
 
             healthText.text = health.ToString();
+            yield return new WaitForEndOfFrame();
         }
     }
     void Update()
@@ -809,7 +810,6 @@ public class Unit : MonoBehaviour
 
     public void UpdateStats()
     {
-        print("Updating Stats");
         startingHealth = template.health;
         speed = template.speed;
         armor = template.damageReduction;

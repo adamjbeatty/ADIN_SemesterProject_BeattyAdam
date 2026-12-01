@@ -7,6 +7,10 @@ public class LoadTextAnimCode : MonoBehaviour
     [SerializeField] TMP_Text text;
     private int i = 10;
 
+    void Start()
+    {
+        Iterate();
+    }
     public void Iterate()
     {
         StartCoroutine("CoIterate");

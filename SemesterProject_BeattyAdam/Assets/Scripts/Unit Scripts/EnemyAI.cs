@@ -65,70 +65,73 @@ public class EnemyAI : MonoBehaviour
 
         foreach (Vector2Int pos in pathFinder.GetReachedTiles().Keys)
         {
-            int tempTileValue = 0;
-            int highestAttackValue = 0;
-            foreach (Unit friendly in unitController.friendlyUnits)
+            if(mapManager.AllTiles[pos].walkable)
             {
-
-                //Iterates through all posible attacks from tile to determine which is the best for the unit to make.
-
-                int tempMAttackValue = 0;
-                int tempRAttackValue = 0;
-                if(unitController.CheckLOS(pos, friendly.pos))
+                int tempTileValue = 0;
+                int highestAttackValue = 0;
+                foreach (Unit friendly in unitController.friendlyUnits)
                 {
-                    tempTileValue -= 1;
-                    float distance = Vector2Int.Distance(pos, friendly.pos);
 
-                    if(distance <= unitData.ShortAttackRange)
+                    //Iterates through all posible attacks from tile to determine which is the best for the unit to make.
+
+                    int tempMAttackValue = 0;
+                    int tempRAttackValue = 0;
+                    if(unitController.CheckLOS(pos, friendly.pos))
                     {
-                        tempMAttackValue = unitData.ShortAttackDamage + (int)distance;
-                        if(preferMelee)
-                        {
-                            tempMAttackValue *= 2;
-                        }
-                        if(friendly.health <= (friendly.startingHealth / 2))
-                        {
-                            tempMAttackValue += 5;
-                        }
+                        tempTileValue -= 1;
+                        float distance = Vector2Int.Distance(pos, friendly.pos);
 
-                        if(tempMAttackValue > highestAttackValue)
+                        if(distance <= unitData.ShortAttackRange)
                         {
-                            highestAttackValue = tempMAttackValue;
-                        }
-                        if(tempMAttackValue + tempTileValue > highestTileValue)
-                        {
-                            willMelee = true;
-                        }
+                            tempMAttackValue = unitData.ShortAttackDamage + (int)distance;
+                            if(preferMelee)
+                            {
+                                tempMAttackValue *= 2;
+                            }
+                            if(friendly.health <= (friendly.startingHealth / 2))
+                            {
+                                tempMAttackValue += 5;
+                            }
 
-                    }
-                    if (distance <= unitData.LongAttackRange)
-                    {
-                        tempRAttackValue = unitData.LongAttackDamage + (int)distance;
-                        if(!preferMelee)
-                        {
-                            tempRAttackValue *= 2;
-                        }
-                        if(friendly.health <= (friendly.startingHealth / 2))
-                        {
-                            tempRAttackValue += 5;
-                        }
+                            if(tempMAttackValue > highestAttackValue)
+                            {
+                                highestAttackValue = tempMAttackValue;
+                            }
+                            if(tempMAttackValue + tempTileValue > highestTileValue)
+                            {
+                                willMelee = true;
+                            }
 
-                        if(tempRAttackValue > highestAttackValue)
-                        {
-                            highestAttackValue = tempRAttackValue;
                         }
-                        if(tempRAttackValue + tempTileValue > highestTileValue)
+                        if (distance <= unitData.LongAttackRange)
                         {
-                            willMelee = false;
+                            tempRAttackValue = unitData.LongAttackDamage + (int)distance;
+                            if(!preferMelee)
+                            {
+                                tempRAttackValue *= 2;
+                            }
+                            if(friendly.health <= (friendly.startingHealth / 2))
+                            {
+                                tempRAttackValue += 5;
+                            }
+
+                            if(tempRAttackValue > highestAttackValue)
+                            {
+                                highestAttackValue = tempRAttackValue;
+                            }
+                            if(tempRAttackValue + tempTileValue > highestTileValue)
+                            {
+                                willMelee = false;
+                            }
                         }
                     }
                 }
-            }
 
-            if(highestTileValue < (tempTileValue + highestAttackValue))
-            {
-                highestTileValue = tempTileValue + highestAttackValue;
-                highestValueTile = pos;
+                if(highestTileValue < (tempTileValue + highestAttackValue))
+                {
+                    highestTileValue = tempTileValue + highestAttackValue;
+                    highestValueTile = pos;
+                }
             }
         }
 

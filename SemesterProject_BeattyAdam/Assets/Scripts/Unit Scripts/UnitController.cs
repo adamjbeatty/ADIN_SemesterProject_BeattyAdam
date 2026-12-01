@@ -158,6 +158,7 @@ public class UnitController : MonoBehaviour
     private IEnumerator SaveOnStart()
     {
         yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
 
         GlobalData.Instance.SaveGame();
     }
@@ -498,6 +499,11 @@ public class UnitController : MonoBehaviour
         {
             movement = speed;
         }
+        if(path.Count < movement)
+        {
+            movement = path.Count;
+        }
+
         for(int i = 1;i < movement; i++)
         {
             Vector3 startPos = unit.position;
@@ -505,6 +511,13 @@ public class UnitController : MonoBehaviour
             float travelPercent = 0f;
 
             unit.LookAt(endPos);
+
+            //immediatly kills movement if unit attempts to step into a blocked tile to prevent overlapping and refunds remaining movement
+            if(!mapManager.AllTiles[mapManager.GetPosFromWorldPosition(endPos)].walkable)
+            {
+                unit.GetComponent<Unit>().movementRemaining += (int)(movement - i - 1);
+                break;
+            }
 
             while(travelPercent < 1f)
             {

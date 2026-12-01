@@ -1,13 +1,16 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class LoadingScreenScript : MonoBehaviour
 {
     
     [SerializeField] GameObject BG;
     [SerializeField] GameObject image;
+    [SerializeField] Image slider;
     [SerializeField] LoadTextAnimCode text;
     [SerializeField] List<Sprite> displayImages;
 
@@ -36,11 +39,34 @@ public class LoadingScreenScript : MonoBehaviour
     {
         gameObject.SetActive(true);
         image.GetComponent<UnityEngine.UI.Image>().sprite = displayImages[UnityEngine.Random.Range(0,displayImages.Count)];
-        text.Iterate();
+        //text.Iterate();
     }
 
     public void Hide()
     {
         gameObject.SetActive(false);
+    }
+
+
+    public void LoadScene(string sceneName)
+    {
+        Show();
+        StartCoroutine(CoLoad(sceneName));
+    }
+
+    public IEnumerator CoLoad(string SceneName)
+    {
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(SceneName);
+
+        while (!operation.isDone)
+        {
+            float progress = Mathf.Clamp01(operation.progress / 0.9f);
+            
+            slider.fillAmount = progress;
+
+            yield return null;
+        }
+        Hide();
     }
 }
