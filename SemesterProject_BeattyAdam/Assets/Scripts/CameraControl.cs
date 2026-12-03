@@ -76,6 +76,7 @@ public class CameraControl : MonoBehaviour
 
     public static event Action OnClick;
     public static event Action OnRClick;
+    public static event Action OnFlyToEnd;
     
     
 
@@ -267,11 +268,36 @@ public class CameraControl : MonoBehaviour
     }
 
 
-    public IEnumerator FlyTo(Vector3 pos, Quaternion rotation, float zoom)
+    public IEnumerator FlyTo(Vector3 pos, Quaternion rotation, float zoom = -1f)
     {
         Vector3 startPos = transform.position;
         Quaternion startRot = transform.rotation;
-        float startZoom = transform.GetComponent<Camera>().orthographicSize;
+
+        float startZoom;
+        if(zoom != -1)
+        {
+            if(transform.GetComponent<Camera>().orthographic)
+            {
+                startZoom = transform.GetComponent<Camera>().orthographicSize;
+            }
+            else
+            {
+                startZoom = transform.GetComponent<Camera>().fieldOfView;
+            }
+        }
+        else
+        {
+            if(transform.GetComponent<Camera>().orthographic)
+            {
+                zoom = transform.GetComponent<Camera>().orthographicSize;
+            }
+            else
+            {
+                zoom = transform.GetComponent<Camera>().fieldOfView;
+            }
+            startZoom = zoom;
+        }
+
         float time = 0f;
 
         while(time < 1)
@@ -282,7 +308,15 @@ public class CameraControl : MonoBehaviour
             // Use SmoothStep for an elegant ease-in and ease-out effect
             t = Mathf.SmoothStep(0, 1, t);
 
-            transform.GetComponent<Camera>().orthographicSize = Mathf.Lerp(startZoom, zoom, t);
+            if(transform.GetComponent<Camera>().orthographic)
+            {
+                transform.GetComponent<Camera>().orthographicSize = Mathf.Lerp(startZoom, zoom, t);
+            }
+            else
+            {
+                transform.GetComponent<Camera>().fieldOfView = Mathf.Lerp(startZoom, zoom, t);
+            }
+
             transform.position = Vector3.Lerp(startPos, pos, t);
             transform.rotation = Quaternion.Slerp(startRot, rotation, t);
 
@@ -292,6 +326,11 @@ public class CameraControl : MonoBehaviour
         transform.GetComponent<Camera>().orthographicSize = zoom;
         transform.position = pos;
         transform.rotation = rotation;
+    }
+
+    public void FlyTo(Transform obj)
+    {
+        StartCoroutine(FlyTo(obj.position, obj.rotation));
     }
     
 

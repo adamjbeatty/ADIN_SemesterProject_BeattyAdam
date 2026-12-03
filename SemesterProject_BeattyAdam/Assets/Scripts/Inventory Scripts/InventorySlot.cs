@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using Unity.Mathematics;
+using TMPro;
 
 public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBeginDragHandler
 {
@@ -13,6 +14,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
     public Type type;
 
     public GameObject draggable;
+    public TextMeshProUGUI priceTag;
     private Image draggableSprite;
     private Vector2 offset;
     private bool succesfulDrag;
@@ -155,6 +157,16 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
 
             icon.sprite = item.sprite;
             icon.enabled = true;
+
+            if(slot == Slot.Shop)
+            {
+                priceTag.gameObject.SetActive(true);
+                priceTag.text = item.cost.ToString();
+            }
+            else
+            {
+                HideValue();
+            }
         }
         else
         {
@@ -168,6 +180,19 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
 
         icon.sprite = null;
         icon.enabled = false;
+
+        HideValue();
+    }
+
+    public void DisplaySellValue()
+    {
+        priceTag.gameObject.SetActive(true);
+        priceTag.text = (item.cost / 4).ToString();
+    }
+    public void HideValue()
+    {
+        priceTag.text = "";
+        priceTag.gameObject.SetActive(false);
     }
 
     public void OnClick()
@@ -182,6 +207,6 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
         }
     }
 
-    public enum Slot {Inventory, Armor, LHand, RHand, Accessory1, Accessory2, Accessory3, Retrieval};
+    public enum Slot {Inventory, Armor, LHand, RHand, Accessory1, Accessory2, Accessory3, Retrieval, Shop};
     public enum Type {Item, Unit};
 }

@@ -27,6 +27,8 @@ public class Equip : ScriptableObject
     public int actionMod;
     #endregion
 
+    public int cost;
+
     public List<Effect> effects;
 
     public enum Slot {Armor, Held, Accessory}

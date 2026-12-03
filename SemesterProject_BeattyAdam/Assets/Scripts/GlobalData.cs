@@ -26,6 +26,7 @@ public class GlobalData : MonoBehaviour
     public Material selectedMat;
     public Material enemyMat;
 
+    public List<Equip> shop;
     [SerializeField] List<Equip> allItems;
     private Dictionary<int, Equip> itemIDDict;
 

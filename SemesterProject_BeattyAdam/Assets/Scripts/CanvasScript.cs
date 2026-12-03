@@ -25,6 +25,7 @@ public class CanvasScript : MonoBehaviour
     public GameObject EquipmentDisplay;
     [SerializeField] GameObject InventoryDisplay;
     [SerializeField] GameObject RetreivalDisplay;
+    [SerializeField] GameObject ShopDisplay; 
     [SerializeField] GameObject SelectionBar;
     [SerializeField] StatsUI statsUI;
     [SerializeField] GameObject PopupMenu;
@@ -35,6 +36,10 @@ public class CanvasScript : MonoBehaviour
 
     [SerializeField] GameObject saveButton;
     [SerializeField] GameObject loadButton;
+
+
+    [SerializeField] GameObject ShopButton;
+    [SerializeField] GameObject LeaveShopButton;
 
     [SerializeField] GameObject ActionPanal;
 
@@ -98,6 +103,8 @@ public class CanvasScript : MonoBehaviour
 
         ActionPanal.SetActive(true);
         combatButton.SetActive(false);
+        ShopButton.SetActive(false);
+        LeaveShopButton.SetActive(false);
         BlockAllButtons();
         BlockTurnButton();
         CloseEquipDisplay();
@@ -112,6 +119,7 @@ public class CanvasScript : MonoBehaviour
         BlockAllButtons();
         CloseEquipDisplay();
         CloseInventoryDisplay();
+        ShopButton.SetActive(true);
         Initiative.gameObject.SetActive(false);
         ActionPanal.SetActive(false);
         combatButton.SetActive(true);
@@ -259,6 +267,7 @@ public class CanvasScript : MonoBehaviour
     public void OpenRetrievalDisplay()
     {
         CloseEquipDisplay();
+        CloseShopDisplay();
         if(RetreivalDisplay != null)
         {
             RetreivalDisplay.SetActive(true);
@@ -290,6 +299,7 @@ public class CanvasScript : MonoBehaviour
     public void OpenEquipDisplay(Unit unit)
     {
         CloseRetrievalDisplay();
+        CloseShopDisplay();
         if(EquipmentDisplay != null)
         {
             EquipmentDisplay.SetActive(true);
@@ -315,6 +325,34 @@ public class CanvasScript : MonoBehaviour
         }
     }
 
+    public void OpenShopDisplay()
+    {
+        CloseRetrievalDisplay();
+        CloseEquipDisplay();
+
+        ShopDisplay.SetActive(true);
+
+        List<InventorySlot> shopSlots = new List<InventorySlot>(ShopDisplay.GetComponentsInChildren<InventorySlot>());
+
+        foreach(InventorySlot slot in shopSlots)
+        {
+            slot.ClearSlot();
+        }
+
+        int i = 0;
+        foreach(Equip item in GlobalData.Instance.shop)
+        {
+            shopSlots[i].AddItem(item);
+        }
+    }
+
+    public void CloseShopDisplay()
+    {
+        ShopDisplay.SetActive(false);
+        PopupMenu.SetActive(false);
+
+    }
+
 
     public void CloseAllDisplays(bool reset)
     {
@@ -322,6 +360,7 @@ public class CanvasScript : MonoBehaviour
         CloseInventoryDisplay();
         CloseEquipDisplay();
         CloseRetrievalDisplay();
+        CloseShopDisplay();
         HideSelectionBar();
 
         if(reset)
@@ -335,6 +374,35 @@ public class CanvasScript : MonoBehaviour
             RetrievalUI.Instance.items = new List<Equip>();
             RetrievalUI.Instance.ClearSlots();
             GlobalData.Instance.HubSetup();
+        }
+    }
+
+
+    public void ClickShopButton()
+    {
+        combatButton.SetActive(false);
+    }
+
+    public void ClickLeaveShopButton()
+    {
+        combatButton.SetActive(false);
+    }
+
+    public void ShowSellValues()
+    {
+        foreach(InventorySlot iSlot in InventoryDisplay.GetComponentsInChildren<InventorySlot>())
+        {
+            if(iSlot.item != null)
+            {
+                iSlot.DisplaySellValue();
+            }
+        }
+    }
+    public void HideAllValues(GameObject parent)
+    {
+        foreach(InventorySlot iSlot in parent.GetComponentsInChildren<InventorySlot>())
+        {
+            iSlot.DisplaySellValue();
         }
     }
 

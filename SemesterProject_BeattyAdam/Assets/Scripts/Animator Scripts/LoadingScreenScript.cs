@@ -39,7 +39,6 @@ public class LoadingScreenScript : MonoBehaviour
     {
         gameObject.SetActive(true);
         image.GetComponent<UnityEngine.UI.Image>().sprite = displayImages[UnityEngine.Random.Range(0,displayImages.Count)];
-        //text.Iterate();
     }
 
     public void Hide()
@@ -67,6 +66,7 @@ public class LoadingScreenScript : MonoBehaviour
 
             yield return null;
         }
+        yield return new WaitForSeconds(0.5f);
         Hide();
     }
 }
