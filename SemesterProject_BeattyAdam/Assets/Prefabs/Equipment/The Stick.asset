@@ -29,4 +29,5 @@ MonoBehaviour:
   meleeDamage: 200
   speedMod: 50
   actionMod: 5
+  cost: 99999
   effects: []

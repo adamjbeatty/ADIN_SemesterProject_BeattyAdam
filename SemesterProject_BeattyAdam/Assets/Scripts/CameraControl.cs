@@ -9,6 +9,7 @@ using NUnit.Framework.Internal;
 using UnityEngine.Rendering.Universal;
 using Unity.VisualScripting;
 using System.Linq;
+using UnityEngine.UIElements;
 
 public class CameraControl : MonoBehaviour
 {
@@ -314,7 +315,7 @@ public class CameraControl : MonoBehaviour
             }
             else
             {
-                transform.GetComponent<Camera>().fieldOfView = Mathf.Lerp(startZoom, zoom, t);
+                //transform.GetComponent<Camera>().fieldOfView = Mathf.Lerp(startZoom, zoom, t);
             }
 
             transform.position = Vector3.Lerp(startPos, pos, t);
@@ -326,6 +327,8 @@ public class CameraControl : MonoBehaviour
         transform.GetComponent<Camera>().orthographicSize = zoom;
         transform.position = pos;
         transform.rotation = rotation;
+
+        OnFlyToEnd?.Invoke();
     }
 
     public void FlyTo(Transform obj)
@@ -348,7 +351,7 @@ public class CameraControl : MonoBehaviour
 
     public void Reset()
     {
-        if(!controlLock)
+        if(!controlLock && truePos != transform.position)
         {
             inspectedUnit = null;
             StartCoroutine(CoReset());

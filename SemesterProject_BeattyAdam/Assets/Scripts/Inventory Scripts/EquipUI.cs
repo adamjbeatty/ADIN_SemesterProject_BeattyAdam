@@ -25,15 +25,14 @@ public class EquipUI : MonoBehaviour
         }
 
         Instance = this;
-
-        
     }
 
     void Start()
     {
         canvas = FindAnyObjectByType<CanvasScript>();
-        populateSlots();
         canvas.CloseEquipDisplay();
+        
+        populateSlots();
     }
 
     public void populateSlots()

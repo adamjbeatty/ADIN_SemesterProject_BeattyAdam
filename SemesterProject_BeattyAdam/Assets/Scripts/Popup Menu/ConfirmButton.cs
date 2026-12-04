@@ -39,5 +39,9 @@ public class ConfirmButton : MenuButtonScript
             menu.selectedSlot.ClearSlot();
             menu.CloseMenu();
         }
+        else if(menu.confirmType == "Sell")
+        {
+            
+        }
     }
 }

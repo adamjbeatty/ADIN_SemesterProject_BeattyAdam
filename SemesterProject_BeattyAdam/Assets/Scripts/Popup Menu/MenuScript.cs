@@ -27,6 +27,8 @@ public class MenuScript : MonoBehaviour
     public GameObject destroyButton;
     public GameObject relieveButton;
     public GameObject ConfirmButton;
+    public GameObject sellButton;
+    public GameObject purchaseButton;
 
     //public TextMeshProUGUI nameTXT;
     //public TextMeshProUGUI descTXT;
@@ -62,7 +64,7 @@ public class MenuScript : MonoBehaviour
 
         if(slot.slot == InventorySlot.Slot.Inventory)
         {
-            if(EquipUI.Instance.selectedUnit != null)
+            if(EquipUI.Instance.selectedUnit != null && CanvasScript.Instance.hubCamTarget != "Shop" && CanvasScript.Instance.hubCamTarget != "Main")
             {
                 switch(item.slot)
                 {
@@ -77,11 +79,20 @@ public class MenuScript : MonoBehaviour
                         break;
                 }
             }
+
+            if(CanvasScript.Instance.hubCamTarget == "Shop")
+            {
+                sellButton.SetActive(true);
+            }
         }
         else if(slot.slot == InventorySlot.Slot.Retrieval)
         {
             //destroyButton.SetActive(true);
             collect.SetActive(true);
+        }
+        else if(slot.slot == InventorySlot.Slot.Shop)
+        {
+            purchaseButton.SetActive(true);
         }
         else
         {

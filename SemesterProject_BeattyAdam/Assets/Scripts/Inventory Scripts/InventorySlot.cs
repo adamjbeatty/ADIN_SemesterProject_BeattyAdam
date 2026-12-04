@@ -163,6 +163,10 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                 priceTag.gameObject.SetActive(true);
                 priceTag.text = item.cost.ToString();
             }
+            else if(CanvasScript.Instance.hubCamTarget == "Shop" && slot == Slot.Inventory)
+            {
+                DisplaySellValue();
+            }
             else
             {
                 HideValue();
@@ -186,8 +190,15 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
 
     public void DisplaySellValue()
     {
-        priceTag.gameObject.SetActive(true);
-        priceTag.text = (item.cost / 4).ToString();
+        if(item != null)
+        {
+            priceTag.gameObject.SetActive(true);
+            priceTag.text = (item.cost / 4).ToString();
+        }
+        else
+        {
+            HideValue();
+        }
     }
     public void HideValue()
     {
@@ -204,6 +215,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
         if(item != null)
         {
             stats.DisplayData(item);
+
+            if(slot == Slot.Shop)
+            {
+                ShopUI.Instance.SetText(item);
+            }
         }
     }
 

@@ -21,11 +21,13 @@ public class Hub : MonoBehaviour
     {
         CameraControl.OnClick += Click;
         CameraControl.OnRClick += RClick;
+        CameraControl.OnFlyToEnd += CamMoveEnded;
     }
     private void OnDisable()
     {
         CameraControl.OnClick -= Click;
         CameraControl.OnRClick -= RClick;
+        CameraControl.OnFlyToEnd -= CamMoveEnded;
     }
 
 
@@ -43,7 +45,35 @@ public class Hub : MonoBehaviour
 
     private void RClick()
     {
-        camera.Reset();
+        if(camera.inspectedUnit != null)
+        {
+            camera.Reset();
+        }
+    }
+
+    private void CamMoveEnded()
+    {
+        if(CanvasScript.Instance.hubCamTarget == "Main")
+        {
+            CanvasScript.Instance.ShopButton.SetActive(true);
+            CanvasScript.Instance.combatButton.SetActive(true);
+        }
+        else if(CanvasScript.Instance.hubCamTarget == "Shop")
+        {
+            CanvasScript.Instance.LeaveShopButton.SetActive(true);
+            CanvasScript.Instance.OpenCurrencyDisplay();
+
+            CanvasScript.Instance.OpenInventoryDisplay();
+            CanvasScript.Instance.OpenShopDisplay();
+            ShopUI.Instance.PopulateSlots();
+            CanvasScript.Instance.ShowSellValues();
+
+            CanvasScript.Instance.HideSelectionBar();
+        }
+        else
+        {
+            
+        }
     }
 
 

@@ -469,7 +469,6 @@ public class GlobalData : MonoBehaviour
         int i = 0;
         foreach(Unit unit in GetComponentsInChildren<Unit>())
         {
-            CanvasScript.Instance.HubSetup();
             unit.inBattle = false;
             unit.canEdit = true;
             unit.Restart();
@@ -482,6 +481,9 @@ public class GlobalData : MonoBehaviour
 
             i += 1;
         }
+
+        CanvasScript.Instance.HubSetup();
+        ShopUI.Instance.items = ShopPool(10);
     }
 
     public void CombatSetup(string sceneName)
@@ -494,5 +496,17 @@ public class GlobalData : MonoBehaviour
         }
 
         LoadingScreenScript.Instance.LoadScene(sceneName);
+    }
+
+    public List<Equip> ShopPool(int size)
+    {
+        List<Equip> returnList = new List<Equip>();
+
+        for(int i = 0; i < size; i++)
+        {
+            returnList.Add(allItems[UnityEngine.Random.Range(0,allItems.Count)]);
+        }
+
+        return returnList;
     }
 }

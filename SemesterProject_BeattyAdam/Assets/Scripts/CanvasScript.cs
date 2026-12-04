@@ -9,6 +9,10 @@ using UnityEngine.SceneManagement;
 public class CanvasScript : MonoBehaviour
 {
     public bool finalInventory = false;
+    public string hubCamTarget;
+
+    public Transform HubMainAnchor;
+    public Transform HubShopAnchor;
 
 
     [SerializeField] Transform moveButton;
@@ -16,7 +20,7 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] Transform shootButton;
     [SerializeField] Transform editUnitButton;
     [SerializeField] Transform turnButton;
-    [SerializeField] GameObject combatButton;
+    public GameObject combatButton;
 
     [SerializeField] Transform turnText;
     [SerializeField] Transform directionText;
@@ -38,8 +42,8 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] GameObject loadButton;
 
 
-    [SerializeField] GameObject ShopButton;
-    [SerializeField] GameObject LeaveShopButton;
+    public GameObject ShopButton;
+    public GameObject LeaveShopButton;
 
     [SerializeField] GameObject ActionPanal;
 
@@ -75,8 +79,14 @@ public class CanvasScript : MonoBehaviour
 
     void Start()
     {
-        CloseCurrencyDisplay();
+        //CloseAllDisplays(false);
         HideSelectionBar();
+        //CloseShopDisplay();
+        LeaveShopButton.SetActive(false);
+        CloseCurrencyDisplay();
+        ShopUI.Instance.PopulateSlots(GlobalData.Instance.ShopPool(10));
+        hubCamTarget = "Main";
+        //HubSetup();
     }
 
     void Update()
@@ -111,6 +121,10 @@ public class CanvasScript : MonoBehaviour
         CloseInventoryDisplay();
         HideSelectionBar();
         CloseCurrencyDisplay();
+        LeaveShopButton.SetActive(false);
+        ShopButton.SetActive(false);
+
+        hubCamTarget = "N/A";
 
         EquipDisplayButton.GetComponent<Button>().interactable = true;
     }
@@ -119,12 +133,19 @@ public class CanvasScript : MonoBehaviour
         BlockAllButtons();
         CloseEquipDisplay();
         CloseInventoryDisplay();
+        CloseRetrievalDisplay();
+        CloseShopDisplay();
         ShopButton.SetActive(true);
         Initiative.gameObject.SetActive(false);
         ActionPanal.SetActive(false);
         combatButton.SetActive(true);
+        LeaveShopButton.SetActive(false);
+        ShopButton.SetActive(true);
+
+        hubCamTarget = "Main";
 
         EquipDisplayButton.GetComponent<Button>().interactable = true;
+        ShopUI.Instance.PopulateSlots(GlobalData.Instance.ShopPool(10));
     }
 
 
@@ -380,12 +401,23 @@ public class CanvasScript : MonoBehaviour
 
     public void ClickShopButton()
     {
+        CloseAllDisplays(false);
         combatButton.SetActive(false);
+        ShopButton.SetActive(false);
+        hubCamTarget = "Shop";
+
+        Camera.main.GetComponent<CameraControl>().FlyTo(HubShopAnchor);
     }
 
     public void ClickLeaveShopButton()
     {
+        CloseAllDisplays(false);
         combatButton.SetActive(false);
+        LeaveShopButton.SetActive(false);
+        hubCamTarget = "Main";
+        HideAllValues(InventoryDisplay);
+
+        Camera.main.GetComponent<CameraControl>().FlyTo(HubMainAnchor);
     }
 
     public void ShowSellValues()

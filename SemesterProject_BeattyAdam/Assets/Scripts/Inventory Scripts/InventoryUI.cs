@@ -28,6 +28,7 @@ public class InventoryUI : MonoBehaviour
         }
 
         Instance = this;
+
     }
     void Start()
     {
@@ -40,6 +41,7 @@ public class InventoryUI : MonoBehaviour
         }
 
         PopulateInventory();
+
 
         canvas.CloseInventoryDisplay();
         

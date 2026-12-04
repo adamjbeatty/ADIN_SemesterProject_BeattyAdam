@@ -22,6 +22,7 @@ public class RetrievalUI : MonoBehaviour
         }
 
         Instance = this;
+
     }
     void Start()
     {

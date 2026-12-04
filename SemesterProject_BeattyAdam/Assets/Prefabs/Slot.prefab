@@ -248,6 +248,7 @@ MonoBehaviour:
   slot: 0
   type: 0
   draggable: {fileID: 4520533253995499676, guid: 44c5cc82fc5d05f46bdc349cdc33756a, type: 3}
+  priceTag: {fileID: 3521314442774288466}
   testItem: {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
   menu: {fileID: 0}
   stats: {fileID: 0}
@@ -374,15 +375,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1000
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bbe66d47ccf718543b150234a4b6a41f, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: bbe66d47ccf718543b150234a4b6a41f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -399,8 +400,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15
-  m_fontSizeBase: 15
+  m_fontSize: 17
+  m_fontSizeBase: 17
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
