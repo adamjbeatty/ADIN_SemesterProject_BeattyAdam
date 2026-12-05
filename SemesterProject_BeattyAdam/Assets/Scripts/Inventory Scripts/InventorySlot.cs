@@ -35,7 +35,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
 
     public void OnBeginDrag(PointerEventData pointerEvent)
     {
-        if((unit != null || item != null) && (slot != Slot.Shop || GlobalData.Instance.currency >= GetValue()))
+        if((unit != null || item != null) && (slot != Slot.Shop || GlobalData.Instance.currency >= GetValue()) && (slot != Slot.Display))
         {
             succesfulDrag = true;
 
@@ -110,28 +110,94 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                 ClearSlot();
                                 break;
                             case Slot.Armor:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Armor", true);
-                                AddItem(returnData.Item1,.25f);
+                                if(returnData.Item1 != null)
+                                {
+                                    if(returnData.Item1.slot == Equip.Slot.Armor)
+                                    {
+                                        EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Armor", true);
+                                        AddItem(returnData.Item1,.25f);
+                                    }
+                                    else
+                                    {
+                                        GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                        InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
+                                    }
+                                }
                                 break;
                             case Slot.LHand:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "LHand", true);
-                                AddItem(returnData.Item1,.25f);
+                                if(returnData.Item1 != null)
+                                {
+                                    if(returnData.Item1.slot == Equip.Slot.Held)
+                                    {
+                                        EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "LHand", true);
+                                        AddItem(returnData.Item1,.25f);
+                                    }
+                                    else
+                                    {
+                                        GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                        InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
+                                    }
+                                }
                                 break;
                             case Slot.RHand:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "RHand", true);
-                                AddItem(returnData.Item1,.25f);
+                                if(returnData.Item1 != null)
+                                {
+                                    if(returnData.Item1.slot == Equip.Slot.Held)
+                                    {
+                                        EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "RHand", true);
+                                        AddItem(returnData.Item1,.25f);
+                                    }
+                                    else
+                                    {
+                                        GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                        InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
+                                    }
+                                }
                                 break;
                             case Slot.Accessory1:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory1", true);
-                                AddItem(returnData.Item1,.25f);
+                                if(returnData.Item1 != null)
+                                {
+                                    if(returnData.Item1.slot == Equip.Slot.Accessory)
+                                    {
+                                        EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory1", true);
+                                        AddItem(returnData.Item1,.25f);
+                                    }
+                                    else
+                                    {
+                                        GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                        InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
+                                    }
+                                }
                                 break;
                             case Slot.Accessory2:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory2", true);
-                                AddItem(returnData.Item1,.25f);
+                                if(returnData.Item1 != null)
+                                {
+                                    if(returnData.Item1.slot == Equip.Slot.Accessory)
+                                    {
+                                        EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory2", true);
+                                        AddItem(returnData.Item1,.25f);
+                                    }
+                                    else
+                                    {
+                                        GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                        InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
+                                    }
+                                }
                                 break;
                             case Slot.Accessory3:
-                                EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory3", true);
-                                AddItem(returnData.Item1,.25f);
+                                if(returnData.Item1 != null)
+                                {
+                                    if(returnData.Item1.slot == Equip.Slot.Accessory)
+                                    {
+                                        EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory3", true);
+                                        AddItem(returnData.Item1,.25f);
+                                    }
+                                    else
+                                    {
+                                        GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                        InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
+                                    }
+                                }
                                 break;
                             case Slot.Retrieval:
                                 RetrievalUI.Instance.items.Remove(item);
@@ -231,7 +297,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
 
     public void OnClick()
     {
-        if(unit != null || item != null && !InventoryUI.Instance.viewOnly)
+        if(unit != null || item != null && !InventoryUI.Instance.viewOnly && slot != Slot.Display)
         {
             menu.CreateMenu(unit, item, this);
         }
@@ -246,6 +312,6 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
         }
     }
 
-    public enum Slot {Inventory, Armor, LHand, RHand, Accessory1, Accessory2, Accessory3, Retrieval, Shop};
+    public enum Slot {Inventory, Armor, LHand, RHand, Accessory1, Accessory2, Accessory3, Retrieval, Shop, Display};
     public enum Type {Item, Unit};
 }

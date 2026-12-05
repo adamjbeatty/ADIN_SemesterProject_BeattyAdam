@@ -394,7 +394,8 @@ MonoBehaviour:
   directionText: {fileID: 17573406}
   endText: {fileID: 808675456}
   EquipmentDisplay: {fileID: 1862933648}
-  InventoryDisplay: {fileID: 1432193006}
+  InventoryDisplay: {fileID: 1959947223}
+  StatDisplay: {fileID: 758579404}
   RetreivalDisplay: {fileID: 358736202}
   ShopDisplay: {fileID: 1861020904}
   SelectionBar: {fileID: 490543979}
@@ -404,6 +405,7 @@ MonoBehaviour:
   PauseMenu: {fileID: 1818737200}
   PMMain: {fileID: 1728627943}
   PMSettings: {fileID: 1119875351}
+  loadoutSelectors: []
   saveButton: {fileID: 270023889}
   loadButton: {fileID: 1335925}
   ShopButton: {fileID: 352463930}
@@ -48232,7 +48234,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1678507629485912621, guid: 64ee12d8fec86434ba5487bcb9af911d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.000061035156
+      value: -0.000061035156
       objectReference: {fileID: 0}
     - target: {fileID: 2233588033076793502, guid: 64ee12d8fec86434ba5487bcb9af911d, type: 3}
       propertyPath: m_AnchorMax.y

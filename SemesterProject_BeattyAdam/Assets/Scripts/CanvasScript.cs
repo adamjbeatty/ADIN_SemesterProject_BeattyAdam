@@ -28,6 +28,7 @@ public class CanvasScript : MonoBehaviour
 
     public GameObject EquipmentDisplay;
     [SerializeField] GameObject InventoryDisplay;
+    [SerializeField] GameObject StatDisplay;
     [SerializeField] GameObject RetreivalDisplay;
     [SerializeField] GameObject ShopDisplay; 
     [SerializeField] GameObject SelectionBar;
@@ -37,6 +38,8 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] GameObject PauseMenu;
     [SerializeField] GameObject PMMain;
     [SerializeField] GameObject PMSettings;
+
+    [SerializeField] List<GameObject> loadoutSelectors;
 
     [SerializeField] GameObject saveButton;
     [SerializeField] GameObject loadButton;
@@ -276,11 +279,20 @@ public class CanvasScript : MonoBehaviour
     {
         InventoryDisplay.SetActive(true);
         ShowSelectionBar();
-        statsUI.HideData();
     }
     public void CloseInventoryDisplay()
     {
         InventoryDisplay.SetActive(false);
+    }
+
+    public void OpenStatsDisplay()
+    {
+        StatDisplay.SetActive(true);
+        statsUI.HideData();
+    }
+    public void CloseStatsDisplay()
+    {
+        StatDisplay.SetActive(false);
     }
 
 
@@ -394,6 +406,17 @@ public class CanvasScript : MonoBehaviour
             RetrievalUI.Instance.items = new List<Equip>();
             RetrievalUI.Instance.ClearSlots();
             GlobalData.Instance.HubSetup();
+        }
+    }
+
+    public void StartLoudoutSelection()
+    {
+        CloseAllDisplays(false);
+        OpenStatsDisplay();
+
+        foreach(GameObject container in loadoutSelectors)
+        {
+            container.SetActive(true);
         }
     }
 
