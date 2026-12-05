@@ -220,6 +220,7 @@ public class GlobalData : MonoBehaviour
     public void LoadGame()
     {
         CanvasScript.Instance.CloseAllDisplays(false);
+        CanvasScript.Instance.ClosePauseMenu();
         
 
         SaveData loadedData;
@@ -234,13 +235,11 @@ public class GlobalData : MonoBehaviour
             return;
         }
 
-        //print(PlayerPrefs.GetString("saveData"));
 
         LoadingScreenScript.Instance.LoadScene("Hub");
 
         for (int i = 0; i < 4; i++)
         {
-            //print(i);
             Unit curUnit = playerUnits[i];
             curUnit.gameObject.SetActive(false);
 
@@ -250,7 +249,6 @@ public class GlobalData : MonoBehaviour
                 curUnit.GetComponentInChildren<SkinnedMeshRenderer>().material = allyMat;
 
                 int j = 0;
-                //print(loadedData.playerGear.units[i].items);
                 foreach(int itemID in loadedData.playerGear.units[i].items)
                 {
                     Equip toEquip = null;
@@ -262,27 +260,21 @@ public class GlobalData : MonoBehaviour
                     switch(j)
                     {
                         case 0:
-                            //print("Check Armor");
                             curUnit.EquipItem(toEquip,"Armor",false);
                             break;
                         case 1:
-                            //print("Check LHand");
                             curUnit.EquipItem(toEquip,"LHand",false);
                             break;
                         case 2:
-                            //print("Check RHand");
                             curUnit.EquipItem(toEquip,"RHand",false);
                             break;
                         case 3:
-                            //print("Check Accessory1");
                             curUnit.EquipItem(toEquip,"Accessory1",false);
                             break;
                         case 4:
-                            //print("Check Accessory2");
                             curUnit.EquipItem(toEquip,"Accessory2",false);
                             break;
                         case 5:
-                            //print("Check Accessory3");
                             curUnit.EquipItem(toEquip,"Accessory3",false);
                             break;
                     }
@@ -361,10 +353,8 @@ public class GlobalData : MonoBehaviour
 
     public Equip IDtoItem(int ID)
     {
-        //print(itemIDDict);
         if(itemIDDict.ContainsKey(ID))
         {
-            //print(itemIDDict[ID]);
             return itemIDDict[ID];    
         }
         print("failed to return");
@@ -380,7 +370,6 @@ public class GlobalData : MonoBehaviour
             //Inventory.Add(replacement);
         }
         //Inventory.Remove(item);
-        //print($"removing: {item}");
 
         updateInv?.Invoke();
         InventoryUI.Instance.UpdateSize();
@@ -401,7 +390,6 @@ public class GlobalData : MonoBehaviour
                 if(slot.item != null)
                 {
                     Inventory.Remove(replacement);
-                    print($"removing: {replacement}");
                 }
                 slot.AddItem(item, valueMult);
                 succesful = true;
@@ -524,21 +512,17 @@ public class GlobalData : MonoBehaviour
             totalWeight += item.shopWeight;
         }
 
-        print($"Total Weight: {totalWeight}");
 
         for(int i = 0; i < size; i++)
         {
             int rand = UnityEngine.Random.Range(1,totalWeight + 1);
 
-            print($"Random Weight: {rand}");
 
             foreach(Equip item in ShopItemPool)
             {
-                print(rand);
                 if (rand <= item.shopWeight)
                 {
                     returnList.Add(item);
-                    print(item.name);
                     break;
                 }
                 rand -= item.shopWeight;

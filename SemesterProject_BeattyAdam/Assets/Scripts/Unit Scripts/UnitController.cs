@@ -43,6 +43,8 @@ public class UnitController : MonoBehaviour
     RetrievalUI retrieval;
     EquipUI equipUI;
 
+
+
     void Awake()
     {
         /*
@@ -56,7 +58,6 @@ public class UnitController : MonoBehaviour
         */
 
         skipAutoGeneration = false;
-        print(GlobalData.Instance.levelGenerationData);
         if(GlobalData.Instance.levelGenerationData != null)
         {
             skipAutoGeneration = true;
@@ -65,6 +66,7 @@ public class UnitController : MonoBehaviour
         }
     }
 
+    
     void Start()
     {
         enemyAI = FindAnyObjectByType<EnemyAI>();
@@ -81,7 +83,6 @@ public class UnitController : MonoBehaviour
         canvas.ConnectButtons(this,turnManager);
         mapManager.createGrid();
 
-        print(skipAutoGeneration);
         if(skipAutoGeneration == false)
         {
             int i = 0;
@@ -132,6 +133,7 @@ public class UnitController : MonoBehaviour
             int i = 0;
             foreach(Unit player in GlobalData.Instance.playerUnits)
             {
+                player.inBattle = true;
                 player.transform.position = mapManager.GetWorldPositionFromPos(loadedData.playerPositions[i]);
                 friendlyUnits.Add(player);
                 player.initiative = loadedData.playerInitiatives[i];
@@ -150,9 +152,24 @@ public class UnitController : MonoBehaviour
 
 
         turnManager.PopulateTurnOrder(friendlyUnits, enemyUnits);
+        /*
         turnManager.BeginCombat();
 
-        StartCoroutine(SaveOnStart());
+        if(!skipAutoGeneration)
+        {
+            StartCoroutine(SaveOnStart());
+        }
+        */
+    }
+
+    private void OnInitiativeBuilt()
+    {
+        turnManager.BeginCombat();
+
+        if(!skipAutoGeneration)
+        {
+            StartCoroutine(SaveOnStart());
+        }
     }
 
     private IEnumerator SaveOnStart()
@@ -169,6 +186,8 @@ public class UnitController : MonoBehaviour
         CameraControl.OnRClick += RClick;
 
         Unit.OnDeath += UnitKilled;
+
+        TurnManager.InitiativeBuilt += OnInitiativeBuilt;
     }
     private void OnDisable()
     {
@@ -176,6 +195,8 @@ public class UnitController : MonoBehaviour
         CameraControl.OnRClick -= RClick;
 
         Unit.OnDeath -= UnitKilled;
+
+        TurnManager.InitiativeBuilt -= OnInitiativeBuilt;
     }
 
     
@@ -225,8 +246,6 @@ public class UnitController : MonoBehaviour
             }
             else if(target.CompareTag("Unit"))
             {
-                print(target);
-                print(target.parent);
                 ClickOnUnit(target.parent);
                 return;
             }
@@ -364,7 +383,6 @@ public class UnitController : MonoBehaviour
 
     public void SpawnEnemy(UnitTemplate template, Vector2Int pos, List<int> gearByID = null, int initiative = -1)
     {
-        print("Spawning enemy");
 
         GameObject newEnemy = Instantiate(enemyTemplate);
         newEnemy.transform.SetParent(transform);
@@ -552,14 +570,12 @@ public class UnitController : MonoBehaviour
     //--------------------------------------------------------------------------------------------
     public bool CheckLOS(Vector2Int start, Vector2Int end)
     {
-        print("Casting1");
         RaycastHit hit;
         Vector3 start3 = mapManager.GetWorldPositionFromPos(start);
         Vector3 end3 = mapManager.GetWorldPositionFromPos(end);
 
         if(Physics.Linecast(start3,end3, out hit,layerMask:3))
         {
-            print(hit);
             return false;
         }
         else
@@ -573,7 +589,6 @@ public class UnitController : MonoBehaviour
     }
     public bool CheckLOS(Vector3 start, Vector3 end, Transform target)
     {
-        print("Casting2");
         RaycastHit hit;
         if(Physics.Linecast(start,end, out hit))
         {

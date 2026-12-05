@@ -43,6 +43,7 @@ public class LoadingScreenScript : MonoBehaviour
 
     public void Hide()
     {
+        print("Hiding");
         gameObject.SetActive(false);
     }
 
@@ -61,12 +62,16 @@ public class LoadingScreenScript : MonoBehaviour
         while (!operation.isDone)
         {
             float progress = Mathf.Clamp01(operation.progress / 0.9f);
+            print($"{operation.isDone} : {progress}");
             
             slider.fillAmount = progress;
 
             yield return null;
         }
+        
+        Time.timeScale = 1;
         yield return new WaitForSeconds(0.5f);
+    
         Hide();
     }
 }

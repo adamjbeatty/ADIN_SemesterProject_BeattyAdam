@@ -25,6 +25,8 @@ public class TurnManager : MonoBehaviour
     CanvasScript canvas;
     EnemyAI enemyAI;
 
+    public static event System.Action InitiativeBuilt;
+
     void Awake()
     {
         Random.InitState((int)System.DateTime.Now.Ticks);
@@ -49,10 +51,17 @@ public class TurnManager : MonoBehaviour
 
         CanvasScript.Instance.ClearInitiative();
 
+        StartCoroutine(AddInitiatives());
+    }
+
+    private IEnumerator AddInitiatives()
+    {
+        yield return new WaitForEndOfFrame();
         foreach(Unit unit in turnOrder)
         {
             AddInitiativeBlock(unit.transform);
         }
+        InitiativeBuilt?.Invoke();
     }
 
     public void BeginCombat()
