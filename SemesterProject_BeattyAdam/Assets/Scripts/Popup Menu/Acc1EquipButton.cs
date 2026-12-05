@@ -4,7 +4,7 @@ public class Acc1EquipButton : MenuButtonScript
 {
     public override void OnClick()
     {
-        (Equip, bool) returnData = globaldata.EquipToSlot(menu.selectedSlot.item, menu.Accessory1 ,EquipUI.Instance.selectedUnit);
+        (Equip, bool) returnData = globaldata.EquipToSlot(menu.selectedSlot.item, menu.Accessory1 , menu.selectedSlot.valueMultiplier, EquipUI.Instance.selectedUnit);
 
         if(returnData.Item2)
         {

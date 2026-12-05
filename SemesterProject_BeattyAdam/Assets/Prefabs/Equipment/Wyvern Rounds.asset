@@ -31,5 +31,6 @@ MonoBehaviour:
   speedMod: 0
   actionMod: 0
   cost: 2500
+  shopWeight: 3
   effects:
   - {fileID: 11400000, guid: 1e3aa74337053974892714b4a1f117ff, type: 2}

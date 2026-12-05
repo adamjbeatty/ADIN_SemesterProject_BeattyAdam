@@ -41,7 +41,11 @@ public class ConfirmButton : MenuButtonScript
         }
         else if(menu.confirmType == "Sell")
         {
-            
+            globaldata.currency += menu.selectedSlot.GetValue();
+            globaldata.Inventory.Remove(menu.selectedSlot.item);
+            ShopUI.Instance.AddSoldItem(menu.selectedSlot.item, menu.selectedSlot.valueMultiplier);
+            menu.selectedSlot.ClearSlot();
+            menu.CloseMenu();
         }
     }
 }

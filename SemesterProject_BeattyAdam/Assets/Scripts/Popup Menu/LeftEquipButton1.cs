@@ -5,7 +5,7 @@ public class LeftEquipButton : MenuButtonScript
     public override void OnClick()
     {
         Equip item = menu.selectedSlot.item;
-        (Equip, bool) returnData = globaldata.EquipToSlot(item,menu.LHand ,EquipUI.Instance.selectedUnit);
+        (Equip, bool) returnData = globaldata.EquipToSlot(item,menu.LHand , menu.selectedSlot.valueMultiplier, EquipUI.Instance.selectedUnit);
 
         if(returnData.Item2)
         {

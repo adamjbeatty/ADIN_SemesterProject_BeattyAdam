@@ -39,10 +39,10 @@ public class EnemyAI : MonoBehaviour
     }
     public IEnumerator TakeTurnCo(Transform chosenUnit)
     {
-
-
         unit = chosenUnit;
         unitData = unit.GetComponent<Unit>();
+
+        unitData.movementRemaining = unitData.speed;
 
         //Determine whether the unit prefers melee or ranged combat
         int meleeWeight = (int)(unitData.ShortAttackRange * 5) + unitData.ShortAttackDamage;
@@ -63,14 +63,18 @@ public class EnemyAI : MonoBehaviour
 
         //Iterates through each tile the unit can move to to find which one is the best to move to
 
+        print(pathFinder.GetReachedTiles().Keys.Count);
         foreach (Vector2Int pos in pathFinder.GetReachedTiles().Keys)
         {
+            print(mapManager.AllTiles[pos].walkable);
             if(mapManager.AllTiles[pos].walkable)
             {
                 int tempTileValue = 0;
                 int highestAttackValue = 0;
+                
                 foreach (Unit friendly in unitController.friendlyUnits)
                 {
+                    print(friendly);
 
                     //Iterates through all posible attacks from tile to determine which is the best for the unit to make.
 
@@ -124,6 +128,7 @@ public class EnemyAI : MonoBehaviour
                                 willMelee = false;
                             }
                         }
+                        print($"Can see target, attack value is {highestAttackValue}");
                     }
                 }
 
@@ -134,6 +139,7 @@ public class EnemyAI : MonoBehaviour
                 }
             }
         }
+        print(highestTileValue);
 
         //Move unit to new position
         if(highestTileValue > 0)
@@ -193,6 +199,7 @@ public class EnemyAI : MonoBehaviour
                     mostValuableTarget = targetValue;
                 }
             }
+            print(bestTarget);
             if(willMelee)
             {
                 unitController.Attack(unitData, bestTarget, unitData.ShortAttackRange, unitData.ShortAttackDamage,"Melee");
@@ -204,6 +211,7 @@ public class EnemyAI : MonoBehaviour
         }
         else
         {
+            print("No targets within range");
             pathFinder.BFS(unitData.pos,50,false,"Unit");
             List<Vector2Int> reached = pathFinder.GetReachedTiles().Keys.ToList();
 

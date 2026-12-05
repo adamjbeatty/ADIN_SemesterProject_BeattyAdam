@@ -28,6 +28,7 @@ public class GlobalData : MonoBehaviour
 
     public List<Equip> shop;
     [SerializeField] List<Equip> allItems;
+    [SerializeField] List<Equip> ShopItemPool;
     private Dictionary<int, Equip> itemIDDict;
 
     public static event Action updateInv;
@@ -386,7 +387,7 @@ public class GlobalData : MonoBehaviour
         return replacement;
     }
 
-    public (Equip replacement, bool succesful) EquipToSlot(Equip item, InventorySlot slot, Unit unit = null)
+    public (Equip replacement, bool succesful) EquipToSlot(Equip item, InventorySlot slot, float valueMult, Unit unit = null)
     {
         Equip replacement = null;
         bool succesful = false;
@@ -395,7 +396,6 @@ public class GlobalData : MonoBehaviour
         {
             case InventorySlot.Slot.Inventory:
                 Inventory.Add(item);
-                print($"adding: {item}");
                 InventoryUI.Instance.UpdateSize();
                 replacement = slot.item;
                 if(slot.item != null)
@@ -403,7 +403,12 @@ public class GlobalData : MonoBehaviour
                     Inventory.Remove(replacement);
                     print($"removing: {replacement}");
                 }
-                slot.AddItem(item);
+                slot.AddItem(item, valueMult);
+                succesful = true;
+                break;
+            case InventorySlot.Slot.Shop:
+                ShopUI.Instance.AddSoldItem(item, valueMult);
+                GlobalData.Instance.currency += (int)(item.cost * valueMult);
                 succesful = true;
                 break;
             case InventorySlot.Slot.Armor:
@@ -467,8 +472,18 @@ public class GlobalData : MonoBehaviour
           new Vector3(2f,1.5f,-1.5f)
         };
         int i = 0;
-        foreach(Unit unit in GetComponentsInChildren<Unit>())
+        foreach(Unit unit in GetComponentsInChildren<Unit>(includeInactive: true))
         {
+            if(!unit.gameObject.activeSelf)
+            {
+                unit.gameObject.SetActive(true);
+                unit.EquipItem(null,"LHand",false);
+                unit.EquipItem(null,"RHand",false);
+                unit.EquipItem(null,"Armor",false);
+                unit.EquipItem(null,"Accessory1",false);
+                unit.EquipItem(null,"Accessory1",false);
+                unit.EquipItem(null,"Accessory1",false);
+            }
             unit.inBattle = false;
             unit.canEdit = true;
             unit.Restart();
@@ -502,10 +517,40 @@ public class GlobalData : MonoBehaviour
     {
         List<Equip> returnList = new List<Equip>();
 
+        int totalWeight = 0;
+
+        foreach(Equip item in ShopItemPool)
+        {
+            totalWeight += item.shopWeight;
+        }
+
+        print($"Total Weight: {totalWeight}");
+
         for(int i = 0; i < size; i++)
         {
-            returnList.Add(allItems[UnityEngine.Random.Range(0,allItems.Count)]);
+            int rand = UnityEngine.Random.Range(1,totalWeight + 1);
+
+            print($"Random Weight: {rand}");
+
+            foreach(Equip item in ShopItemPool)
+            {
+                print(rand);
+                if (rand <= item.shopWeight)
+                {
+                    returnList.Add(item);
+                    print(item.name);
+                    break;
+                }
+                rand -= item.shopWeight;
+            }
         }
+
+        /*
+        for(int i = 0; i < size; i++)
+        {
+            returnList.Add(ShopItemPool[UnityEngine.Random.Range(0,ShopItemPool.Count)]);
+        }
+        */
 
         return returnList;
     }

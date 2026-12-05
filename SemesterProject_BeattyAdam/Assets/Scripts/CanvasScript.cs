@@ -84,7 +84,6 @@ public class CanvasScript : MonoBehaviour
         //CloseShopDisplay();
         LeaveShopButton.SetActive(false);
         CloseCurrencyDisplay();
-        ShopUI.Instance.PopulateSlots(GlobalData.Instance.ShopPool(10));
         hubCamTarget = "Main";
         //HubSetup();
     }
@@ -355,16 +354,16 @@ public class CanvasScript : MonoBehaviour
 
         List<InventorySlot> shopSlots = new List<InventorySlot>(ShopDisplay.GetComponentsInChildren<InventorySlot>());
 
-        foreach(InventorySlot slot in shopSlots)
-        {
-            slot.ClearSlot();
-        }
+        //foreach(InventorySlot slot in shopSlots)
+        //{
+        //    slot.ClearSlot();
+        //}
 
-        int i = 0;
-        foreach(Equip item in GlobalData.Instance.shop)
-        {
-            shopSlots[i].AddItem(item);
-        }
+        //int i = 0;
+        //foreach(Equip item in GlobalData.Instance.shop)
+        //{
+        //    shopSlots[i].AddItem(item);
+        //}
     }
 
     public void CloseShopDisplay()
@@ -426,7 +425,7 @@ public class CanvasScript : MonoBehaviour
         {
             if(iSlot.item != null)
             {
-                iSlot.DisplaySellValue();
+                iSlot.DisplayValue();
             }
         }
     }
@@ -434,7 +433,7 @@ public class CanvasScript : MonoBehaviour
     {
         foreach(InventorySlot iSlot in parent.GetComponentsInChildren<InventorySlot>())
         {
-            iSlot.DisplaySellValue();
+            iSlot.DisplayValue();
         }
     }
 

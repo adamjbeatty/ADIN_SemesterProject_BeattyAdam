@@ -3290,7 +3290,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0d7cd334d2d1051409f92b3bf14850c0, type: 2}
   - {fileID: 11400000, guid: 86eef2a97ab68d340b06a74c4c4c2e3d, type: 2}
   - {fileID: 11400000, guid: 86eef2a97ab68d340b06a74c4c4c2e3d, type: 2}
-  currency: 10000
+  currency: 500
   reward: 0
   currentCam: {fileID: 0}
   invUI: {fileID: 0}
@@ -3313,6 +3313,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0d7cd334d2d1051409f92b3bf14850c0, type: 2}
   - {fileID: 11400000, guid: 86eef2a97ab68d340b06a74c4c4c2e3d, type: 2}
   - {fileID: 11400000, guid: 1f2636f62699e0b48a057d0f50abcee7, type: 2}
+  - {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
+  ShopItemPool:
+  - {fileID: 11400000, guid: 6d1277fa3de4be74aba6a973c33d1068, type: 2}
+  - {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+  - {fileID: 11400000, guid: 43ea139c1df280542806b2db2c54813e, type: 2}
+  - {fileID: 11400000, guid: cf8f5f147fa706147af690d132fd0138, type: 2}
+  - {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
+  - {fileID: 11400000, guid: 06dd0faa24ce4924a83b0f66b9941469, type: 2}
+  - {fileID: 11400000, guid: 4e7fce4f6ddcf3c47a7cb4dc76556660, type: 2}
+  - {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
+  - {fileID: 11400000, guid: 27a420f12d9d2db44b575446c4c5c077, type: 2}
+  - {fileID: 11400000, guid: 0d7cd334d2d1051409f92b3bf14850c0, type: 2}
+  - {fileID: 11400000, guid: 86eef2a97ab68d340b06a74c4c4c2e3d, type: 2}
   - {fileID: 11400000, guid: 803fd684ccfc3ba4b85a781651b565fa, type: 2}
 --- !u!1 &201990437
 GameObject:
@@ -11548,7 +11561,7 @@ GameObject:
   - component: {fileID: 653658745}
   - component: {fileID: 653658744}
   - component: {fileID: 653658743}
-  - component: {fileID: 653658742}
+  - component: {fileID: 653658746}
   m_Layer: 0
   m_Name: Sell
   m_TagString: Untagged
@@ -11576,22 +11589,6 @@ RectTransform:
   m_AnchoredPosition: {x: 75, y: -297.5}
   m_SizeDelta: {x: 140, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &653658742
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 653658740}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aae0c69d080c04aa595d01a3142fa251, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EquipButton
-  type: 0
-  isApplied: 0
-  globaldata: {fileID: 0}
-  menu: {fileID: 0}
 --- !u!114 &653658743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11674,8 +11671,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 653658742}
-        m_TargetAssemblyTypeName: ArmorEquipButton, Assembly-CSharp
+      - m_Target: {fileID: 653658746}
+        m_TargetAssemblyTypeName: SellButton, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -11686,6 +11683,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &653658746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653658740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd5aaf0073886624488fcfae5d89c2ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SellButton
+  type: 0
+  isApplied: 0
+  globaldata: {fileID: 0}
+  menu: {fileID: 0}
 --- !u!1 &654140716
 GameObject:
   m_ObjectHideFlags: 0
@@ -38623,7 +38636,7 @@ GameObject:
   - component: {fileID: 1529613890}
   - component: {fileID: 1529613889}
   - component: {fileID: 1529613888}
-  - component: {fileID: 1529613887}
+  - component: {fileID: 1529613891}
   m_Layer: 0
   m_Name: Purchase
   m_TagString: Untagged
@@ -38651,22 +38664,6 @@ RectTransform:
   m_AnchoredPosition: {x: 75, y: -87.5}
   m_SizeDelta: {x: 140, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1529613887
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1529613885}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61ebf26c23c1dff4696e549814675eb5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CollectButton
-  type: 0
-  isApplied: 0
-  globaldata: {fileID: 0}
-  menu: {fileID: 0}
 --- !u!114 &1529613888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38749,8 +38746,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1529613887}
-        m_TargetAssemblyTypeName: CollectButton, Assembly-CSharp
+      - m_Target: {fileID: 1529613891}
+        m_TargetAssemblyTypeName: BuyButton, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
@@ -38761,6 +38758,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1529613891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529613885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f98b11f3492efb4da00f24ac6ff1f24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuyButton
+  type: 0
+  isApplied: 0
+  globaldata: {fileID: 0}
+  menu: {fileID: 0}
 --- !u!1 &1555323877
 GameObject:
   m_ObjectHideFlags: 0

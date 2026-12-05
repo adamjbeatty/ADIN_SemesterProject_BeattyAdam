@@ -93,6 +93,7 @@ public class MenuScript : MonoBehaviour
         else if(slot.slot == InventorySlot.Slot.Shop)
         {
             purchaseButton.SetActive(true);
+            destroyButton.SetActive(false);
         }
         else
         {
@@ -136,5 +137,7 @@ public class MenuScript : MonoBehaviour
         destroyButton.SetActive(false);
         relieveButton.SetActive(false);
         ConfirmButton.SetActive(false);
+        sellButton.SetActive(false);
+        purchaseButton.SetActive(false);
     }
 }

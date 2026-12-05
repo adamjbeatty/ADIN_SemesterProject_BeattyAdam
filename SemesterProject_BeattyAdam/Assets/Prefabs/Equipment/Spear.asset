@@ -31,4 +31,5 @@ MonoBehaviour:
   speedMod: -1
   actionMod: 0
   cost: 3500
+  shopWeight: 1
   effects: []

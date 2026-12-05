@@ -6,7 +6,7 @@ public class RightEquipButton : MenuButtonScript
     {
 
         Equip item = menu.selectedSlot.item;
-        (Equip, bool) returnData = globaldata.EquipToSlot(item,menu.RHand ,EquipUI.Instance.selectedUnit);
+        (Equip, bool) returnData = globaldata.EquipToSlot(item,menu.RHand , menu.selectedSlot.valueMultiplier, EquipUI.Instance.selectedUnit);
 
         if(returnData.Item2)
         {

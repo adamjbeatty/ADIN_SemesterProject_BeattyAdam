@@ -65,7 +65,7 @@ public class Hub : MonoBehaviour
 
             CanvasScript.Instance.OpenInventoryDisplay();
             CanvasScript.Instance.OpenShopDisplay();
-            ShopUI.Instance.PopulateSlots();
+            //ShopUI.Instance.PopulateSlots();
             CanvasScript.Instance.ShowSellValues();
 
             CanvasScript.Instance.HideSelectionBar();

@@ -54,7 +54,7 @@ public class InventoryUI : MonoBehaviour
         int i = 0;
         foreach(Equip item in GlobalData.Instance.Inventory)
         {
-            slots[i].AddItem(item);
+            slots[i].AddItem(item, 0.25f);
             i += 1;
         }
     }
@@ -62,6 +62,14 @@ public class InventoryUI : MonoBehaviour
     public void PopulateRoster()
     {
         
+    }
+
+    public void ResetSellValues()
+    {
+        foreach(InventorySlot slot in GetComponentsInChildren<InventorySlot>())
+        {
+            slot.valueMultiplier = 0.25f;
+        }
     }
 
 

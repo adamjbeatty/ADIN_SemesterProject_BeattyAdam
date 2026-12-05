@@ -28,6 +28,7 @@ public class Equip : ScriptableObject
     #endregion
 
     public int cost;
+    public int shopWeight;
 
     public List<Effect> effects;
 

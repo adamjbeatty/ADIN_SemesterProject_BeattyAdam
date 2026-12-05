@@ -4,7 +4,7 @@ public class ArmorEquipButton : MenuButtonScript
 {
     public override void OnClick()
     {
-        (Equip, bool) returnData = globaldata.EquipToSlot(menu.selectedSlot.item, menu.Armor ,EquipUI.Instance.selectedUnit);
+        (Equip, bool) returnData = globaldata.EquipToSlot(menu.selectedSlot.item, menu.Armor , menu.selectedSlot.valueMultiplier, EquipUI.Instance.selectedUnit);
 
         if(returnData.Item2)
         {

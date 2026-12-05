@@ -13,6 +13,8 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
     public Slot slot;
     public Type type;
 
+    public float valueMultiplier;
+
     public GameObject draggable;
     public TextMeshProUGUI priceTag;
     private Image draggableSprite;
@@ -33,7 +35,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
 
     public void OnBeginDrag(PointerEventData pointerEvent)
     {
-        if((unit != null || item != null)/* && !InventoryUI.Instance.viewOnly*/)
+        if((unit != null || item != null) && (slot != Slot.Shop || GlobalData.Instance.currency >= GetValue()))
         {
             succesfulDrag = true;
 
@@ -68,19 +70,20 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
             {
                 if(RectTransformUtility.RectangleContainsScreenPoint(iSlot.gameObject.GetComponent<RectTransform>(), point, Camera.current))
                 {
-                    print(item);
-                    print(iSlot);
-                    print(EquipUI.Instance);
+                    if((slot == Slot.Shop || slot == Slot.Retrieval) && slot == iSlot.slot)
+                    {
+                        return;
+                    }
 
                     (Equip, bool) returnData;
 
                     if(EquipUI.Instance.selectedUnit != null)
                     {
-                        returnData = GlobalData.Instance.EquipToSlot(item,iSlot,EquipUI.Instance.selectedUnit);
+                        returnData = GlobalData.Instance.EquipToSlot(item, iSlot, valueMultiplier, EquipUI.Instance.selectedUnit);
                     }
                     else
                     {
-                        returnData = GlobalData.Instance.EquipToSlot(item,iSlot);
+                        returnData = GlobalData.Instance.EquipToSlot(item, iSlot, valueMultiplier);
                     }
                     
                     if(returnData.Item2)
@@ -89,44 +92,52 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                         {
                             case Slot.Inventory:
                                 GlobalData.Instance.Inventory.Remove(item);
-                                print($"removing: {item}");
                                 if(returnData.Item1 != null)
                                 {
                                     GlobalData.Instance.Inventory.Add(returnData.Item1);
                                     print($"adding: {returnData.Item1}");
                                 }
-                                AddItem(returnData.Item1);
+                                AddItem(returnData.Item1, 0.25f);
+                                break;
+                            case Slot.Shop:
+                                ShopUI.Instance.items.Remove(item);
+                                GlobalData.Instance.currency -= GetValue();
+                                if(returnData.Item1 != null)
+                                {
+                                    GlobalData.Instance.Inventory.Add(returnData.Item1);
+                                    InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
+                                }
+                                ClearSlot();
                                 break;
                             case Slot.Armor:
                                 EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Armor", true);
-                                AddItem(returnData.Item1);
+                                AddItem(returnData.Item1,.25f);
                                 break;
                             case Slot.LHand:
                                 EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "LHand", true);
-                                AddItem(returnData.Item1);
+                                AddItem(returnData.Item1,.25f);
                                 break;
                             case Slot.RHand:
                                 EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "RHand", true);
-                                AddItem(returnData.Item1);
+                                AddItem(returnData.Item1,.25f);
                                 break;
                             case Slot.Accessory1:
                                 EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory1", true);
-                                AddItem(returnData.Item1);
+                                AddItem(returnData.Item1,.25f);
                                 break;
                             case Slot.Accessory2:
                                 EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory2", true);
-                                AddItem(returnData.Item1);
+                                AddItem(returnData.Item1,.25f);
                                 break;
                             case Slot.Accessory3:
                                 EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory3", true);
-                                AddItem(returnData.Item1);
+                                AddItem(returnData.Item1,.25f);
                                 break;
                             case Slot.Retrieval:
                                 RetrievalUI.Instance.items.Remove(item);
                                 if(returnData.Item1 != null)
                                 {
                                     GlobalData.Instance.Inventory.Add(returnData.Item1);
-                                    print($"adding: {returnData.Item1}");
                                     InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
                                 }
                                 ClearSlot();
@@ -149,8 +160,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
         draggableSprite.transform.SetParent(CanvasScript.Instance.transform,false);
     }
 
-    public void AddItem(Equip newItem)
+    public void AddItem(Equip newItem, float valueMult = 1)
     {
+        valueMultiplier = valueMult;
+
+
         if(newItem != null)
         {
             item = newItem;
@@ -161,11 +175,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
             if(slot == Slot.Shop)
             {
                 priceTag.gameObject.SetActive(true);
-                priceTag.text = item.cost.ToString();
+                priceTag.text = GetValue().ToString();
             }
             else if(CanvasScript.Instance.hubCamTarget == "Shop" && slot == Slot.Inventory)
             {
-                DisplaySellValue();
+                DisplayValue();
             }
             else
             {
@@ -188,12 +202,12 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
         HideValue();
     }
 
-    public void DisplaySellValue()
+    public void DisplayValue()
     {
         if(item != null)
         {
             priceTag.gameObject.SetActive(true);
-            priceTag.text = (item.cost / 4).ToString();
+            priceTag.text = (item.cost * valueMultiplier).ToString();
         }
         else
         {
@@ -204,6 +218,15 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
     {
         priceTag.text = "";
         priceTag.gameObject.SetActive(false);
+    }
+
+    public int GetValue()
+    {
+        if(item != null)
+        {
+            return (int)(item.cost * valueMultiplier);
+        }
+        else return -1;
     }
 
     public void OnClick()

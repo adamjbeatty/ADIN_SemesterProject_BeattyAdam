@@ -552,12 +552,14 @@ public class UnitController : MonoBehaviour
     //--------------------------------------------------------------------------------------------
     public bool CheckLOS(Vector2Int start, Vector2Int end)
     {
+        print("Casting1");
         RaycastHit hit;
         Vector3 start3 = mapManager.GetWorldPositionFromPos(start);
         Vector3 end3 = mapManager.GetWorldPositionFromPos(end);
 
         if(Physics.Linecast(start3,end3, out hit,layerMask:3))
         {
+            print(hit);
             return false;
         }
         else
@@ -571,6 +573,7 @@ public class UnitController : MonoBehaviour
     }
     public bool CheckLOS(Vector3 start, Vector3 end, Transform target)
     {
+        print("Casting2");
         RaycastHit hit;
         if(Physics.Linecast(start,end, out hit))
         {

@@ -40,7 +40,7 @@ public class ShopUI : MonoBehaviour
         }
 
         canvas.CloseShopDisplay();
-        
+        PopulateSlots(GlobalData.Instance.ShopPool(10));
     }
 
     public void PopulateSlots(List<Equip> shopList)
@@ -65,6 +65,24 @@ public class ShopUI : MonoBehaviour
                 }
                 i += 1;
             }
+        }
+    }
+
+    public void AddSoldItem(Equip item, float valueMult)
+    {
+        InventorySlot slotToFill = null;
+        foreach(InventorySlot slot in GetComponentsInChildren<InventorySlot>())
+        {
+            if(slot.item == null)
+            {
+                slotToFill = slot;
+                break;
+            }
+        }
+
+        if(slotToFill != null)
+        {
+            slotToFill.AddItem(item, valueMult);
         }
     }
 
