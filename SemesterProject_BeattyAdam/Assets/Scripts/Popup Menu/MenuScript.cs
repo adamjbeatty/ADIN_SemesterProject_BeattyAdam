@@ -64,7 +64,7 @@ public class MenuScript : MonoBehaviour
 
         if(slot.slot == InventorySlot.Slot.Inventory)
         {
-            if(EquipUI.Instance.selectedUnit != null && CanvasScript.Instance.hubCamTarget != "Shop" && CanvasScript.Instance.hubCamTarget != "Main")
+            if(EquipUI.Instance.selectedUnit != null && CanvasScript.Instance.hubCamTarget != "Shop")
             {
                 switch(item.slot)
                 {

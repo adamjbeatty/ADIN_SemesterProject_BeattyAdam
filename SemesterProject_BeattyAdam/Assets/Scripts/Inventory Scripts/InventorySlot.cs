@@ -95,7 +95,6 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                 if(returnData.Item1 != null)
                                 {
                                     GlobalData.Instance.Inventory.Add(returnData.Item1);
-                                    print($"adding: {returnData.Item1}");
                                 }
                                 AddItem(returnData.Item1, 0.25f);
                                 break;
@@ -123,6 +122,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                         InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
                                     }
                                 }
+                                else
+                                {
+                                    EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Armor", true);
+                                    AddItem(returnData.Item1,.25f);
+                                }
                                 break;
                             case Slot.LHand:
                                 if(returnData.Item1 != null)
@@ -137,6 +141,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                         GlobalData.Instance.Inventory.Add(returnData.Item1);
                                         InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
                                     }
+                                }
+                                else
+                                {
+                                    EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "LHand", true);
+                                    AddItem(returnData.Item1,.25f);
                                 }
                                 break;
                             case Slot.RHand:
@@ -153,6 +162,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                         InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
                                     }
                                 }
+                                else
+                                {
+                                    EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "RHand", true);
+                                    AddItem(returnData.Item1,.25f);
+                                }
                                 break;
                             case Slot.Accessory1:
                                 if(returnData.Item1 != null)
@@ -167,6 +181,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                         GlobalData.Instance.Inventory.Add(returnData.Item1);
                                         InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
                                     }
+                                }
+                                else
+                                {
+                                    EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory1", true);
+                                    AddItem(returnData.Item1,.25f);
                                 }
                                 break;
                             case Slot.Accessory2:
@@ -183,6 +202,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                         InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
                                     }
                                 }
+                                else
+                                {
+                                    EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory2", true);
+                                    AddItem(returnData.Item1,.25f);
+                                }
                                 break;
                             case Slot.Accessory3:
                                 if(returnData.Item1 != null)
@@ -197,6 +221,11 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                                         GlobalData.Instance.Inventory.Add(returnData.Item1);
                                         InventoryUI.Instance.FirstOpenSlot().AddItem(returnData.Item1);
                                     }
+                                }
+                                else
+                                {
+                                    EquipUI.Instance.selectedUnit.EquipItem(returnData.Item1, "Accessory3", true);
+                                        AddItem(returnData.Item1,.25f);
                                 }
                                 break;
                             case Slot.Retrieval:
@@ -311,6 +340,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
             }
         }
     }
+
 
     public enum Slot {Inventory, Armor, LHand, RHand, Accessory1, Accessory2, Accessory3, Retrieval, Shop, Display};
     public enum Type {Item, Unit};

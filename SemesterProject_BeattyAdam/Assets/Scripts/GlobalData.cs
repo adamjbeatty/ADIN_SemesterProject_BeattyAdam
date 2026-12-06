@@ -65,6 +65,10 @@ public class GlobalData : MonoBehaviour
         {
             LoadGame();
         }
+        else
+        {
+            CanvasScript.Instance.StartLoadoutSelection();
+        }
     }
 
     void Update()

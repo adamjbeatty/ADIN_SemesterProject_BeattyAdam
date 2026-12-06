@@ -390,10 +390,16 @@ public class CanvasScript : MonoBehaviour
     {
         CloseCurrencyDisplay();
         CloseInventoryDisplay();
+        CloseStatsDisplay();
         CloseEquipDisplay();
         CloseRetrievalDisplay();
         CloseShopDisplay();
         HideSelectionBar();
+
+        foreach(GameObject obj in loadoutSelectors)
+        {
+            obj.SetActive(false);
+        }
 
         if(reset)
         {
@@ -409,15 +415,25 @@ public class CanvasScript : MonoBehaviour
         }
     }
 
-    public void StartLoudoutSelection()
+    public void StartLoadoutSelection()
     {
-        CloseAllDisplays(false);
+        //CloseAllDisplays(false);
         OpenStatsDisplay();
+        FindAnyObjectByType<CameraControl>().controlLock = true;
+        combatButton.GetComponent<Button>().interactable = false;
 
         foreach(GameObject container in loadoutSelectors)
         {
             container.SetActive(true);
+            container.GetComponent<LoadoutSelector>().SetLoadout();
         }
+    }
+
+    public void EndLoadoatSelection()
+    {
+        CloseAllDisplays(false);
+        combatButton.GetComponent<Button>().interactable = true;
+        FindAnyObjectByType<CameraControl>().controlLock = false;
     }
 
 

@@ -64,6 +64,7 @@ public class Hub : MonoBehaviour
             CanvasScript.Instance.OpenCurrencyDisplay();
 
             CanvasScript.Instance.OpenInventoryDisplay();
+            CanvasScript.Instance.OpenStatsDisplay();
             CanvasScript.Instance.OpenShopDisplay();
             //ShopUI.Instance.PopulateSlots();
             CanvasScript.Instance.ShowSellValues();
@@ -81,10 +82,12 @@ public class Hub : MonoBehaviour
     {
         canvas.OpenEquipDisplay(unit);
         canvas.OpenInventoryDisplay();
+        canvas.OpenStatsDisplay();
     }
     private void CloseEquip()
     {
         canvas.CloseEquipDisplay();
         canvas.CloseInventoryDisplay();
+        canvas.CloseStatsDisplay();
     }
 }

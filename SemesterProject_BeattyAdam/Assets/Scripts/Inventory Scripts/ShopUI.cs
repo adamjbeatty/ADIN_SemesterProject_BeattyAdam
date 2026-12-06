@@ -45,7 +45,6 @@ public class ShopUI : MonoBehaviour
 
     public void PopulateSlots(List<Equip> shopList)
     {
-        print("Check");
         items = shopList;
         ClearSlots();
         PopulateSlots();

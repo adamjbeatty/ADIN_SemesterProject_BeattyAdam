@@ -680,6 +680,7 @@ public class UnitController : MonoBehaviour
                 retrieval.PopulateSlots();
                 canvas.OpenRetrievalDisplay();
                 canvas.OpenInventoryDisplay();
+                canvas.OpenStatsDisplay();
                 canvas.OpenCurrencyDisplay();
                 InventoryUI.Instance.viewOnly = false;
                 camera.controlLock = true;
