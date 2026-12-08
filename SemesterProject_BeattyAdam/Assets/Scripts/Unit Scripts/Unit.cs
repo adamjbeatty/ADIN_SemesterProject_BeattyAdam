@@ -341,7 +341,6 @@ public class Unit : MonoBehaviour
     //Calling EquipItem(null,"Slot name") functions as removing an item and returning what was removed.
     public Equip EquipItem(Equip item, String slot, bool updateDisplay)
     {   
-        print($"{item} to {slot}");
         Equip returnVal = null;
         switch(slot)
         {
@@ -358,7 +357,6 @@ public class Unit : MonoBehaviour
                     {
                         if(!((RHand.type == Equip.Type.Melee && LHand.type == Equip.Type.Shield) || (LHand.type == Equip.Type.Melee && RHand.type == Equip.Type.Shield)))
                         {
-                            print("Removing item for two handing");
                             Equip RHandItem = EquipItem(null,"RHand",true);
                             GlobalData.Instance.Inventory.Add(RHandItem);
                             InventoryUI.Instance.FirstOpenSlot().AddItem(RHandItem);

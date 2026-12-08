@@ -298,9 +298,9 @@ public class GlobalData : MonoBehaviour
 
         currency = loadedData.money;
 
-
         if(loadedData.scene != "Hub")
         {
+            Music.Instance.Combat();
             CanvasScript.Instance.CombatSetup();
             levelGenerationData = loadedData;
             LoadingScreenScript.Instance.LoadScene(loadedData.scene);
@@ -333,9 +333,12 @@ public class GlobalData : MonoBehaviour
             turnManager.BeginCombat();
             */
         }
+        else
+        {
+            Music.Instance.Ambiance();
+        }
 
 
-        
         loading = false;
     }
 
@@ -361,7 +364,6 @@ public class GlobalData : MonoBehaviour
         {
             return itemIDDict[ID];    
         }
-        print("failed to return");
         return null;
     }
 
@@ -455,6 +457,7 @@ public class GlobalData : MonoBehaviour
     {
         LoadingScreenScript.Instance.LoadScene("Hub");
         CanvasScript.Instance.CloseAllDisplays(false);
+        Music.Instance.Ambiance();
 
         List<Vector3> anchors = new List<Vector3>()
         {
@@ -496,6 +499,7 @@ public class GlobalData : MonoBehaviour
     public void CombatSetup(string sceneName)
     {
         CanvasScript.Instance.CombatSetup();
+        Music.Instance.Combat();
         foreach(Unit unit in GetComponentsInChildren<Unit>())
         {
             unit.inBattle = true;

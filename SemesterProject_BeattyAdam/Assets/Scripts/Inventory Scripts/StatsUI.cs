@@ -2,6 +2,8 @@ using UnityEngine;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine.UI;
+using System.Collections.Generic;
+using NUnit.Framework;
 
 public class StatsUI : MonoBehaviour
 {
@@ -32,28 +34,30 @@ public class StatsUI : MonoBehaviour
 
     [SerializeField] Transform divider3;
     [SerializeField] Transform abilitiesLabel;
+    [SerializeField] Transform abilityGrid;
+    [SerializeField] GameObject abilityBlock;
+    private List<GameObject> abilityBlocks = new List<GameObject>();
 
 
     public void HideData()
     {
         DisplayData(null);
 
-        nameText.GetComponent<TextMeshProUGUI>().enabled = false;
-        divider1.GetComponent<TextMeshProUGUI>().enabled = false;
-        descText.GetComponent<TextMeshProUGUI>().enabled = false;
-        divider2.GetComponent<TextMeshProUGUI>().enabled = false;
-        statsLabel.GetComponent<TextMeshProUGUI>().enabled = false;
-        divider3.GetComponent<TextMeshProUGUI>().enabled = false;
-        abilitiesLabel.GetComponent<TextMeshProUGUI>().enabled = false;
+        nameText.gameObject.SetActive(false);
+        divider1.gameObject.SetActive(false);
+        descText.gameObject.SetActive(false);
+        divider2.gameObject.SetActive(false);
+        statsLabel.gameObject.SetActive(false);
+        divider3.gameObject.SetActive(false);
+        abilitiesLabel.gameObject.SetActive(false);
     }
     public void DisplayData(Equip item)
     {
-        nameText.GetComponent<TextMeshProUGUI>().enabled = true;
-        divider1.GetComponent<TextMeshProUGUI>().enabled = true;
-        descText.GetComponent<TextMeshProUGUI>().enabled = true;
-        divider2.GetComponent<TextMeshProUGUI>().enabled = true;
-        statsLabel.GetComponent<TextMeshProUGUI>().enabled = true;
+        nameText.gameObject.SetActive(true);
+        divider1.gameObject.SetActive(true);
+        descText.gameObject.SetActive(true);
 
+        bool hasStat = false;
 
         if(item != null)
         {
@@ -65,6 +69,7 @@ public class StatsUI : MonoBehaviour
         {
             rangedRange.gameObject.SetActive(true);
             rangedRange.setValueFloat(item.longRange);
+            hasStat = true;
         }
         else
         {
@@ -75,6 +80,7 @@ public class StatsUI : MonoBehaviour
         {
             rangedDamage.gameObject.SetActive(true);
             rangedDamage.setValueInt(item.longDamage);
+            hasStat = true;
         }
         else
         {
@@ -85,6 +91,7 @@ public class StatsUI : MonoBehaviour
         {
             meleeRange.gameObject.SetActive(true);
             meleeRange.setValueFloat(item.meleeRange);
+            hasStat = true;
         }
         else
         {
@@ -95,6 +102,7 @@ public class StatsUI : MonoBehaviour
         {
             meleeDamage.gameObject.SetActive(true);
             meleeDamage.setValueInt(item.meleeDamage);
+            hasStat = true;
         }
         else
         {
@@ -110,6 +118,8 @@ public class StatsUI : MonoBehaviour
 
             damageReduction.gameObject.SetActive(true);
             damageReduction.setValuePercent(item.damageReduction);
+
+            hasStat = true;
         }
         else
         {
@@ -125,6 +135,7 @@ public class StatsUI : MonoBehaviour
         {
             healthMod.gameObject.SetActive(true);
             healthMod.setValueInt(item.healthMod);
+            hasStat = true;
         }
         else
         {
@@ -135,6 +146,7 @@ public class StatsUI : MonoBehaviour
         {
             speedMod.gameObject.SetActive(true);
             speedMod.setValueInt(item.speedMod);
+            hasStat = true;
         }
         else
         {
@@ -145,12 +157,73 @@ public class StatsUI : MonoBehaviour
         {
             actionMod.gameObject.SetActive(true);
             actionMod.setValueInt(item.actionMod);
+            hasStat = true;
         }
         else
         {
+            print(hasStat);
             actionMod.resetValue();
             actionMod.gameObject.SetActive(false);
         }
+
+        if(hasStat)
+        {
+            divider2.gameObject.SetActive(true);
+            //statsLabel.gameObject.SetActive(true);
+        }
+        else
+        {
+            divider2.gameObject.SetActive(false);
+            statsLabel.gameObject.SetActive(false);
+        }
+
+        if(abilityBlocks.Count > 0)
+        {
+            foreach(GameObject block in abilityBlocks)
+            {
+                Destroy(block);
+            }
+        }
+        if(item != null)
+        {
+            if(item.effects.Count > 0)
+            {
+                //abilitiesLabel.gameObject.SetActive(true);
+                divider3.gameObject.SetActive(true);
+
+                foreach(Effect effect in item.effects)
+                {
+                    GameObject block = Instantiate(abilityBlock);
+                    block.transform.SetParent(abilityGrid, false);
+                    abilityBlocks.Add(block);
+
+                    if(effect is ExtraDamage xDam)
+                    {
+                        block.GetComponent<AbilityDisplay>().Init(xDam);
+                    }
+                    else if(effect is LifeSteal lSteal)
+                    {
+                        block.GetComponent<AbilityDisplay>().Init(lSteal);
+                    }
+                    else if(effect is Recovery rec)
+                    {
+                        block.GetComponent<AbilityDisplay>().Init(rec);
+                    }
+                }
+            }
+            else
+            {
+                abilitiesLabel.gameObject.SetActive(false);
+                divider3.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            abilitiesLabel.gameObject.SetActive(false);
+            divider3.gameObject.SetActive(false);
+        }
+
+
 
         foreach(RectTransform child in GetComponentsInChildren<RectTransform>())
         {

@@ -28,7 +28,7 @@ MonoBehaviour:
   meleeRange: 1.5
   longDamage: 0
   meleeDamage: 25
-  speedMod: 2
+  speedMod: 0
   actionMod: 0
   cost: 1000
   shopWeight: 5

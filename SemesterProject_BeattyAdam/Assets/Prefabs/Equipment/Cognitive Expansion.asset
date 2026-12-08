@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc7313abbf6d4fb418774fce9d0c3383, type: 3}
+  m_Name: Cognitive Expansion
+  m_EditorClassIdentifier: Assembly-CSharp::Equip
+  itemName: Cognitive Expansion
+  itemDescription: Implant that broadens ones mental capacity. Boosts the ability
+    to act.
+  itemID: 14
+  slot: 2
+  type: 0
+  handCount: 0
+  sprite: {fileID: -747882933, guid: 352eeb558131d964991db7d7598db1a0, type: 3}
+  models: []
+  damageReduction: 0
+  armor: 0
+  healthMod: 0
+  longRange: 0
+  meleeRange: 0
+  longDamage: 0
+  meleeDamage: 0
+  speedMod: 2
+  actionMod: 1
+  cost: 7500
+  shopWeight: 3
+  effects: []

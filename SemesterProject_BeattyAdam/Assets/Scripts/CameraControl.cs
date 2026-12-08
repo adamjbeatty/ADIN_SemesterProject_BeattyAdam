@@ -245,8 +245,7 @@ public class CameraControl : MonoBehaviour
         {
             OnRClick?.Invoke();
         }
-        
-        //print(target);
+    
     }
 
     private void DeHover(Transform target)
@@ -340,7 +339,7 @@ public class CameraControl : MonoBehaviour
     public IEnumerator CoReset()
     {
         controlLock = true;
-        transform.SetParent(pivotTarget,true);
+        transform.SetParent(vertPivot,true);
 
         canvas.CloseAllDisplays(false);
 

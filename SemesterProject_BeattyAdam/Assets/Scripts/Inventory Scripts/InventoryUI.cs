@@ -35,6 +35,8 @@ public class InventoryUI : MonoBehaviour
         globalData = GlobalData.Instance;
         canvas = CanvasScript.Instance;
 
+        slots = new List<InventorySlot>();
+
         foreach(InventorySlot slot in GetComponentsInChildren<InventorySlot>())
         {
             slots.Add(slot);
@@ -42,9 +44,22 @@ public class InventoryUI : MonoBehaviour
 
         PopulateInventory();
 
+        print($"Started, gd:{globalData}");
 
         canvas.CloseInventoryDisplay();
-        
+    }
+
+    public void Setup()
+    {
+        print(globalData);
+        if(globalData == null)
+        {
+            CanvasScript.Instance.OpenInventoryDisplay();
+            CanvasScript.Instance.OpenEquipDisplay();
+            CanvasScript.Instance.OpenShopDisplay();
+            CanvasScript.Instance.OpenRetrievalDisplay();
+            CanvasScript.Instance.HideSelectionBar();
+        }
     }
 
     public void PopulateInventory()
@@ -75,15 +90,19 @@ public class InventoryUI : MonoBehaviour
 
     public void UpdateSize()
     {
+        if(globalData == null)
+        {
+            Setup();
+        }
         bool keepUpdating = true;
 
         while(keepUpdating)
         {
-            if(globalData.Inventory.Count > slots.Count - 4)
+            if(GlobalData.Instance.Inventory.Count > slots.Count - 4)
             {
                 AddRow();
             }
-            else if(slots.Count > 16 && globalData.Inventory.Count < slots.Count - 8)
+            else if(slots.Count > 16 && GlobalData.Instance.Inventory.Count < slots.Count - 8)
             {
                 bool EmptyFinalRow = true;
                 foreach(InventorySlot slot in slots.TakeLast(4))

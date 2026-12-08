@@ -87,14 +87,11 @@ public class UnitController : MonoBehaviour
         {
             int i = 0;
 
-            CanvasScript.Instance.Print(this.name,"Pre-Loop");
-            CanvasScript.Instance.Print(this.name,GlobalData.Instance.playerUnits.Count.ToString());
             foreach(Unit unit in GlobalData.Instance.playerUnits)
             {
                 if(unit.CompareTag("Unit") && unit.gameObject.activeSelf)
                 {
                     unit.transform.position = mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos);
-                    CanvasScript.Instance.Print(this.name, $":: {unit.name} --> {mapManager.GetWorldPositionFromPos(mapManager.playerSpawns[i].pos)}");
                     friendlyUnits.Add(unit);
                     unit.RollInitiative();
                     unit.Restart();
@@ -102,7 +99,6 @@ public class UnitController : MonoBehaviour
                 }
                 else
                 {
-                    CanvasScript.Instance.Print(this.name,"Place Failed");
                 }
             }
             
@@ -160,6 +156,7 @@ public class UnitController : MonoBehaviour
             StartCoroutine(SaveOnStart());
         }
         */
+        InventoryUI.Instance.Setup();
     }
 
     private void OnInitiativeBuilt()
@@ -358,7 +355,6 @@ public class UnitController : MonoBehaviour
             }
             else
             {
-                print("cant target enemy");
             }
         }
         else if(UnitSelected && state == "melee")
@@ -374,7 +370,6 @@ public class UnitController : MonoBehaviour
             }
             else
             {
-                print("cant target enemy");
             }
         }
     }
@@ -408,36 +403,6 @@ public class UnitController : MonoBehaviour
                 }
 
                 loadout.Add(toEquip);
-                /*
-                switch(j)
-                {
-                    case 0:
-                        print("Check Armor");
-                        enemyScript.EquipItem(toEquip,"Armor",false);
-                        break;
-                    case 1:
-                        print("Check LHand");
-                        enemyScript.EquipItem(toEquip,"LHand",false);
-                        break;
-                    case 2:
-                        print("Check RHand");
-                        enemyScript.EquipItem(toEquip,"RHand",false);
-                        break;
-                    case 3:
-                        print("Check Accessory1");
-                        enemyScript.EquipItem(toEquip,"Accessory1",false);
-                        break;
-                    case 4:
-                        print("Check Accessory2");
-                        enemyScript.EquipItem(toEquip,"Accessory2",false);
-                        break;
-                    case 5:
-                        print("Check Accessory3");
-                        enemyScript.EquipItem(toEquip,"Accessory3",false);
-                        break;
-                }
-                j += 1;
-                */
             }
             
         }
@@ -698,7 +663,10 @@ public class UnitController : MonoBehaviour
 
             if(friendlyUnits.Count <= 0)
             {
-                endText.GetComponent<TextMeshProUGUI>().enabled = true;
+                CanvasScript.Instance.ClosePauseMenu();
+                CanvasScript.Instance.gameObject.SetActive(false);
+                Music.Instance.Stop();
+                SceneManager.LoadScene("GameOver");
             } 
         }
     }

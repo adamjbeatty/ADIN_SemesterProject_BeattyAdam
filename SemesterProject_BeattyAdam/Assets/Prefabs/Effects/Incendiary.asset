@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb318ec5e18a9d54ab0358b1aae91638, type: 3}
   m_Name: Incendiary
   m_EditorClassIdentifier: Assembly-CSharp::ExtraDamage
+  type: 1
   extraDamage: 10
   requiredType: Ranged

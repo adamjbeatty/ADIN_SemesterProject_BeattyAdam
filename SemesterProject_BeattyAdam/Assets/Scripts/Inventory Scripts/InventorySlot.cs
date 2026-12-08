@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using Unity.Mathematics;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBeginDragHandler
 {
@@ -35,7 +36,7 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
 
     public void OnBeginDrag(PointerEventData pointerEvent)
     {
-        if((unit != null || item != null) && (slot != Slot.Shop || GlobalData.Instance.currency >= GetValue()) && (slot != Slot.Display))
+        if((unit != null || item != null) && (slot != Slot.Shop || GlobalData.Instance.currency >= GetValue()) && (slot != Slot.Display) && (EquipUI.Instance.selectedUnit.canEdit || SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Hub") || CanvasScript.Instance.finalInventory))
         {
             succesfulDrag = true;
 
@@ -72,6 +73,14 @@ public class InventorySlot : MonoBehaviour, IDragHandler, IEndDragHandler, IBegi
                 {
                     if((slot == Slot.Shop || slot == Slot.Retrieval) && slot == iSlot.slot)
                     {
+                        return;
+                    }
+                    else if((slot == Slot.RHand && iSlot.slot == Slot.LHand) || (slot == Slot.LHand && iSlot.slot == Slot.RHand))
+                    {
+                        Equip tempItem = item;
+                        float tempMult = valueMultiplier;
+                        AddItem(iSlot.item, iSlot.valueMultiplier);
+                        iSlot.AddItem(tempItem, tempMult);
                         return;
                     }
 

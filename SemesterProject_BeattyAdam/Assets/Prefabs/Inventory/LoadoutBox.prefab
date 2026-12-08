@@ -505,7 +505,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2904845397776077393}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.71245074
+  m_Size: 0.7123631
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -740,6 +740,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b79185acdad36584092e35422525f812, type: 2}
   - {fileID: 11400000, guid: b77830484cb2a2e45b772ce88e9d2ee3, type: 2}
   - {fileID: 11400000, guid: bfdec2b8c60773146b08711b352bd581, type: 2}
+  - {fileID: 11400000, guid: e6876fe60a2478b4e8aa217ff1dbb27f, type: 2}
+  - {fileID: 11400000, guid: e75382e94b1e7d84b9588f8a59bf0faf, type: 2}
   items: []
   loadout: {fileID: 0}
   slotObject: {fileID: 8241672272629610871, guid: 28130dfd24269b24f9826fc1f25e3cd1, type: 3}
@@ -855,7 +857,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000061035156}
+  m_AnchoredPosition: {x: 0, y: -0.000030517578}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1614941838104076395

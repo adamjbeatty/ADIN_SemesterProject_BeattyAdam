@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5120fb52046a42b4ea7c808f05368818, type: 3}
+  m_Name: Voltron
+  m_EditorClassIdentifier: Assembly-CSharp::StartingLoudout
+  LoudoutName: Voltron
+  items:
+  - {fileID: 11400000, guid: 6d1277fa3de4be74aba6a973c33d1068, type: 2}
+  - {fileID: 11400000, guid: 43ea139c1df280542806b2db2c54813e, type: 2}
+  - {fileID: 11400000, guid: a32c36ba2ea72af448f38800adfd1572, type: 2}
+  - {fileID: 11400000, guid: 4ea7df40007b15847b5b78dd441bb225, type: 2}
+  - {fileID: 11400000, guid: 86eef2a97ab68d340b06a74c4c4c2e3d, type: 2}
+  - {fileID: 11400000, guid: 06dd0faa24ce4924a83b0f66b9941469, type: 2}
+  - {fileID: 11400000, guid: c087511455e10c84e85d7fcd0c120e10, type: 2}
+  - {fileID: 11400000, guid: 279aee95a2c2d6b44a01a70404a3276b, type: 2}
+  - {fileID: 11400000, guid: d989bf8b5823ce244b49928539dd80df, type: 2}
+  - {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+  - {fileID: 11400000, guid: 7954b1ecf15c5bc4c8bbd99e025d8166, type: 2}
+  - {fileID: 11400000, guid: cf8f5f147fa706147af690d132fd0138, type: 2}
+  - {fileID: 11400000, guid: cf8f5f147fa706147af690d132fd0138, type: 2}
